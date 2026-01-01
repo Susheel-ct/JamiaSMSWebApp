@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Thesis Case</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmStudentThesisCase">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="paddingTop3rem col-md-9 title">
+                    Add Student Thesis Case
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 paddingTop3rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-2 w12">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Select Date<span style="color:red">*</span> </span>
+                </div>
+                <div class="col-md-2 ">
+                    <input type="date" class="col-md-12 inputFeild" id="txtCaseDate" placeholder="dd/mm/yyyy" required="required" />
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Select Time<span style="color:red">*</span> </span>
+                </div>
+                <div class="col-md-2 ">
+                    <input type="time" class="col-md-12 inputFeild" id="txtCaseTime" placeholder="dd/mm/yyyy" required="required" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2 ">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Case Details<span style="color:red">*</span> </span>
+                </div>
+                <div class="col-md-2 ">
+                    <textarea id="txtCaseDetails" rows="5" class="form-control inputFeild" required="required"></textarea>
+                </div>
+                <div class="col-md-2" style="margin-top:0.45%">
+                    <button type="button" onclick="saveStudentThesisCase()" class="btn btn-success btn-sm" id="btnSave">Save</button>
+                    <button type="button" onclick="clearControls()" class="btn btn-warning btn-sm">Reset</button>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="row">
+        <div class="col-md-12" style="">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <hr style="margin-top:0.5rem;" />
+                <div class="input-group">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name..">
+                    <div class="input-group-btn">
+                        <button class="btn btn-default">
+                            <i class="glyphicon2 glyphicon-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive" style="height:20rem; margin-top:2px;">
+                    <table id="dtStudentThesisCaseList" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="info">
+                                <td class="td_Srno" onclick="sortData(0)">SNo <i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_DateTime" onclick="sortData(1)">Case Date Time<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_CaseDetails" onclick="sortData(2)">Case Details<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_Action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    <script src="../javascript/StudentThesisCase.js"></script>
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

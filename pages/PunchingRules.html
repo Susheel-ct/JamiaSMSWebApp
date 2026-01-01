@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Punching Rules</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmPunchingRules">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh">
+                        ADD PUNCHING RULES
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild" required="required"></select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>MinPuchingRequriment<span style="color:red">*</span></strong>
+                            <select id="ddlMinPuchingRequriment" class="col-md-12 inputFeild" required="required">
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">In</option>
+                                <option value="2">Out</option>
+                                <option value="3">In/Out</option>
+                                <option value="4">In/Out Both</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>IsTeacherInRequired<span style="color:red">*</span></strong>
+                            <select id="ddlIsTeacherInRequired" class="col-md-12 inputFeild setMinPuchingRequriment" required="required">
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>IsTeacherOutRequired<span style="color:red">*</span></strong>
+                            <select id="ddlIsTeacheraOutRequired" class="col-md-12 inputFeild setMinPuchingRequriment" required="required">
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>InTimeLimitFromMin<span style="color:red">*</span></strong>
+                            <input type="number" class="form-control inputFeild" id="txtInTimeLimitFromMin" placeholder="Enter InTimeLimitFromMin" required="required" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>InTimeLimitToMin<span style="color:red">*</span></strong>
+                            <input type="number" class="form-control inputFeild" id="txtInTimeLimitToMin" placeholder="Enter InTimeLimitToMin" required="required" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>OutTimeLimitFromMin<span style="color:red">*</span></strong>
+                            <input type="number" class="form-control inputFeild" id="txtOutTimeLimitFromMin" placeholder="Enter OutTimeLimitFromMin" required="required" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>OutTimeLimitToMin<span style="color:red">*</span></strong>
+                            <input type="number" class="form-control inputFeild" id="txtOutTimeLimitToMin" placeholder="Enter OutTimeLimitToMin" required="required" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>InExtraRelaxationMin<span style="color:red">*</span></strong>
+                            <input type="number" class="form-control inputFeild" id="txtInExtraRelaxationMin" placeholder="Enter InExtraRelaxationMin" required="required" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>OutExtraRelaxationMin<span style="color:red">*</span></strong>
+                            <input type="number" class="form-control inputFeild" id="txtOutExtraRelaxationMin" placeholder="Enter OutExtraRelaxationMin" required="required" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="btnss">
+                <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                <div class="savebtn1" onclick="savePunchingRules()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                 <div style="display:none" id="btnSave">Save</div>
+            </div>
+        </form>
+        <div class="row">
+            <div class="col-md-12" style="margin-top:20px;">
+                <div class="col-md-12">
+                    <div class="onlysearch">
+                        <div class="input-group">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name..">
+                            <div class="input-group-btn">
+                                <button class="btn btn-default">
+                                    <i class="glyphicon2 glyphicon-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="height:45rem; margin-top:2px;">
+                        <table id="dtPunchingRulesList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_Srno">SNo</td>
+                                    <td class="td_Course">Course</td>
+                                    <td class="td_IsTeacherInRequired">IsTeacherInRequired</td>
+                                    <td class="td_IsTeacherOutRequired">IsTeacherOutRequired</td>
+                                    <td class="td_InTimeLimitFromMin">InTimeLimitFromMin</td>
+                                    <td class="td_InTimeLimitToMin">InTimeLimitToMin</td>
+                                    <td class="td_OutTimeLimitFromMin">OutTimeLimitFromMin</td>
+                                    <td class="td_OutTimeLimitToMin">OutTimeLimitToMin</td>
+                                    <td class="td_InExtraRelaxationMin">InExtraRelaxationMin</td>
+                                    <td class="td_OutExtraRelaxationMin">OutExtraRelaxationMin</td>
+                                    <td class="td_MinPuchingRequirent">MinPuchingRequirent</td>
+                                    <td class="td_Action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/PunchingRules.js"></script>
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

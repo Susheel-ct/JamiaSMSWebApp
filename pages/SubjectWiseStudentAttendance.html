@@ -1,0 +1,86 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Subject Wise Student Attendance</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>img,select,tr {
+    cursor: pointer;
+}</style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmSubjectWiseStudentAttendance">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    SUBJECT WISE STUDENT ATTENDANCE                    
+                </div>
+            </div>
+        </div>
+
+         <div class="row" style="margin-top:2rem;">
+         <div class="col-md-2"></div>
+        <div class="col-md-10" > 
+                <div style="border: 1px solid #928770;height: 135px;padding: 25px 0px 0px 0px;border-radius: 5px;"> 
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2">
+                    <input type="text" class="form-control inputFeild" id="txtFromDate" placeholder="From (DD/MM/YYYY)" title="From Date" onmouseover="(this.type='date')" onmouseout="(this.type='text')" required="required" />
+                </div>
+
+                <div class="col-md-2">
+                    <input type="text" class="form-control inputFeild" id="txtToDate" placeholder="To (DD/MM/YYYY)" title="To Date" onmouseover="(this.type='date')" onmouseout="(this.type='text')" required="required" />
+                </div>
+                <div class="col-md-2">
+                    <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required="required"><option value="">Course*</option></select>
+                </div>
+
+                <div class="col-md-2">
+                    <select id="ddlSession" title="Session" class="col-md-12 inputFeild" required="required">
+                        <option value="">Session*</option>
+                    </select>
+                </div>
+
+                <div class="col-md-2">
+                    <select id="ddlSubject" title="Subject" class="col-md-12 inputFeild" required="required"><option value="">Subject*</option></select>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+               
+               
+              
+                
+            </div>
+        </div>
+        </div>
+            </div>
+        </div>
+
+        <div class="col-md-2"></div>
+        <div class="col-md-3" style="margin-top:1rem">
+                    <!--<button type="button" onclick="viewSubjectWiseStudentAttendance()" class="btn btn-success btn-sm" id="">Show</button>
+                    <button type="button" onclick="emptyControls()" class="btn btn-warning btn-sm">Reset</button>-->
+
+                     <img style="width: 16vh;" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png"/>
+                    <img style="width: 16vh" onclick="viewSubjectWiseStudentAttendance()" id="btnSearch" src="../images/Search.png"/>
+                </div>
+    </form>
+    <script src="../javascript/SubjectWiseStudentAttendance.js"></script>
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

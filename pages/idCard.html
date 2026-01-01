@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>ID Card</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+	 <script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+</head>
+
+<style type="text/css">
+    .a4_idCard1 {
+        width: 340px;
+        margin: 150px auto 0;
+        background: #fff;
+        border-radius: 5px;
+        box-shadow: 0px 3px 40px #838ba3;
+    }
+
+    .printbg table tr td {
+        padding: 4px;
+        border-top: 1px solid #cccdd1 !important;
+        font-size: 13px !important;
+    }
+
+    .printcard {
+        display: flex;
+        justify-content: right;
+        padding: 20px;
+    }
+    .printbg {
+        padding: 7px;
+    }
+
+       	@media print { 
+       		* {-webkit-print-color-adjust:exact;}
+       		
+       		#printMe {
+       			display: block;
+       		}
+			.print {
+				margin-left:20%;
+			}
+  #section-to-print {
+    position: absolute;
+    left: 50px;
+    top: 0px;
+  }
+  .print_area {
+  	width: 99%;border:1px solid;margin-left: 0;margin-top: 0;margin-bottom: 0;
+  }
+  
+}
+
+
+       </style>
+
+<body class="bg_" style="background: #7397f90a;">
+
+
+        <div id="header"></div>
+        <div class="mid">
+            <div class="row">
+                <div class="printcard"><button onclick="printDiv('printMe')"><img src="../images/print.png" alt="Print"> </button></div>
+                <div class="col-md-12">
+                    <div id='printMe' class="a4_idCard1 table-responsive">
+
+                        <div class="print printbg">
+
+                            <table width="100%">
+                                <tr>
+                                    <td colspan="6" id="college" style="font-weight: bold; color: #206DFA; text-transform: uppercase; text-align: center;"></td>
+                                </tr>
+                                <tr>
+                                    <td>Session</td>
+                                    <td>:</td>
+                                    <td id="session"></td>
+                                    <td align="center" colspan="3" id="photo"></td>
+                                </tr>
+                                <tr>
+                                    <td>Student Id</td>
+                                    <td>:</td>
+                                    <td colspan="4" id="studentId"></td>
+                                </tr>
+                                <tr>
+                                    <td>Course</td>
+                                    <td>:</td>
+                                    <td colspan="4" id="course"></td>
+                                </tr>
+                                <tr>
+                                    <td>Student Name</td>
+                                    <td>:</td>
+                                    <td colspan="4" id="fname"></td>
+                                </tr>
+                                <tr>
+                                    <td>Father Name</td>
+                                    <td>:</td>
+                                    <td colspan="4" id="fatherName"></td>
+                                </tr>
+                                <tr>
+                                    <td>Mobile No.</td>
+                                    <td>:</td>
+                                    <td colspan="4" id="mobile"></td>
+                                </tr>
+                                <tr>
+                                    <td>Date Of Birth</td>
+                                    <td>:</td>
+                                    <td colspan="4" id="dob"></td>
+                                </tr>
+                                <tr>
+                                    <td>Adhar No.</td>
+                                    <td>:</td>
+                                    <td colspan="4" id="adharNo"></td>
+                                </tr>
+                                <tr>
+                                    <td>Eye Colour</td>
+                                    <td>:</td>
+                                    <td colspan="2" id="eyeColor"></td>
+                                    <td colspan="1">Blood Group :</td>
+                                    <td colspan="1" id="bloodGroup"></td>
+                                </tr>
+                                <tr>
+                                    <td>Address</td>
+                                    <td>:</td>
+                                    <td colspan="4" id="permaAddress"></td>
+                                </tr>
+                            </table>
+
+
+                            <!--<table width="100%">
+                                <tr> <td id="college" style="font-weight: bold; color: #800000; text-transform: uppercase; text-align: left; border: none; "> </td></tr>
+                            </table>
+
+
+                            <table width="100%">
+
+                                <tr>
+                                    <td style="font-weight: bold;width:26%">Session</td>
+                                    <td style="width:5%"><b>:</b></td>
+                                    <td id="session" style="font-weight: bold;width:40%"> </td>
+                                    <td id="photo" style="font-weight: bold;width:15%"></td>
+                                </tr>
+                            </table>
+                            <table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+                                <tr>
+                                    <td style="font-weight: bold;width:30%">Student Id</td>
+                                    <td style="width:5%"><b>:</b></td>
+                                    <td id="studentId" style="font-weight: bold;"></td>
+
+                                </tr>
+                            </table>
+                            <table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+                                <tr>
+                                    <td style="font-weight: bold;width:30%">Course</td>
+                                    <td style="width:5%"><b>:</b></td>
+                                    <td id="course" style="font-weight: bold;"></td>
+
+                                </tr>
+                            </table>
+                            <table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+                                <tr>
+                                    <td style="font-weight: bold;width: 30%">Student Name</td>
+                                    <td style="width: 5%; font-weight: bold;">:</td>
+                                    <td id="fname" style="width: 75%;font-weight: bold;">
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td style="font-weight: bold;">Father Name</td>
+                                    <td><b>: </b></td>
+                                    <td id="fatherName" style="font-weight: bold;"></td>
+                                </tr>
+
+                                <tr>
+                                    <td style="font-weight: bold;">Mobile No. </td>
+                                    <td><b>:</b></td>
+                                    <td id="mobile" style="font-weight: bold;"> </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold;">Date Of Birth</td>
+                                    <td><b>:</b></td>
+                                    <td id="dob" style="font-weight: bold;"> </td>
+                                </tr>
+                                <tr>
+                                    <td style="font-weight: bold;">Adhar No.</td>
+                                    <td><b>:</b></td>
+                                    <td id="adharNo" style="font-weight: bold;"> </td>
+                                </tr>
+                            </table>
+                            <table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+                                <tr>
+                                    <td style="font-weight: bold;width:30%">Eye Colour</td>
+                                    <td style="width:5%"><b>:</b></td>
+                                    <td id="eyeColor" style="font-weight: bold;width:25%"></td>
+
+                                    <td style="font-weight: bold;width:25%">Blood Group</td>
+                                    <td style="width:5%"><b>:</b></td>
+                                    <td id="bloodGroup" style="font-weight: bold;width:15%"></td>
+                                </tr>
+                            </table>
+
+                            <table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+
+                                <tr>
+                                    <td style="font-weight: bold;width:30%">Address</td>
+                                    <td style="font-weight: bold;width:5%"><b>:</b></td>
+                                    <td id="permaAddress" style="font-weight: bold;"></td>
+                                </tr>
+                            </table>-->
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+            
+            <script src="../javascript/script.js"></script>
+           <script src="../javascript/idCard.js"></script>
+
+		    <script type="text/javascript">       
+			function printDiv(divName){
+			
+				var printContents = document.getElementById(divName).innerHTML;
+				//alert(printContents);
+				var originalContents = document.body.innerHTML;
+				document.body.innerHTML = printContents;
+				window.print();
+				document.body.innerHTML = originalContents;
+			}	
+       </script>
+       <script type="text/javascript">       	
+	       	shortcut.add("ctrl+p", function() {
+				//alert();
+	       		var printContents = document.getElementById("printMe").innerHTML;
+				var originalContents = document.body.innerHTML;
+				document.body.innerHTML = printContents;
+				window.print();
+				return false;
+				document.body.innerHTML = originalContents;
+	       		 });
+       </script>
+</body>
+</html>

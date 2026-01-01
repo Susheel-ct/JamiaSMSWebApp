@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>NOTICE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<script>
+    function alertFilename() {
+        var timeStamp = new Date().getTime();
+
+        var file = timeStamp + '_' + $('#noticefile').prop('files')[0].name.split('\\').pop();
+        document.getElementById('getnoticefile').value = file;
+
+    };
+
+</script>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+
+        <form id="frmStudentNoticeReport">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    STUDENT NOTICE
+                    <span class="noticeboard">( *If Notice is for Public then select <strong>IsPublic</strong> checkmark and no need to select session, course & semester.) </span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Select Session</strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild"><option value="">Session*</option></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Select Course</strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()"><option value="">Course*</option></select>
+                        </div>
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Select Semester</strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild"><option value="">Semester*</option></select>
+                            </div>
+                        </div>
+                        <div id="divProfessional">
+                            <div class="col-md-3">
+                                <strong>Select Notice Type</strong>
+                                <select required id="noticetype" class="col-md-12 inputFeild"><option value="">Notice Type*</option></select>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <strong>Notice Heading<span style="color: red">*</span></strong>
+                            <input type="text" required class="col-md-12 inputFeild" id="noticeheading" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Visible From<span style="color: red">*</span></strong>
+                            <input type="date" required class="col-md-12 inputFeild" id="visiblefrom" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Visible To<span style="color: red">*</span></strong>
+                            <input type="date" required class="col-md-12 inputFeild" id="visibleto" />
+                        </div>
+
+
+                        <div class="col-md-12 formin">
+                            <strong>Is Event</strong>
+                            <input value="0" type="checkbox" name="isevent" id="isevent" />
+                        </div>
+                        <div class="col-md-3 col-sm-12">
+                            <strong>Event Date</strong>
+                            <input readonly="" style="background-color: #e2e2f1" type="date" class="col-md-12 inputFeild" id="eventdate" />
+                        </div>
+
+                        <div class="col-md-3 col-sm-12">
+                            <strong> Event From (hour:min)</strong>
+                            <input readonly="" style="background-color: #e2e2f1" type="time" class="col-md-12 inputFeild" id="eventvisiblefrom" />
+                        </div>
+                        <div class="col-md-3 col-sm-12">
+                            <strong> Notice To (hour:min)</strong>
+                            <input readonly="" style="background-color: #e2e2f1" type="time" class="col-md-12 inputFeild" id="eventvisibleto" />
+                        </div>
+
+
+                        <div class="col-md-12 formin">
+                            <strong>Is Public</strong>
+                            <input value="0" type="checkbox" name="ispublic" id="ispublic" />
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <strong>Location</strong>
+                            <select id="ddlLocation" class="col-md-12 inputFeild" required="required"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Note</strong>
+                            <textarea style="height: 33px;" col="4" rows="2" class="col-md-12 inputFeild" id="note"></textarea>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Notice File</strong>
+                            <input type="file" style="margin-top:8px;" name="noticefile" class=" " onchange="alertFilename()" id="noticefile" />
+                            <input type="hidden" id="getnoticefile" />
+                        </div>
+
+                    </div>
+
+                    <div class="btnss btn2">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="submitNotice()" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" class="savebtn1" onclick="updateNotice()" id="btnUpdate"><i class="fa fa-check-circle-o"></i>Update</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div id="eventreport">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl" style="max-height: 42vh;">
+                        <table id="dtNoticeList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_session">Session</td>
+                                    <td class="td_course">Course</td>
+                                    <td class="td_semester">Semester</td>
+                                    <td class="td_noticetype">Notice Type</td>
+                                    <td class="td_heading">Notice Heading</td>
+                                    <td class="td_visible">Visible(From-To)</td>
+                                    <td class="td_isevent">IsEvent</td>
+                                    <td class="td_event">Event(From-To)</td>
+                                    <td class="td_ispublic">IsPublic</td>
+                                    <td class="td_location">Location</td>
+                                    <td class="td_note">Note</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/AssignNotice.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+
+    <script>
+        $("input[name=isevent]").click(function () {
+            var radio = $("input[name=isevent]:checked").val();
+
+            if ($(this).prop("checked") == true) {
+                //alert(radio);
+                document.getElementById("isevent").value = "1";
+                document.getElementById("eventdate").style.backgroundColor = "white";
+                document.getElementById("eventvisiblefrom").style.backgroundColor = "white";
+                document.getElementById("eventvisibleto").style.backgroundColor = "white";
+                $("#eventdate").attr("readonly", false);
+                $("#eventvisiblefrom").attr("readonly", false);
+                $("#eventvisibleto").attr("readonly", false);
+            }
+            else if ($(this).prop("checked") == false) {
+                document.getElementById("isevent").value = "0";
+                document.getElementById("eventdate").style.backgroundColor = "#e2dfdf";
+                document.getElementById("eventvisiblefrom").style.backgroundColor = "#e2dfdf";
+                document.getElementById("eventvisibleto").style.backgroundColor = "#e2dfdf";
+                $("#eventdate").attr("readonly", true);
+                $("#eventvisiblefrom").attr("readonly", true);
+                $("#eventvisibleto").attr("readonly", true);
+                $("#eventdate").val("");
+                $("#eventvisiblefrom").val("");
+                $("#eventvisibleto").val("");
+            }
+        });
+    </script>
+    <script>
+        $("input[name=ispublic]").click(function () {
+
+            var ispublic = $("input[name=ispublic]:checked").val();
+            //alert(ispublic);
+            if (ispublic == "on" || ispublic == "0") {
+                document.getElementById("ispublic").value = "1";
+            }
+            if (ispublic == undefined) {
+                document.getElementById("ispublic").value = "0";
+            }
+        });
+
+    </script>
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>PAID FEE ONLINE-REPORT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+
+        <form id="StudentWiseFeeMaster">
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    FEE PAID ONLINE
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span> </strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild" required="required" onchange="getSemList()"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Semester<span style="color:red">*</span> </strong>
+                            <select id="ddlSemester" class="col-md-12 inputFeild" required="required"><option value="">--Select Semester--</option></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Session<span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild" required="required"><option value="">--Select Session--</option></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Exam Type<span style="color:red">*</span> </strong>
+                            <select id="ddlExamType" class="col-md-12 inputFeild" required="required"><option value="">--Select ExamType--</option></select>
+                        </div>
+
+
+
+                        <div class="col-md-3">
+                            <strong>Payment Mode</strong>
+                            <select id="payMode" class="col-md-12 inputFeild">
+                                <option value="">Select</option>
+                                <option value="CASH">CASH</option>
+                                <option value="IMPS">IMPS</option>
+                                <option value="NEFT">NEFT</option>
+                                <option value="RTGS">RTGS</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>From Date</strong>
+                            <input type="date" id="fromDate" class="col-md-12 inputFeild" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>To Date</strong>
+                            <input type="date" id="toDate" class="col-md-12 inputFeild" />
+                        </div>
+
+
+
+                    </div>
+
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="searchbtn1" id="btnSearch" onclick="GetAllFeeMasterList()"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </form>
+        <form id="formStudentList" style="display:none">
+             
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="just">
+                        <div class="subheadtbl">Online Fee Payment List</div>
+                        <div class="input-group">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl" style="height:40vh;">
+                        <table id="dtStudentList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">SNo</td>
+                                    <td class="td_Student">Name</td>
+                                    <td class="td_Enrollment">Enrollment No</td>
+                                    <td class="td_roll">Roll No</td>
+                                    <td class="td_paymode">Payment Mode</td>
+                                    <td class="td_paydate">Payment Date</td>
+                                    <td class="td_paid">Paid Amount</td>
+                                    <td class="td_transaction">Transaction No.</td>
+                                    <td class="td_bank">Bank Name</td>
+                                    <td class="td_branch">Branch Name</td>
+                                    <td class="td_FeeReceipt">Fee Receipt</td>
+                                    <td class="td_Action">Approve</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+
+
+            </div>
+                <div class="row">
+                    <div class="col-md-12" style="margin-top:2rem">
+                        <div class="col-md-2">
+                        </div>
+                        <div class="col-md-4">
+                        </div>
+                        <div class="col-md-2">
+                            <!-- <button type="button" onclick="saveStudentWiseFeeMaster();" class="btn btn-success btn-sm" id="" style="margin-top: 3rem;">Save</button>-->
+                            <!--<img style="width: 16vh;" onclick="saveStudentWiseFeeMaster()"  src="../images/submit_btn.png"/>-->
+                        </div>
+                    </div>
+                </div>
+           
+        </form>
+
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/paidFeeOnline.js"></script>
+
+</body>
+</html>

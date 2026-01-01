@@ -1,0 +1,475 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Fee Details</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .yellowCell {
+            color: #9f0202;
+        }
+
+        .redCell {
+            color: red;
+        }
+
+        .greenCell {
+            color: green;
+        }
+
+        .head {
+            width: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+            padding-top: 2px;
+        }
+
+        .logo {
+            /*    width: 20%;
+            float: left;
+            box-sizing: border-box;
+            padding-left: 5px;*/
+            text-align: center;
+        }
+
+        .proprietor {
+            /* width: 80%;
+            float: right;
+            box-sizing: border-box;*/
+            text-align: center;
+            /* font-size: 14px;*/
+            margin-left: 100px;
+        }
+
+        .font-w1 {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .font-w2 {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .align {
+            padding: 1rem;
+        }
+
+        .printt {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        .tbl-stl {
+            margin-left: 12%;
+            width: 30%;
+            font-size: 14px;
+            float: left;
+            margin-top: -2%
+        }
+
+        .logo-st {
+            margin-left: 2%;
+            width: 100%;
+            margin-top: 1.0%;
+        }
+
+        .tbl-abc {
+            margin-left: 5%;
+            width: 100%;
+            font-size: 12px
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <main id="page-content-wrapper10" role="main">
+            <form id="frmStudentDetails">
+                <input type="hidden" id="hdnId" />
+                <div class="row">
+                    <div class="col-md-12 title mainh">
+                        Student Fee Details
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="fieldsec">
+                            <div class="col-md-4">
+                                <strong>Student Code /Name <span class="clr-str">*</span> </strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtStudentCode" placeholder="Search Student Code or Name" required="" onchange="getAutoCompleteList();getSemesterDetail(); " />
+                            </div>
+                            <div class="col-md-8">
+                                <div class=" btnss btn1">
+                                    <div class="searchbtn1" onclick="getStudentDetail();" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                                    <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+                <div id="divdetails" style="display:none; margin-top:10px">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="fieldsec">
+                                <div class="col-md-3">
+                                    <strong>Name </strong>
+                                    <input type="text" class="form-control inputFeild" id="txtName" readonly />
+                                </div>
+                                <div class="col-md-2">
+                                    <strong>Father Name </strong>
+                                    <input type="text" class="form-control inputFeild" id="txtFathername" readonly />
+                                </div>
+                                <div class="col-md-2">
+                                    <strong>Date Of Birth  </strong>
+                                    <input type="text" class="form-control inputFeild" id="txtDob" readonly />
+                                </div>
+                                <div class="col-md-2">
+                                    <strong>Batch </strong>
+                                    <input type="text" class="form-control inputFeild" id="txtSession" readonly />
+                                </div>
+                                <div class="col-md-2">
+                                    <strong>Course </strong>
+                                    <input type="text" class="form-control inputFeild" id="txtCourse" readonly />
+                                </div>
+                                <div class="col-md-2" style="display:none;">
+                                    <strong>Course Duration </strong>
+                                    <input type="text" class="form-control inputFeild" id="txtDuration" readonly />
+                                </div>
+
+                                <div class="col-md-2" style="display:none;">
+                                    <strong>Total Course Fee </strong>
+                                    <input type="text" class="form-control inputFeild" id="txtTotalFee" readonly />
+                                </div>
+                                <div class="col-md-2" style="display:none;">
+                                    <strong>Course Type </strong>
+                                    <input type="text" class="form-control inputFeild" id="txtCourseType" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--..... Scholarship Details (Start Here) .....-->
+                    <div class="row">
+                        <div class="col-md-12 title mainh">  Scholarship Details</div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="fieldsec">
+                                <div class="col-md-1">
+                                    <span class="forr-mting">Scholarship</span>
+                                </div>
+                                <div class="col-md-3">Yes <input type="radio" id="chkYes" name="scholarship" value="1" style="margin-top: 1rem">&nbsp;&nbsp;&nbsp; No <input type="radio" id="chkNo" name="scholarship" value="0" style="margin-top: 1rem" checked="checked"></div>
+
+                                <div class="col-md-12 cg" id="scholarshipDetails" style="display: none; margin-top: 1rem; float: left;">
+                                    <hr />
+                                    <div class="col-md-3">
+                                        <span class="forr-mting">Scholarship Type </span>
+                                        <select id="ddlScholarshipType" class="col-md-12 inputFeild"></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <span style="font-family:Verdana;font-size:1.3rem;  float:left;margin-top:1rem">Scholarship Amount In </span>
+                                        <select id="ddlAmountIn" class="col-md-12 inputFeild">
+                                            <option value="">--Select Amount In --</option>
+                                            <option value="1">Percentage(%)</option>
+                                            <option value="2">Rupees</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <span class="forr-mting">Amount</span>
+                                        <input type="number" class="form-control inputFeild" id="txtAmount" />
+                                    </div>
+                                    <div class="col-md-2">
+                                        <span class="forr-mting">Scholarship Duration</span>
+                                        <select id="ddlscholarshipDuraction" class="col-md-12 inputFeild">
+                                            <option value="" disabled selected>--Select--</option>
+                                            <option value="1">One Time Applicable</option>
+                                            <option value="2">Year Wise applicable</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <span class="forr-mting">Attachment</span>
+                                        <input type="file" class="form-control inputFeild" id="documentFile" onchange="validateSize();" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 btnss btn1">
+                        <div class="savebtn1" onclick="submitStudentFeeDetails()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                    <!--..... Scholarship Details (End Here) .....-->
+                    <!--..... Fee Installment Details (Start Here) .....-->
+                    <div class="row" style="display:none;">
+                        <div class="col-md-12 title mainh">Fee Installment Details</div>
+                    </div>
+                    <div class="row" style="display:none;">
+                        <div class="col-md-12">
+                            <div class="fieldsec">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-2">
+                                            <span class="forr-mting">Tution Fee :</span>
+                                            <label style="font-family: Verdana; font-size: 1.3rem;margin-left:1rem; margin-top: 1rem" id="lblTutionFee"></label>
+                                        </div>
+                                        <div class="col-md-2" style="display:none">
+                                            <span class="forr-mting">Examination Fee :</span>
+                                            <label style="font-family: Verdana; font-size: 1.3rem;margin-left:1rem; margin-top: 1rem" id="lblExaminationFee"></label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-12" style="margin-top:1rem">
+                                        <div class="col-md-2">
+                                            <span class="forr-mting">Installment Plan</span>
+                                        </div>
+                                        <div class="col-md-3">Yes <input type="radio" id="installmentYes" name="installment" value="1" style="margin-top: 1rem">&nbsp;&nbsp;&nbsp; No <input type="radio" id="installmentNo" name="installment" value="0" style="margin-top: 1rem" checked="checked"></div>
+                                    </div>
+                                </div>
+
+                                <div class="row" id="divInstallment" style="display:none">
+
+                                    <div class="col-md-12" style="margin-top:1rem;">
+                                        <hr />
+                                        <div class="col-md-3">
+                                            <select id="ddlYear" class="col-md-12 inputFeild" autocomplete="off">
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3">
+                                            <select id="ddlInstallment" class="col-md-12 inputFeild form-control" autocomplete="off">
+                                                <option value="">--Select installment--</option>
+                                                <option value="1">First Installment</option>
+                                                <option value="2">Second Installment</option>
+                                                <!--<option value="3">Third Installment</option>
+                                    <option value="4">Fourth Installment</option>-->
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <input type="number" class="col-md-12 inputFeild" id="txtInstallmentAmt" placeholder="Enter Installment Amount" autocomplete="off">
+
+                                        </div>
+                                        <div class="col-md-2"> <input type="text" onmouseover="(this.type='date')" onmouseout="(this.type='text')" class="form-control inputFeild" id="txtDuedate" placeholder="Enter Installment Due Date" autocomplete="off"></div>
+                                        <div class="col-md-2">
+                                            <div class="btnss" style="margin-top: 6px;">
+                                                <input type="button" id="btnAdd" style="margin-left:0px" class=" btn btn-info  addroe" onclick="addInstallmentDetails()" value="Add Row" autocomplete="off">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" style="display:none;">
+                        <div class="col-md-12" style="margin-top:1rem;">
+                            <div class="table-responsive">
+                                <table id="dtInstallmentDetails" class="table table-bordered table-striped table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th class="td_Year" style="display:none">Year/Semester</th>
+                                            <th class="td_YearShow">Year/Semester</th>
+                                            <th class="td_InstallmentNo" style="display:none">Installment No.</th>
+                                            <th class="td_InstallmentNoShow" style="display:none">Installment No.</th>
+                                            <th class="td_InstallmentAmt">Installment Amount</th>
+                                            <th class="td_date">Due Date</th>
+                                            <th class="td_Action" style="display: none">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <!--..... Fee Installment Details (End Here) .....-->
+                    <!--..... Hostel Details (Start Here) .....-->
+                    <div class="row" style="display:none;">
+                        <div class="col-md-12 title mainh">Hostel Details</div>
+                    </div>
+                    <div class="row" style="display:none;">
+                        <div class="col-md-12">
+                            <div class="fieldsec">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-1">
+                                            <strong>Hostel</strong>
+                                        </div>
+                                        <div class="col-md-3">Yes <input type="radio" id="hostelYes" name="hostel" value="" style="margin-top: 1rem"> No <input type="radio" name="hostel" value="" id="hostelNo" style="margin-top: 1rem" checked="checked"></div>
+                                    </div>
+                                </div>
+
+                                <div class="row" id="hostelDetails" style="display:none">
+
+                                    <div class="col-md-12">
+                                        <hr />
+                                        <div class="col-md-2">
+                                            <strong>Number of Month</strong>
+                                            <select id="ddlhostelMonth" class="col-md-12 inputFeild" onchange="calculateHostelFee();">
+                                            </select>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <strong>Hostel Fee</strong>
+                                            <input type="number" class="form-control inputFeild" id="hostelAmount" readonly />
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--..... Hostel Details (End Here) .....-->
+                </div>
+            </form>
+            <div class="row" id="StudentList">
+                <div class="col-md-12">
+                    <div class="just" id="serachArea">
+                        <div class="subheadtbl">List of Student</div>
+                        <div class="input-group">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction();" placeholder="Search Here" title="Type Keyword Name..">
+                            <div class="input-group-btn">
+                                <button class="btn btn-default">
+                                    <i class="glyphicon2 glyphicon-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table id="dtStudentList" class="table tabtle-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">S.No</td>
+                                    <td class="td_batch">Batch</td>
+                                    <td class="td_courseName">Course</td>
+                                    <td class="td_studentCode">Student Code</td>
+                                    <td class="td_studentName">Name</td>
+                                    <td class="td_fatherName">Father Name</td>
+                                    <td class="td_scholarshipType">Scholarship Type</td>
+                                    <td class="td_amountIn">Amount In</td>
+                                    <td class="td_amount">Amount</td>
+                                    <td class="td_scholarshipDuration">Scholarship Duration</td>
+                                    <td class="td_fileUpload">Attachment</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal printable autoprint" id="feeReceipt" style=" max-width: 900px;">
+                <div class="butnn-top" style="margin-top:-15px;">
+                    <a href="javascript" style="font-weight:900;font-size:17px;margin-right:-47px;" rel="modal:close">X</a>
+                </div>
+                <div class="butnn-top">
+                    <button type="button" onclick="printReport()" class="btn btn-primary btn-sm noprint"><i class="fa fa-print" aria-hidden="true"></i></button>
+                </div>
+                <div id='printMe' class="a4 p-vieww">
+                    <table class="table table-striped" style="border-collapse: collapse;">
+                        <thead>
+                            <tr>
+                                <td class="thead_colspan" colspan="15">
+                                    <div class="head">
+                                        <div class="report-heding" style="text-align:center;">
+                                            <div class="p-2">
+                                                <img style="margin-left:0px;" src="../images/Eralogonew.png" id="logo" />
+                                            </div>
+                                            <div class="p-2">
+                                                <h4 style="font-weight: bold;font-size:20px;text-align:center;margin-top: 0px;">
+                                                    Student Details
+                                                </h4>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </thead>
+                        <tr class="align">
+                            <td style="font-weight:bold">Batch</td>
+                            <td> <div id="td_batch"></div></td>
+                        </tr>
+                        <tr class="align">
+                            <td style="font-weight:bold">Course</td>
+                            <td> <div id="td_courseName"></div></td>
+                        </tr>
+                        <tr class="align">
+                            <td style="font-weight:bold;">Student Id</td>
+                            <td> <div id="td_studentCode"></div></td>
+                        </tr>
+                        <tr class="align">
+                            <td style="font-weight:bold;">Name of Candidate</td>
+                            <td> <div id="td_studentName"></div></td>
+                        </tr>
+                        <tr class="align">
+                            <td style="font-weight:bold;">Father Name</td>
+                            <td> <div id="td_fatherName"></div></td>
+                        </tr>
+                        <tr class="align">
+                            <td style="font-weight:bold;">Dob</td>
+                            <td> <div id="td_dob"></div></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:bold;">Scholarship Type </td>
+                            <td> <span id="td_scholarshipType"></span></td>
+                        </tr>
+                        <tr>
+                            <td style="font-weight:bold;">Scholarship Amount </td>
+                            <td> <span id="td_scholarshipAmount"></span></td>
+                        </tr>
+                    </table>
+
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/studentFeeDetails.js"></script>
+    <script>
+        function printDiv(divName) {
+            var printContents = document.getElementById(divName).innerHTML;
+            //alert(printContents);
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+        }
+        var printReport = function () {
+            var divToPrint = document.getElementById('printMe');
+            //  $("#img").show;
+            var style = "<style>";
+            style = style + "table {width: 100%;font: 0.7rem Calibri;}";
+            style = style + "thead { font-weight:bold;}";
+            style = style + "table, tr, td {text-align: center;}";
+            style = style + "tbody tr td {border: 1px solid black;}";
+            //style = style + "padding: 1px 3px;text-align: center;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+            //setTimeout(function () { newWin.close(); }, 200);
+        }
+    </script>
+</body>
+</html>

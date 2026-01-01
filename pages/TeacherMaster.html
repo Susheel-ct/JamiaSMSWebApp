@@ -1,0 +1,278 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Teacher Master</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="../assets/css/bootstrap-multiselect.css">
+    <style>
+        .multiselect.dropdown-toggle {
+            text-align: left;
+        }
+
+            .multiselect.dropdown-toggle b {
+                margin-left: 80%
+            }
+
+        .inputFeild {
+            height: 3rem !important;
+        }
+    </style>
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmTeacherMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title">
+                    ADD TEACHER
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec stufield">
+                        <!--..... College List ......-->
+                        <div class="col-md-2">
+                            <strong>College<span style="color:red">*</span></strong>
+                            <select id="ddlCollege" class="col-md-12 inputFeild" required="required" onchange="getCourseList1();"></select>
+                        </div>
+                        <!--..... Course List ......-->
+                        <div class="col-md-2">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse1" title="Course" class="col-md-12 inputFeild" required="required" multiple="multiple"><option value="">Course</option></select>
+                        </div>
+                        <!--..... Designation List ......-->
+                        <div class="col-md-2">
+                            <span>Designation<span style="color:red">*</span> </span>
+                            <select id="ddlDesignation" class="col-md-12 inputFeild" required="required"></select>
+                        </div>
+                        <!--..... Name ......-->
+                        <div class="col-md-2">
+                            <strong>Name<span style="color:red">*</span> </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtName" placeholder="Enter Name" required="required" />
+                        </div>
+                        <!--..... Father Name ......-->
+                        <div class="col-md-2">
+                            <strong>Father</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtFather" placeholder="Enter Father Name" />
+                        </div>
+                        <!--..... Mother Name ......-->
+                        <div class="col-md-2">
+                            <strong>Mother</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtMother" placeholder="Enter Mother Name" />
+                        </div>
+                        <!--..... DOB ......-->
+                        <div class="col-md-2">
+                            <strong>DOB </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="txtDOB" />
+                        </div>
+                        <!--..... Mobile ......-->
+                        <div class="col-md-2">
+                            <strong>Mobile<span style="color:red">*</span></strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtMobile" maxlength="10" placeholder="Enter Mobile No" required="" />
+                        </div>
+                        <!--..... Email ......-->
+                        <div class="col-md-2">
+                            <strong>Email</strong>
+                            <input type="email" class="col-md-12 inputFeild" id="txtEmail" placeholder="Enter Email ID" />
+                        </div>
+                        <!--..... Country ......-->
+                        <div class="col-md-2">
+                            <strong>Country</strong>
+                            <select id="ddlCountry" class="col-md-12 inputFeild" onchange="getStateList()"></select>
+                        </div>
+                        <!--..... State ......-->
+                        <div class="col-md-2">
+                            <strong>State</strong>
+                            <select id="ddlState" class="col-md-12 inputFeild" onchange="getCityList()"></select>
+                        </div>
+                        <!--..... City ......-->
+                        <div class="col-md-2">
+                            <strong>City</strong>
+                            <select id="ddlCity" class="col-md-12 inputFeild"></select>
+                        </div>
+                        <!--..... Current Address ......-->
+                        <div class="col-md-2">
+                            <strong>Current Address </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtCurrAddress" placeholder="Enter Current Address" />
+                        </div>
+                        <!--..... Permanent Address ......-->
+                        <div class="col-md-2">
+                            <strong>Permanent Address</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtPerAddress" placeholder="Enter Permanent Address" />
+                        </div>
+                        <!--..... Gender ......-->
+                        <div class="col-md-2">
+                            <strong>Gender <span style="color: red">*</span></strong>
+                            <select id="ddlGender" class="col-md-12 inputFeild" required>
+                                <option value="" disabled selected>Gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                            </select>
+                        </div>
+                        <!--..... Class PunchId ......-->
+                        <div class="col-md-2" style="display:none">
+                            <strong>Class PunchId</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="punchId" placeholder="Enter Punch Id" />
+                        </div>
+                        <!--..... Employee Id ......-->
+                        <div class="col-md-2">
+                            <strong>Employee Id<span style="color:red">*</span></strong>
+                            <input type="text" class="col-md-12 inputFeild" id="empId" placeholder="Enter Employee Id" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- EDUCATIONAL INFORMATION -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="mainh title">EDUCATIONAL INFORMATION</div>
+            </div>
+        </div>
+        <form id="frmEducationInfo">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <strong>Course </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtCourse" placeholder="Course" required="" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>University </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtUniversity" placeholder="University Name" required="" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Subject </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtSubject" placeholder="Subject" required="" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Pass Year</strong>
+                            <input type="number" class="col-md-12 inputFeild" id="txtPassingYear" placeholder="Year" required="" />
+                        </div>
+                        <div class="col-md-1">
+                            <strong>% </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtPercentage" maxlength="5" placeholder="Percentage" required="" />
+                        </div>
+                        <div class="col-md-1">
+                            <strong>Obt.Marks </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtMinMarks" maxlength="5" placeholder="Min Marks" required="" />
+                        </div>
+                        <div class="col-md-1">
+                            <strong>Max.Marks </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtMaxMarks" maxlength="5" placeholder="Max Marks" required="" />
+                        </div>
+                        <div class="col-md-1 btnss btn1">
+                            <button type="button" class="btn btnadd1" onclick="saveEduInfo()">ADD</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- EDUCATIONAL INFORMATION TABLE -->
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table id="dtEducationInfoList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_course">Course</td>
+                                <td class="td_university">University</td>
+                                <td class="td_subject">Subject</td>
+                                <td class="td_passingYear">Passing Year</td>
+                                <td class="td_per">%</td>
+                                <td class="td_minMarks">Min Marks</td>
+                                <td class="td_maxMarks">Max Marks</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- EXPERIENCE INFORMATION -->
+        <div class="row">
+            <div class="col-md-12 mainh title">EXPEREINCE INFORMATION</div>
+        </div>
+        <form id="frmExperienceInfo">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <strong>Organization </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtOrganization" placeholder="Organization Name" required="" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>From Date</strong>
+                            <input type="date" class="col-md-12 inputFeild" id="txtFromDate" required="" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>To Date </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="txtToDate" required="" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>CTC </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtCTC" maxlength="6" placeholder="CTC" required="" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Leaving Reason</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtLeavingReason" placeholder="Enter Leaving Reason" required="" />
+                        </div>
+                        <div class="col-md-1 btnss btn1">
+                            <button type="button" class="btn btnadd1" onclick="saveExpInfo()" id="addExpInfo">ADD</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!-- EXPERIENCE INFORMATION TABLE -->
+        <div class="row" style="margin-top:10px;">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table id="dtExpInfoList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_organization">Organization</td>
+                                <td class="td_fromDate">From Date</td>
+                                <td class="td_toDate">To Date</td>
+                                <td class="td_CTC">CTC</td>
+                                <td class="td_leavingReason">Leaving Reason</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12">
+                        <div class="btnss">
+                            <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                            <div class="savebtn1" onclick="saveTeacher()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                            <div style="display:none" id="btnSave">Save</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/TeacherMaster.js"></script>
+   </body>
+</html>

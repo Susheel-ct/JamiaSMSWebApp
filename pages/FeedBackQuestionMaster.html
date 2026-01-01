@@ -1,0 +1,280 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Feedback Question Master</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <script src="../assets/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="../assets/css/bootstrap-multiselect.css">
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        #comment {
+            height: 30px;
+            width: 18px;
+        }
+        .blink-text {
+            color: red; /* Optional: change color */
+            font-weight: bold;
+            border-bottom: none !important;
+            text-decoration: none !important;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            -webkit-transition: .4s;
+            transition: .4s;
+        }
+
+            .slider:before {
+                position: absolute;
+                content: "";
+                height: 24px;
+                width: 24px;
+                left: 4px;
+                bottom: 4px;
+                background-color: white;
+                -webkit-transition: .4s;
+                transition: .4s;
+            }
+
+        input:checked + .slider {
+            background-color: #7397f9;
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px #2196F3;
+        }
+
+        input:checked + .slider:before {
+            -webkit-transform: translateX(26px);
+            -ms-transform: translateX(26px);
+            transform: translateX(26px);
+        }
+
+
+        .slider.round {
+            border-radius: 34px;
+        }
+
+            .slider.round:before {
+                border-radius: 50%;
+            }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 56px;
+            height: 30px;
+        }
+
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0;
+            }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmFeedBackQuesMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Add Feedback Question Master
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="fieldsec">
+                        <div class="col-md-12">
+                            <!--=== Feed Back Form Type ===-->
+                            <div class="col-md-3">
+                                <strong>
+                                    Form Type <span style="color:red">*</span>
+                                    <span style="font-size: 16px !important;">
+                                        <a class="blink-text" href="FeedBackFormMaster.html">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+</a>
+                                    </span>
+                                </strong>
+                                <select id="ddlformType1" class="col-md-12 inputFeild" required style="height:33px;" onchange="getSectionList();"></select>
+                            </div>
+                            <!--=== Course List ===-->
+                            <div class="col-md-3">
+                                <strong>Course<span style="color:red">*</span> </strong>
+                                <select id="ddlCourse" class="col-md-12 inputFeild" required="" multiple="multiple" style="height:33px;"></select>
+                            </div>
+                            <!--=== Section List ===-->
+                            <div class="col-md-3">
+                                <strong>Section</strong> <span style="font-size: 16px !important;"><a class="blink-text" onclick="showModal();">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+</a></span>
+                                <select id="ddlSection" class="col-md-12 inputFeild" style="height:33px;" onchange="getFeedBackQuesList();"><option value="0" >--Select--</option></select>
+                            </div>
+                            <!--=== Question Number ===-->
+                            <div class="col-md-3">
+                                <strong>Question No.</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="questionNumber" style="height:33px;" min="0" />
+                            </div>
+                        </div>
+                        <div class="col-md-12" style="margin-top: 1rem;">
+                            <!--=== Question ===-->
+                            <div class="col-md-4">
+                                <strong>Question<span style="color:red">*</span> </strong>
+                                <textarea id="txtQuestion" class="col-md-12 inputFeild" rows="2" cols="2" placeholder="Enter Feedback Question ???" style="height: 33px;"></textarea>
+                            </div>
+                            <!--=== Response Type ===-->
+                            <div class="col-md-3">
+                                <strong>Question Type<span style="color:red">*</span> </strong>
+                                <select id="ddlQuestionType" class="col-md-12 inputFeild" required="" onchange=" getOptionList();" style="height:33px;"></select>
+                            </div>
+                            <!--=== Option Values ===-->
+                            <div class="col-md-3" id="optionContainer" style="display: none;">
+                                <strong id="spn_option">Option Values</strong>
+                                <div id="optionList"></div>
+                            </div>
+                            <!--=== Comment Field ===-->
+                            <div class="col-md-2">
+                                <strong>Include Comments Field</strong><br />
+                                <input type="checkbox" id="comment" />
+                            </div>
+                        </div>
+                    </div>
+                    <!--=== Submit and Reset Burtton ===-->
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="saveFeedBQues()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl">
+                        List of Feedback Question
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--=== Get Question here ===-->
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:51vh;">
+                    <table id="dtFeedBAckQuestList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.No.</td>
+                                <td class="td_FormType">Form Type</td>
+                                <td class="td_course">Course</td>
+                                <td class="td_sectionNumber">Section No.</td>
+                                <td class="td_section">Section</td>
+                                <td class="td_QuestionsNumber">Question No</td>
+                                <td class="td_Questions">Question</td>
+                                <td class="td_QuestionsType">Question Type</td>
+                                <td class="td_option">Option</td>
+                                <td class="td_isComment">Is Comment</td>
+                                <td class="td_status">Status</td>
+                                <td class="td_action" style="width:7%;">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!--=== FeedBack Section Master ===-->
+        <div id="modalSectionMaster" class="modal" style="max-width: 1100px!important;height:90%; ">
+            <div style="display:none;">
+                <a href="javascript:void(0);" rel="modal:close" class="close">
+                    &times;
+                </a>
+            </div>
+            <div class="modal-body" style="padding:0px 0px 0px 0px; margin-top:10px; ">
+                <div class="col-md-12" style=" margin-top:-23px;">
+                    <div class="col-md-12 title" style="margin-bottom:2rem;text-align:center;">
+                        FeedBack Section Master
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!--=== Feed Back Form Type ===-->
+                        <div class="col-md-4">
+                            <span>Form Type<span style="color:red">*</span> </span>
+                            <select id="ddlformType" class="col-md-12 inputFeild" required="" style="height:33px;"></select>
+                        </div>
+                        <!--=== Number ===-->
+                        <div class="col-md-3">
+                            <span>Index<span style="color:red">*</span> </span>
+                            <input type="number" class="col-md-12 inputFeild" id="sectionNumber" style="height:33px;" min="0" />
+                        </div>
+                        <!--=== Section ===-->
+                        <div class="col-md-5">
+                            <span>Section<span style="color:red">*</span></span>
+                            <textarea id="txtsection" class="col-md-12 inputFeild" rows="2" cols="2" placeholder="Enter Section here.... ???" style="height: 33px;"></textarea>
+                        </div>
+                    </div>
+                    <!--=== Submit and Reset Burtton ===-->
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="reset()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="submitSection()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave1">Save</div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="just">
+                        <div class="subheadtbl">
+                            List of Section
+                        </div>
+                        <div class="input-group">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--=== Get Question here ===-->
+                <div class="col-md-12 marginTop1rem">
+                    <div class="table-responsive commontbl" style="max-height:45vh;">
+                        <table id="dtSectionList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">S.No.</td>
+                                    <td class="td_FeedBackType">Feedback Type</td>
+                                    <td class="td_SectionNumber">Section Index</td>
+                                    <td class="td_section">Section</td>
+                                    <td class="td_status">Status</td>
+                                    <td class="td_action" style="width:10%;">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <a href="javascript" style="float: right; margin-bottom:1rem;margin-top:1rem;" rel="modal:close" class="btn btn-danger ">Close</a>
+                </div>
+            </div>
+        </div>
+    </div>
+   <script src="../javascript/script.js"></script>
+   <script src="../javascript/FeedBackQuestionMaster.js"></script>
+</body>
+</html>

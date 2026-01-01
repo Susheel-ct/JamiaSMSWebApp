@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>COURSE WISE PAYMENT APPROVAL</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmPaymentApproval">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Course Wise Payment Approval
+                    <div class="title-border" style="width:36rem"></div>
+                </div>
+            </div>
+        </div><!---End of row-->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Payment Status</span>
+                    <select id="ddlPaymentStatus" class="col-md-12 inputFeild" required="required">
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Declined">Declined</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Enrollment No / Student Name<span style="color:red">*</span> </span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtEnrollmentNo" placeholder="Search Student Enrollment No or Name" required="" onchange="getAutoCompleteList()" />
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Semester<span style="color:red"></span> </span>
+                    <select id="ddlSemester" class="col-md-12 inputFeild">
+                        <option value="">---Select Semester---</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Session<span style="color:red">*</span> </span>
+                    <select id="ddlSession" class="col-md-12 inputFeild" required="required"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2 ">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 0.3rem">Payment Mode</span>
+                    <select id="ddlPaymentMode" class="col-md-12 inputFeild">
+                        <option value="Cash">Cash</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="NEFT">NEFT</option>
+                        <option value="RTGS">RTGS</option>
+                        <option value="DD">DD</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" onclick="getPendingApproval()" class="btn btn-success btn-sm" id="btnSearch" style="margin-top:2.4rem;">Search</button>
+                    <button type="button" onclick="clearAllConrols(clearControls())" class="btn btn-warning btn-sm" id="btnReset" style="margin-top:2.4rem;">Reset</button>
+                </div>
+                <div id="divApprovedDeclined">
+                    <div class="col-md-2" style="margin-top:2.5rem; font-size:medium;">
+                        <input type="radio" class="paymentStatus" name="paymentStatus" value="Approved" checked>Approved &nbsp;&nbsp;
+                        <input type="radio" class="paymentStatus" name="paymentStatus" value="Declined">Declined
+                    </div>
+                    <div class="col-md-1">
+                        <button type="button" onclick="savePendingApproval()" class="btn btn-success btn-sm" id="btnSubmit" style="margin-top:2.4rem;">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="row">
+        <div class="col-md-12" style="margin-top:1rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <div class="input-group">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                    <div class="input-group-btn">
+                        <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                    </div>
+                </div>
+                <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                    <table id="dtPaymentApprovalList" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="info">
+                                <td class="td_checkBox"></td>
+                                <td class="td_id" style="display:none">/td>
+                                <td class="td_paymentDate" onclick="sortData(1)">Payment Date<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_feeAmount" onclick="sortData(2)">Fee Amt<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_paidAmt" onclick="sortData(3)">Paid Amt<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_receiptNo" onclick="sortData(4)">Receipt No<i class="fa fa-fw fa-sort"></i></td>
+								<td class="td_studentName" onclick="sortData(4)">Student Name<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_paymentMode" onclick="sortData(5)">Payment Mode<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_paymentStatus" onclick="sortData(6)">Payment Status<i class="fa fa-fw fa-sort"></i></td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/CourseWiseFeePaymentApproval.js"></script>
+
+</body>
+</html>

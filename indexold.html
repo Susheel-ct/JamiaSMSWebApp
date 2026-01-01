@@ -1,0 +1,151 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Management System</title>
+    <link href="assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link href="stylesheet/style.css" rel="stylesheet" />
+    <link href="stylesheet/login.css" rel="stylesheet" />
+
+    <style>
+        .glow {
+            font-size: 24px;
+            color: #fff;
+            text-align: center;
+            -webkit-animation: glow 1s ease-in-out infinite alternate;
+            -moz-animation: glow 1s ease-in-out infinite alternate;
+            animation: glow 1s ease-in-out infinite alternate;
+        }
+
+        @-webkit-keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 30px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;
+            }
+
+            to {
+                text-shadow: 0 0 30px #fff, 0 0 40px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6, 0 0 60px #ff4da6, 0 0 70px #ff4da6, 0 0 80px #ff4da6;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="loginBg">
+    <section class="fullHeight bg-dark-over ng-scope">
+
+
+        <div class="container">
+            <div class="row">
+                <div class="col-md-5 col-xs-12">
+                    <div class="login-form-section">
+                        <div class="login-area">
+                            <div class="login-bg">
+                                <div class="row">
+                                    <div class="col-md-12 col-xs-12">
+                                        <img src="images/eraLogo.png" />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-xs-12">
+                                        <div class="titlesection">
+                                            <span class="headtitle">Era University</span><br>
+                                            <span class="subtitle">Student Management System</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="fieldsection">
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <!--<select id="ddlLoginType" class="form-control formfield" required="">
+                                        <option>Select Login Type</option>
+                                        <option value="Admin">Admin</option>
+                                        <option value="User">User</option>
+                                        <option value="Teacher">Teacher</option>
+                                        <option value="Student">Student</option>
+                                        </select>-->
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <input type="text" class="col-md-12 col-xs-12 form-control formfield" placeholder="Enrollment No." id="username" required="" autocomplete="off" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <input type="password" class="col-md-12 form-control formfield" placeholder="Password" id="password" required="" autocomplete="off" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-xs-12">
+                                        <!--<h4 class="forgotpass">Forgot Password?</h4>-->
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-top:10px">
+                                    <div class="col-md-12 col-xs-12">
+                                        <button type="button" id="btnLogin" onclick="login()" class="btn btn-warning submitbtn">Sign In</button>
+                                    </div>
+                                    <div class="col-md-12 col-xs-3" style="margin-top:15px;font-size:18px">
+                                        <button type="button" id="btnForgetPassword" onclick="ForgetPassword()" style="border-radius:15px;background: #000;border: solid 1px #000;color: white;">Forgot Password</button>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12 col-xs-12">
+                                        <div class="footersection">
+                                            <h4 class="loginTextFooter">
+                                                We respect your privacy<br />
+                                                We hate spam as much as you do.
+                                            </h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                    <div class="col-md-7 col-xs-12">&nbsp;</div>
+                </div>
+
+                <div class="col-md-3 col-xs-3"></div>
+                <div class="col-md-3 col-xs-9"><a class="glow" style="background-color: black;font-family: cursive;cursor: pointer;text-decoration:none;" target="_blank" href="studentFeedback1.html">&nbsp;&nbsp;&nbsp;Student Feedback&nbsp;&nbsp;&nbsp;</a></div>
+            </div>
+        </div>
+
+        <!--MODAL POPUP-->
+        <div id="modalStudentInfo" class="modal" style="max-width: 30%;height:300px; position: center;  left:30rem;margin-top:150px;background-color:whitesmoke">
+            <p id="heading2" style="font-weight: bold; text-align: center; font-size: large;margin-left: -2%;margin-top:25px;display:none">Forget Password</p>
+            <div style="background-color:white;margin-bottom: 0;margin-top:10px" id="dtCancelForm" class="table table-bordered table-striped table-hover">
+                <div class="row" style="margin-top: 0.8%;margin-bottom: 5%;">
+
+                    <div class="col-md-3" style="margin-left:15px;font-size:16px;margin-top:1%"><b>Enrollment No.</b></div>
+                    <div class="col-md-3">
+                        <input type="text" style="width:200px ;border: solid 2px #000;" class="col-md-12 inputFeild" placeholder="Enrollment No." id="enrollmentNo" required="" autocomplete="off" />
+                    </div>
+                    <br />
+                   </div>
+                <div class="row" style="margin-top:-19px;margin-bottom: 5%; margin-left:4px">
+                    <div class="col-md-3" style="font-size:16px;margin-top:2%"><b>Mobile No.</b></div>
+                    <div class="col-md-3">
+                        <input type="number" style="width:200px ;border: solid 2px #000;" class="col-md-12 inputFeild" placeholder="Mobile No." id="mobileNo" required="" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-12 col-xs-12" style="margin-left:200px;margin-top:15px">
+                    <button type="button" id="btnSubmit" onclick="getPassword()"  class="btn btn-danger submitbtn">Submit</button>
+                </div>
+            </div>
+
+            <a  id="btnclose" onclick="Close()" style="float: right; margin-top: 20px;margin-right: 25px" rel="modal:close" class="btn btn-danger btn-xs">Close</a>
+        </div>
+    </section>
+      </div>
+        
+    <!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>-->
+   <!-- <script src="assets/js/jquery.min.js"></script>-->
+    <script src="javascript/Login.js"></script>
+</body>
+</html>

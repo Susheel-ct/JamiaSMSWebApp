@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>ADMIT CARD</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Admit Card
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>        
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-3">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Session</span>
+                    <select id="ddlSession" class="col-md-12 inputFeild"></select>
+                </div>
+                <div class="col-md-3">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course</span>
+                    <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemesterList()"></select>
+                </div>
+                <div id="divSemester">
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Semester</span>
+                        <select id="ddlSemester" class="col-md-12 inputFeild"></select>
+                    </div>
+                </div>
+                <div id="divProfessional" style="display:none;">
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Professional</span>
+                        <select id="ddlProfessional" class="col-md-12 inputFeild"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-6"></div>
+                <div class="col-md-3">
+                    <button type="button" onclick="getAdmitCard()" class="btn btn-success btn-sm" id="btnSearch" style="margin-top: 0.5rem;">Search</button>
+                    <button type="button" class="btn btn-warning btn-sm" onclick="clearAllControls()" id="btnReset" style="margin-top: 0.5rem;">Reset</button>
+                </div>
+                <div class="col-md-3"></div>
+            </div>
+        </div>
+
+        <div id="admitCard" style="display:none;">
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9">
+                        <div class="table-responsive">
+                            <table id="dtAdmitCardList" class="table table-bordered table-striped table-hover">
+                                <thead>
+                                    <tr class="info">
+                                        <td class="td_SNo">S.No</td>
+                                        <td class="td_Name">Name</td>
+                                        <td class="td_StudentCode">Code</td>
+                                        <td class="td_EnrollmentNo">Enrollment No</td>
+                                        <td class="td_Course">Course</td>
+                                        <td class="td_Semester">Semester</td>
+                                        <td class="td_Professional">Professional</td>
+                                        <td class="td_RollNo">Roll No</td>
+                                        <td class="td_ExamType">Exam Type</td>
+                                        <td class="td_Action">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/AdmitCard.js"></script>
+    
+</body>
+</html>

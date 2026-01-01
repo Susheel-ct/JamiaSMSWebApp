@@ -1,0 +1,912 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Admission Form</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <!-- jQuery Modal Popup -->
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+     <style>
+        img,select,tr {
+         cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <form id="frmStudentMaster">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-3 title" style="font-size:2rem">
+                   PERSONAL DETAILS
+                   
+                </div>
+				<div class="col-md-5">
+				
+                    <h3>Student ID : <span id="stuId"></span></h3>
+                  <br/> 
+                </div>
+            </div>
+        </div><!---End of row-->
+ <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-8">
+                        <span style="color:red;font-weight: 600 !important;font-size: 1.5rem !important;">
+                            Note:1-Student Name,Father's Name ,Mother's Name And  Date Of Birth  should be as per High School Marksheet<br/>
+                            2-Don't Add Prefix Like Mr.,Mrs or Dr Etc with student name.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        <div class="row">
+            <div class="col-md-12" style="margin-top:1rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">First Name<span style="color: red">*</span></span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="text" class="col-md-12 inputFeild" required placeholder="first name" id="fname"  style="text-transform: uppercase;" />
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Middle Name
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="text" class="col-md-12 inputFeild" placeholder="middle name" id="mname" style="text-transform: uppercase;" />
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Last Name</span>
+                </div>
+                <div class="col-md-2 w15">
+                     <input type="text" class="col-md-12 inputFeild" placeholder="last name" id="lname" style="text-transform: uppercase;" />
+                </div>
+            </div>
+
+            <div class="col-md-12" style="margin-top: 1rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Date of Birth</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="date" class="col-md-12 inputFeild" placeholder="last name" id="dob" />
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Gender<span style="color: red">*</span></span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select required id="ddlGender" class="col-md-12 inputFeild" >
+						<option value="" disabled selected>Select</option>
+						<option value="male">Male</option>
+						<option value="female">Female</option>
+					</select>
+                </div>
+                <div id="divSemester">
+                    <div class="col-md-1 w12" style="width:10%">
+                        <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Domicile</span>
+                    </div>
+                    <div class="col-md-2 w15">
+                        <input type="text" class="col-md-12 inputFeild" placeholder="city name" id="domicile" />
+                    </div>
+                </div>
+               
+            </div>
+
+			 <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Father Name</span>
+                </div>
+                <div class="col-md-2 w15">                   
+					<input type="text" class="col-md-12 inputFeild" placeholder="father name" id="fatherName" />
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Mother Name</span>
+                </div>
+                <div class="col-md-2 w15">	                   
+					<input type="text" class="col-md-12 inputFeild" placeholder="mother name" id="motherName" />
+                </div>
+                
+            </div>
+
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Birth State</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select id="birthState" class="col-md-12 inputFeild" onchange="getCityList()"></select>
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Birth City</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="text" class="col-md-12 inputFeild" placeholder="city name" id="birthCity" />
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+				<div class="col-md-1 w12" style="width:10%">
+                    <!--<span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Punch In Id</span>-->
+                </div>
+                <div class="col-md-2 w15">                   
+					<!--<input type="text" class="col-md-12 inputFeild" placeholder="city name" id="punchId" />-->
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Nationality</span>
+                </div>
+                <div class="col-md-2 w15">                   
+					<select id="nationality" class="col-md-12 inputFeild"></select>
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Preferred Language</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="text" class="col-md-12 inputFeild" id="preLanguage" placeholder="language"  />
+                </div>
+                
+            </div>
+
+			<div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family: Verdana; font-size:1.3rem; float: left; margin-top: 1rem">Religion</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select id="ddlReligion" class="col-md-12 inputFeild">
+                        <option value="" >Select</option>
+                        <option value="Islam">Islam</option>
+                        <option value="Hinduism">Hinduism</option>
+                        <option value="Christianity">Christianity</option>
+                        <option value="Sikhism">Sikhism</option>
+                        <option value="Jainism">Jainism</option>
+                    </select>
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family: Verdana; font-size:1.3rem; float: left; margin-top: 1rem">Category</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select id="ddlCategory" class="col-md-12 inputFeild"></select>
+                </div>
+				 <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family: Verdana; font-size:1.3rem; float: left; margin-top: 1rem"></span>
+                </div>
+                <div class="col-md-2 w15">                  
+					Is Hostel<input class="col-md-12" type="checkbox" id="isHostel"/>
+                </div>
+               
+
+            </div>
+
+			<div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Blood Group</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select id="bloodGroup" class="col-md-12 inputFeild">
+						<option value="" disabled selected>Select</option>
+						<option value="A+">A+</option>
+						<option value="A-">A-</option>
+						<option value="B+">B+</option>
+						<option value="B-">B-</option>
+						<option value="AB+">AB+</option>
+						<option value="AB-">AB-</option>
+						<option value="O+">O+</option>
+						<option value="O-">O-</option>
+					</select>
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Eye Colour</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="text" class="col-md-12 inputFeild" placeholder="eye colour" id="eyeColor" />
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Identity mark</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="text" class="col-md-12 inputFeild" placeholder="identity mark" id="identityMark" />
+                </div>
+            </div>
+
+			<div class="col-md-12" id="adhar" style="margin-top: 1rem">
+                <div class="col-md-2"></div>
+              
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Adhar Number</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="number" class="col-md-12 inputFeild" placeholder="adhar number" id="adharNumber" />
+                </div>
+     <div class="col-md-1" style="width:20vh">
+                    <label>Punching Id</label>
+                </div>
+                <div class="col-md-2">
+                    <input type="number" class="col-md-12 form-control" id="punchId" />
+                </div>
+            </div>
+
+			<div class="col-md-12" style="margin-top: 1rem">
+                <div class="col-md-2"></div>
+				<div class="col-md-1 w12">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Session<span style="color: red">*</span> </span>
+                </div>
+                <div class="col-md-1 w15" style="width:12%">
+                    <select required id="ddlSession" class="col-md-12 inputFeild" ></select>
+                </div>
+                <div class="col-md-1 w12" >
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">College<span style="color: red">*</span></span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select required id="ddlCollege" class="col-md-12 inputFeild" ></select>
+                </div>
+                <div class="col-md-1 w12" >
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Course<span style="color: red">*</span></span>
+                </div>
+                <div class="col-md-1 w15">
+                    <select required id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()" ></select>
+                </div>
+                <div id="divSemester">
+                    <div class="col-md-1 w12">
+                        <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Semester<span style="color: red">*</span> </span>
+                    </div>
+                    <div class="col-md-1 w15" style="width:10%">
+                        <select required id="ddlSemester" class="col-md-12 inputFeild" ><option value="">--Select Semester--</option></select>
+                    </div>
+                </div>              
+            </div>
+
+			<br/>
+			<div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-7 title" style="font-size:2rem">
+                   CONTACT DETAILS                  
+                </div>				
+                      
+        </div>
+    </div>
+	<br/>
+
+			 <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Mobile Number</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="number" class="col-md-12 inputFeild" id="mobileNo" placeholder="0123456789"  />
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Alternate Mobile No</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="number" class="col-md-12 inputFeild" id="alterMobileNo" placeholder="9876543210"  />
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">E-mail</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="email" class="col-md-12 inputFeild" placeholder="abcd@email.com" id="email"/>
+                </div>
+            </div>
+
+	<br/>
+			<div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-7 title" style="font-size:2rem">
+                    CORRESPONDENCE ADDRESS                 
+                </div>				
+            <!--<div class="col-md-11 w81" style="padding-left: 18%;width:96%">				
+                <hr style="margin-top:0;border: 2px solid darkgray;">
+            </div> -->           
+        </div>
+    </div>
+	<br/>
+
+			<div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem;float:left;margin-top:1rem">Address</span>
+                </div>
+                <div class="col-md-5 w15" style="width: 43.4%;">
+                   <input type="text" class="col-md-12 inputFeild" placeholder="address" id="coresAddress" />
+                </div>						
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem;float:left;margin-top:1rem">Zip Code</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="text" class="col-md-12 inputFeild" placeholder="zip code" id="zipCode" />
+                </div>
+            </div>
+
+
+			 <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem;float:left;margin-top:1rem">Country</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select id="coresCountry" class="col-md-12 inputFeild" onchange="getCorrespondenceStateList()"></select>
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">State</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select id="coresState" class="col-md-12 inputFeild" onchange="getCorrespondenceCityList()"></select>
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">City</span>
+                </div>
+                <div class="col-md-2 w15">
+					<select id="coresCity" class="col-md-12 inputFeild"></select>                   
+                </div>
+            </div>
+
+     <br/>
+			<div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-7 title" style="font-size:2rem">
+                    PERMANENT ADDRESS   &nbsp;&nbsp;&nbsp;  <span style="font-size:12px;color:black"><input type="checkbox" id="checkbox">&nbsp;Same as correspondence address</span>	&nbsp;&nbsp;&nbsp;  <span style="font-size:12px;color:black"><input type="checkbox" id="checkbox1">&nbsp;Same as permanent address</span>               
+                </div>			
+            <!--<div class="col-md-11 w81" style="padding-left: 18%;width:96%">				
+                <hr style="margin-top:0;border: 2px solid darkgray;">
+            </div> -->           
+        </div>
+    </div>
+	<br/>  
+		<div id="permanentAddress">
+			<div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Address</span>
+                </div>
+                <div class="col-md-5 w15" style="width: 43.4%;">
+                   <input type="text" class="col-md-12 inputFeild" placeholder="address" id="permaAddress" />
+                </div>						
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Zip Code</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <input type="text" class="col-md-12 inputFeild" placeholder="zip code" id="permazipCode" />
+                </div>
+            </div>
+
+
+			 <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Country</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select id="permaCountry" class="col-md-12 inputFeild" onchange="getPermanentStateList()"></select>
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">State</span>
+                </div>
+                <div class="col-md-2 w15">
+                    <select id="permaState" class="col-md-12 inputFeild" onchange="getPermanentCityList()"></select>
+                </div>
+                <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">City</span>
+                </div>
+                <div class="col-md-2 w15">
+					<select id="permaCity" class="col-md-12 inputFeild"></select>                   
+                </div>
+            </div>
+		</div>
+
+
+        </div>
+    </form>
+    <!-- HORIZONTAL ROW  -->
+
+	<br/>
+    <div class="row">
+        <div class="col-md-12" style="margin-top: 0.2rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-9 w81">
+                <hr style="margin-top:0;">
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+
+			<div class="col-md-12" style="background-color: darkgray;">
+                <div class="col-md-3"></div>
+
+				 <div class="col-md-1 w12">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Photo</span>
+                </div>
+                <div class="col-md-3 w15">
+                    <input type="file" class="col-md-12 inputFeild" id="filePhoto" onchange="validatePhoto()" />
+                </div>
+                 <div class="col-md-1 w12" style="width:10%">
+                    <span style="font-family: Verdana; font-size: 1.4rem; font-weight: bold; float: left; margin-top: 1rem">Signature</span>
+                </div>
+                <div class="col-md-3 w15">
+                    <input type="file" class="col-md-12 inputFeild" id="fileSign" onchange="validateSign()" />
+                </div>              
+            </div>
+
+	 <br/>
+			<div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-7 title" style="font-size:2rem">
+                    PARENTAL DETAILS	             
+                </div>			
+            <!--<div class="col-md-11 w81" style="padding-left: 18%;width:96%">				
+                <hr style="margin-top:0;border: 2px solid darkgray;">
+            </div> -->           
+        </div>
+    </div>
+	<br/>  
+			 <form id="frmRelationInfo">
+			<div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Relation <span style="color: red">*</span></span>
+                   <select required id="relation" class="col-md-12 inputFeild">
+						<option value="" disabled selected>Select</option>
+                       <option value="Spouse">Spouse</option>
+						<option value="Father">Father</option>
+						<option value="Mother">Mother</option>
+						<option value="Brother">Brother</option>
+						<option value="Sister">Sister</option>
+						<option value="Uncle">Uncle</option>
+						<option value="Aunt">Aunt</option>
+				   </select> 
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">name <span style="color: red">*</span></span>
+                    <input required type="text" class="col-md-12 inputFeild" id="relationName" placeholder="name"  />
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem;margin-left:-1rem">Occupation</span>
+                    <input type="text" class="col-md-12 inputFeild" id="relationOccupation" placeholder="Occupation"  />
+                </div>
+                <div class="col-md-1">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Mobile </span>
+                    <input type="number" class="col-md-12 inputFeild" id="relationMobile" placeholder="0123456789"  />
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">E-mail</span>
+                    <input type="email" class="col-md-12 inputFeild" id="relationEmail" placeholder="email@email.com" />
+                </div>               
+                <div class="col-md-1" style="display:none">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Photo</span>
+                   photo
+                </div>
+				<div class="col-md-1" style="display:none">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Sign</span>
+                   sign
+                </div>
+                <div class="col-md-1">
+                    <label for="forBtnAdd">&nbsp;</label>
+                    <button type="button" class="btn btn-sm" style="margin-top: 3.6rem;margin-left: 1.1rem;font-weight: bold;color: hsl(0, 0%, 100%);background: #867b7b;" onclick="addRelationInfo()">ADD</button>
+                </div>
+            </div>
+			<div class="row">
+                <div class="col-md-12" style="margin-top: 0.2rem">
+                    <div class="col-md-12">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-9 w81">
+                            <div class="table-responsive">
+                                <table id="dtRelationInfoList" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <td class="td_relation">Relation</td>
+                                            <td class="td_name">Name</td>
+                                            <td class="td_occupation">Occupation</td>
+                                            <td class="td_mobile">Mobile</td>
+                                            <td class="td_email">E-mail</td>
+                                            <td class="td_photo">Photo</td>
+											<td class="td_sign">Sign</td>
+                                            <td class="td_relAction">Action</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-1"></div>
+                    </div>
+                </div>
+            </div>
+			</form>
+
+	
+			<div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-7 title" style="font-size:2rem">
+                    STUDENT EDUCATIONAL INFORMATION            
+                </div>			
+           <!-- <div class="col-md-11 w81" style="padding-left: 18%;width:96%">				
+                <hr style="margin-top:0;border: 2px solid darkgray;">
+            </div>-->            
+        </div>
+    </div>
+	<br />
+
+    <form id="frmEducationInfo">
+        <div class="row">
+            <!-- STUDENT EDUCATIONAL INFORMATION -->
+            
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Degree</span>
+                    <input required type="text" class="col-md-12 inputFeild" id="txtDegree" placeholder="Degree Name"  />
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Board</span>
+                    <input required type="text" class="col-md-12 inputFeild" id="txtBoard" placeholder="Board Name"  />
+                </div>
+                <div class="col-md-1">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Subject</span>
+                    <input required type="text" class="col-md-12 inputFeild" id="txtSubject" placeholder="Subject"  />
+                </div>
+                <div class="col-md-1">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Year</span>
+                    <input required type="number" class="col-md-12 inputFeild" id="txtPassingYear" placeholder="Eg: 2019"  />
+                </div>
+                <div class="col-md-1">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">% </span>
+                    <input required type="text" class="col-md-12 inputFeild" id="txtTotPer" maxlength="5" placeholder="Percentage"  />
+                </div>
+                <div class="col-md-1">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Min.Marks</span>
+                    <input required type="text" class="col-md-12 inputFeild" id="txtMinMarks" maxlength="5" placeholder="Min Marks"  />
+                </div>
+                <div class="col-md-1">
+                    <span style="font-family:Verdana;font-size:1.3rem;float:left;margin-top:1rem">Max.Marks </span>
+                    <input required type="text" class="col-md-12 inputFeild" id="txtMaxMarks" maxlength="5" placeholder="Max Marks"  />
+                </div>
+                <div class="col-md-1">
+                    <label for="forBtnAdd">&nbsp;</label>
+                    <button type="button" class="btn btn-sm" style="margin-top: 3.6rem;margin-left: 1.1rem;font-weight: bold;color: hsl(0, 0%, 100%);background: #867b7b" onclick="addEducationInfo()">ADD</button>
+                </div>
+            </div>
+            <!-- EDUCATIONAL INFORMATION TABLE -->
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 0.2rem">
+                    <div class="col-md-12">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-9 w81">
+                            <div class="table-responsive">
+                                <table id="dtEducationInfoList" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <td class="td_degree">Degree</td>
+                                            <td class="td_board">Board</td>
+                                            <td class="td_subject">Subject</td>
+                                            <td class="td_passingYear">Passing Year</td>
+                                            <td class="td_totPer">%</td>
+                                            <td class="td_minMarks">Min Marks</td>
+                                            <td class="td_maxMarks">Max Marks</td>
+                                            <td class="td_action">Action</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <form id="frmMCIInfo">
+        
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-10" style="text-transform:uppercase;font-size: 16px;">Details of compulsory rotatory internship   </div>            
+            </div>
+            
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-3">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Institution</span>
+                    <input required type="text" class="col-md-12 inputFeild" id="institution" placeholder="Institution Name"  />
+                </div>
+                <div class="col-md-1" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">From</span>
+                    <input required type="date" class="col-md-12 inputFeild" id="from" />
+                </div>
+                <div class="col-md-1" style="width:10%">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">To</span>
+                    <input required type="date" class="col-md-12 inputFeild" id="to" />
+                </div>                
+                <div class="col-md-4" style="width:30%">
+                    <span style="font-family:Verdana;font-size:1.3rem;float:left;margin-top:1rem">Whether hospital is recognised by M.C.I for internship</span>
+                    <input required type="text" class="col-md-12 inputFeild" id="recognised" placeholder=""  />
+                </div>
+                <div class="col-md-1">
+                    <label for="forBtnAdd">&nbsp;</label>
+                    <button type="button" class="btn btn-sm" style="margin-top: 3.6rem;margin-left: 1.1rem;font-weight: bold;color: hsl(0, 0%, 100%);background: #867b7b" onclick="addMCIInfo()">ADD</button>
+                </div>
+            </div>
+            <!-- EDUCATIONAL INFORMATION TABLE -->
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 0.2rem">
+                    <div class="col-md-12">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-9 w81">
+                            <div class="table-responsive">
+                                <table id="dtMCIList" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <td class="td_ins">Institution</td>
+                                            <td class="td_from">From</td>
+                                            <td class="td_to">To</td>
+                                            <td class="td_mci">Recognised by M.C.I or not</td>                                          
+                                            <td class="td_action">Action</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-10" style="text-transform:uppercase;font-size: 16px;">Details of any prizes or distinctions during MBBS Course   </div>            
+            </div>
+        <div class="col-md-12">
+               <div class="col-md-2"></div>
+            <div class="col-md-9 inputfield"><input type="text" class="col-md-12 inputFeild" id="prize" placeholder="type.."  /></div>
+             
+            </div>
+    </form>
+
+    <div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-7 title" style="font-size:1.6rem">
+                    PERMANENT REGISTRATION DETAILS          
+                </div>
+        </div>
+    </div>
+	<br />
+    
+			<div class="col-md-12">
+                <div class="col-md-2"></div>
+                
+                <div class="col-md-5">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Name of Medical Council</span>
+                    <input type="text" class="col-md-12 inputFeild" id="council" placeholder="type.."  />
+                </div>
+              
+                <div class="col-md-4">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Permanent Registration No.</span>
+                    <input type="text" class="col-md-12 inputFeild" id="prn" placeholder="type.." />
+                </div>               
+                             
+            </div>
+			
+	
+     <div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-7 title" style="font-size:1.6rem">
+                  MARKS OF NEET QUALIFIED        
+                </div>
+        </div>
+    </div>
+	<br />
+    
+			<div class="col-md-12">
+                <div class="col-md-2"></div>
+                
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">NEET Roll No./Testing ID</span>
+                    <input type="text" class="col-md-12 inputFeild" id="neetRollNo" placeholder="type.."  />
+                </div>
+              
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Category</span>
+                    <input type="text" class="col-md-12 inputFeild" id="neetCategory" placeholder="type.." />
+                </div>  
+                 <div class="col-md-2" style="margin-top: -19px;">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">NEET Marks (Score out of 1500 for PG/Score out of 750 for UG)</span>
+                    <input type="number" class="col-md-12 inputFeild" id="neetMarks"  />
+                </div>
+              
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">All India NEET-PG 2017 Ranking</span>
+                    <input type="text" class="col-md-12 inputFeild" id="neetRanking" placeholder="type.." />
+                </div>  
+                <div class="col-md-1">
+                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Result</span>
+                    <input type="text" class="col-md-12 inputFeild" id="neetResult" placeholder="type.." />
+                </div>               
+                             
+            </div>	
+
+
+    <div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-7 title" style="font-size:1.6rem">
+                  PRESENT EMPLOYMENT (If any)       
+                </div>
+        </div>
+    </div>
+	    
+			<div class="col-md-12">
+                <div class="col-md-2"></div>                
+                <div class="col-md-9">                   
+                    <input type="text" class="col-md-12 inputFeild" id="presentEmp" placeholder="type.."  />
+                </div> 
+                             
+            </div>	
+
+     <div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-8 title" style="font-size:1.5rem">
+                  HAVE YOU EVER TAKEN A MEDICATION FOR ANY CHRONIC,PSYCHIATRIC/NON PSYCHIATRIC MEDICAL PROBLEM?    
+                </div>
+        </div>
+    </div>
+	
+			<div class="col-md-12">
+                <div class="col-md-2"></div>                
+                <div class="col-md-9">                   
+                    <input type="text" class="col-md-12 inputFeild" id="medication" placeholder="type.."  />
+                </div> 
+                             
+            </div>
+    
+     <div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-8 title" style="font-size:1.5rem">
+                  HAVE YOU EVER DONE ANYTHING POTENTIALLY LIFE-THREATENING ?
+                </div>
+        </div>
+    </div>	
+			<div class="col-md-12">
+                <div class="col-md-2"></div>                
+                <div class="col-md-9">                   
+                    <input type="text" class="col-md-12 inputFeild" id="lifeThreatening" placeholder="type.."  />
+                </div> 
+                             
+            </div>	
+
+
+     <div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+			<div class="col-md-8 title" style="font-size:1.5rem">
+                 DO YOU TAKE ALCOHOL OR OTHER DRUGS ?   
+                </div>
+        </div>
+    </div>	
+			<div class="col-md-12">
+                <div class="col-md-2"></div>                
+                <div class="col-md-9">                   
+                    <input type="text" class="col-md-12 inputFeild" id="alcohol" placeholder="type.."  />
+                </div> 
+                             
+            </div>
+    <br />
+    <!-- STUDENT ATTACHMENT INFORMATION  -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-md-2"></div>
+            <div class="col-md-9 title" style="font-size:2rem">
+                DOCUMENT ATTACHMENT INFORMATION
+            </div>
+            <!--<div class="col-md-11 w81" style="padding-left: 18%;width:96%">				
+                <hr style="margin-top:0;border: 2px solid darkgray;">
+            </div>-->
+        </div>
+        <div class="col-md-12" style="margin-top: 0.2rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-9 w81">
+                <div class="table-responsive">
+                    <table id="dtAttachmentList" class="table table-striped">
+                        <thead>
+                            <tr id="trAttachment">
+                                <td class="td_DocumentTypeId" style="display: none"></td>
+                                <td class="td_DocumentType">Document Type</td>
+                                <td class="td_Attachment">Attachment</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-md-5"></div>
+            <div class="col-md-3">
+               <!-- <button type="button" class="btn btn-success btn-sm" onclick="saveAttachmentFinally()" id="">Save</button>
+                <button type="button" class="btn btn-warning btn-sm" onclick="resetStudent()" id="">Reset</button>-->
+
+                 <img style="width: 16vh;margin-top:3rem;" onclick="clearControls()"  id="btnReset" src="../images/reset_btn.png"/> 
+                  <img style="width: 16vh;margin-top:3rem;" onclick="saveAttachmentFinally()" id="" src="../images/submit_btn.png"/>
+
+                <div style="display:none" id="btnSave">Save</div>
+            </div>
+            <div class="col-md-4"></div>
+        </div>
+    </div>
+    <br />
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/StudentMaster1.js"></script>
+
+	 <script type="text/javascript">     
+
+    $(document).ready(function(){
+	//alert();
+		$("#checkbox").on("click", function(){
+         if (this.checked) { 
+			$('#permanentAddress').hide();	
+			
+			 $("#permaAddress").val($("#coresAddress").val()); 
+             $('#permaCountry option[value="'+$("#coresCountry").val()+'"]').attr("selected", "selected");              
+             $('#permaState').append($('<option value="'+$("#coresState").val()+'">'+$("#coresState option:selected").text()+'</option>').attr("selected", "selected"));
+             $('#permaCity').append($('<option value="'+$("#coresCity").val()+'">'+$("#coresCity option:selected").text()+'</option>').attr("selected", "selected"));
+             $("#permazipCode").val($("#zipCode").val());  
+
+		  } else {
+			$('#permanentAddress').show();
+		  }
+		});
+
+	});
+    </script>
+
+	<script type="text/javascript">     
+
+    $(document).ready(function(){
+	//alert();
+		$("#checkbox1").on("click", function(){
+         if (this.checked) { 
+		
+			
+			 $("#coresAddress").val($("#permaAddress").val()); 
+             $('#coresCountry option[value="'+$("#permaCountry").val()+'"]').attr("selected", "selected");              
+             $('#coresState').append($('<option value="'+$("#permaState").val()+'">'+$("#permaState option:selected").text()+'</option>').attr("selected", "selected"));
+             $('#coresCity').append($('<option value="'+$("#permaCity").val()+'">'+$("#permaCity option:selected").text()+'</option>').attr("selected", "selected"));
+             $("#zipCode").val($("#permazipCode").val());  
+
+		  } else {
+			$('#correspondenceAddress').show();
+		  }
+		});
+		
+	});
+    </script>
+</body>
+</html>

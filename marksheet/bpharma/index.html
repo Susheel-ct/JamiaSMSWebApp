@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+       <title>Marksheet BPharma Main</title>
+       <link rel="stylesheet" href="css/custom.css">
+       <link rel="stylesheet" href="css/bootstrap.min.css">
+       <script src="js/bootstrap.min.js"></script>
+		<script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>     
+       <script src="js/bpharma.js"></script>
+	    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> 
+
+		 <script>
+	      $(document).ready(function () {   
+			    getStudentMarksDetails(); 
+		    });
+	  </script>
+    </head> 
+    <body class="bg"> c
+
+        <button style="float: right;margin-top:5%;margin-right:6%;" onclick="finalConfirm()">Save SGPA</button>
+        <button style="float: right;margin-top:5%;margin-right:1%;" onclick="printDiv('printMe')"><img src="../../images/print.png" alt="Print"> </button>
+
+        <div id='printMe' class="a4">
+
+            <h4 style="text-align: center;font-weight: bold;margin-top: 1%" id="college"></h4>
+            <h4 style="text-align: center;font-weight: bold;font-size: 16px;">Statement of Marks</h4>
+            <p style="text-align: center;font-weight:bold;font-size: 15px;"><span id="course"></span>  <span id="sem1"></span> <!--& <span id="sem2"></span>--> Examination <span id="batch"></span> </p>
+
+            <br />
+            <table style="margin-left: 3%;width: 96%" class="personal_info">
+                <tr>
+                    <td>NAME OF CANDIDATE</td>
+                    <td>:</td>
+                    <td><div id="name"></div></td>
+                    <td>ENROLLMENT No. </td>
+                    <td>:</td>
+                    <td><div id="enrollNo"></div></td>
+                </tr>
+                <tr>
+                    <td>FATHER'S NAME</td>
+                    <td>:</td>
+                    <td><div id="fatherName"></div></td>
+                    <td>ROLL No.</td>
+                    <td>:</td>
+                    <td><div id="rollNo"></div></td>
+                </tr>
+            </table>
+
+
+
+            <table id="table" class="table1 mark_head" style="width: 94%;margin-left: 3%;margin-top: 10px">
+
+                <thead>
+                    <tr style="height: 35px;">
+                        <td style="font-size: 14px" rowspan="2">Name of Subjects <br> <span class="first_sem"></span></td>
+                        <td style="font-size: 14px" colspan="9">Theory</td>
+                        <td style="font-size: 14px" colspan="9">Practical</td>
+                        <td style="font-size: 14px" rowspan="2">Total Marks</td>
+                    </tr>
+                    <tr style="border:1px solid">
+                        <td>Code</td>
+                        <td>Th-CP</td>
+                        <td>Th-Max.</td>
+                        <td>IA-Max</td>
+                        <td>Th-Max Total</td>
+                        <td>Th-Obt.</td>
+                        <td>IA-Obt.</td>
+                        <td>Th-Obt Total</td>
+                        <td>th-GP</td>
+                        <td>Code</td>
+                        <td>Pr-CP</td>
+                        <td>Pr-Max</td>
+                        <td>IA-Max</td>
+                        <td>Pr-Max Total</td>
+                        <td>Pr-Obt</td>
+                        <td>IA-Obt</td>
+                        <td>Pr-Obt Total</td>
+                        <td>Pr-GP</td>
+                    </tr>
+                </thead>
+
+            </table>
+
+
+            <table id="table1" class="table2 mark_head" style="width: 94%;margin-left: 3%;margin-top: 2px">
+                <tr style="height: 35px;">
+                    <td style="font-size: 14px" width="35px" rowspan="2">Name of Subjects <br> <span class="second_sem"></span></td>
+                    <td style="font-size: 14px" colspan="9">Theory</td>
+                    <td style="font-size: 14px" colspan="9">Practical</td>
+                    <td style="font-size: 14px" rowspan="2">Total Marks</td>
+                </tr>
+                <tr style="border:1px solid">
+                    <td>Code</td>
+                    <td class="td_cp">Th-CP</td>
+                    <td>Th-Max.</td>
+                    <td>IA-Max</td>
+                    <td>Th-Max Total</td>
+                    <td>Th-Obt.</td>
+                    <td>IA-Obt.</td>
+                    <td>Th-Obt Total</td>
+                    <td class="td_cp">Th-GP</td>
+                    <td>Code</td>
+                    <td class="td_cp">Pr-CP</td>
+                    <td>Pr-Max</td>
+                    <td>IA-Max</td>
+                    <td>Pr-Max Total</td>
+                    <td>Pr-Obt</td>
+                    <td>IA-Obt</td>
+                    <td>Pr-Obt Total</td>
+                    <td class="td_cp">Pr-GP</td>
+                </tr>
+
+            </table>
+
+            <table id="dtStudentMarksUpdate" class="table" style="width: 94%;margin-left: 3%;margin-top:5px;font-weight: bold;">
+                <thead>
+                    <tr style="font-size: 12px;" id="head">  </tr>
+                    <tr style="font-size: 12px;" id="heading">  </tr>
+
+                </thead>
+                <tbody>
+
+                    <tr style="font-size: 12px;" id="grandResult">  </tr>
+                </tbody>
+
+
+            </table>
+
+            <!--<table id="table2" class="result" style="width: 94%;margin-left: 3%;margin-top:5px;font-weight: bold;">
+
+    <head>
+        <tr>
+            <td style="font-size: 13px" colspan="2">1st Year</td>
+
+        </tr>
+        <tr style="height: 35px;">
+            <td style="font-size: 13px" rowspan="2">Total Marks Obtained</td>
+            <td style="font-size: 13px"><span class="first_sem"></span> </td>
+            <td style="font-size: 13px"><span class="second_sem"></span> </td>
+            <td style="font-size: 13px">Grand Total</td>
+        </tr>
+    </head>
+        <body></body>
+
+
+    </table>-->
+            <span style=" font-size: 15px; margin-left: 88%; font-weight: bold" id="showSgpa"><!--Result Declared vide notification no. <span id="noticeNo"></span>....... -->CGPA : <span id="spnCgpa"></span></span>
+            <br>
+            <span style="font-size: 14px; margin-left: 5%; font-weight: bold"><!--Result Declared vide notification no. <span id="noticeNo"></span>....... -->Dated - <span id="resultDate"></span></span>
+
+            <table style="margin-top: 40px;width: 90%;margin-left: 5%;font-family: verdana;font-size: 10px">
+                <tr>
+                    <td style="width: 30%"><strong>Checked By</strong></td>
+                    <td style="width: 30%"><strong>Officer I/c Results</strong></td>
+                    <td style="width: 30%;padding-left: 10%;margin-top: -20px">
+                        <strong>Controller of Examinations</strong>
+                    </td>
+                </tr>
+
+            </table>
+            <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 2px;margin-bottom: 1px">
+
+            <table style="margin-left: 3%">
+                <tr>
+                    <td style="font-weight: bold;font-size: 10px"><u>NOTES :-</u>	1. In case of any discrepancy the marks as entered in the University Marks Register shall be final.</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;font-size: 10px">
+                        2. Abbreviations:A=Absent,D=Distinction,NA=Not Applicable,Th=Theory,Max=Maximum Marks ,IA=Internal Assessment,Pr=Practical,Obt=Marks Obtain,PCP=Promoted with Carry Paper,PWG=Paas with Grace,CP=Credit Point,GP=Grade Point,SGPA=Semester Grade Point Average,CGPA=Cumulative Grade Point Average.<br />
+                        3. Minimum passing marks is 50% in theory & practical examination seperately in each subject.
+                    </td>
+                </tr>
+            </table>
+            <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 1px;margin-bottom: 0px">
+            <p style="font-weight: bold;font-size: 14px;margin-left: 3%">SARFARAZGANJ, HARDOI ROAD, LUCKNOW- 226003(U.P.) Webstie : <span style="font-size: 11px">www.erauniversity.in</span></p>
+
+        </div>
+
+		 
+    	
+ <script type="text/javascript">
+       	
+       	shortcut.add("ctrl+p", function() {
+
+       		var printContents = document.getElementById("printMe").innerHTML;
+			var originalContents = document.body.innerHTML;
+			document.body.innerHTML = printContents;
+			window.print();
+			document.body.innerHTML = originalContents;
+
+       		 });
+       </script>
+
+    </body> 
+</html>
+
+ <script type="text/javascript">
+     function printDiv(divName) {
+
+         var printContents = document.getElementById(divName).innerHTML;
+         //alert(printContents);
+         var originalContents = document.body.innerHTML;
+         document.body.innerHTML = printContents;
+         window.print();
+         document.body.innerHTML = originalContents;
+     }
+       </script>
+       <script type="text/javascript">
+           shortcut.add("ctrl+p", function () {
+               //alert();
+               var printContents = document.getElementById("printMe").innerHTML;
+               var originalContents = document.body.innerHTML;
+               document.body.innerHTML = printContents;
+               window.print();
+               return false;
+               document.body.innerHTML = originalContents;
+           });
+       </script>

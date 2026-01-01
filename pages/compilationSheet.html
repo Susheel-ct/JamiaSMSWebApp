@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Compilation Sheet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        table tbody tr td {
+            background-color: white;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 33%;
+            margin-top: 5%;
+        }
+
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+    
+
+<body>
+   
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                    <div class="col-md-12 title mainh">
+                        COMPILATION SHEET
+                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Session<span style="color:red">*</span> </strong>
+                            <select id="ddlSession" onchange="showdata();" class="col-md-12 inputFeild"><option value="">Session</option></select>
+                        </div>
+
+                        <div id="divBatch">
+                            <div class="col-md-3">
+                                <strong>Batch<span style="color:red">*</span> </strong>
+                                <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">Bacth*</option></select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span> </strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()"><option value="">Course</option></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Semester<span style="color:red">*</span> </strong>
+                            <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList()"><option value="">Semester</option></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Exam Type<span style="color:red">*</span> </strong>
+                            <select onchange="showdata();" id="examType" class="col-md-12 inputFeild">
+                                <option value="">ExamType</option>
+                                <option value="1">Main</option>
+                                <option value="2">Supplementary</option>
+                            </select>
+                        </div>
+                            <div class="col-md-3">
+                                <strong>From </strong>
+                                <input type="date" class="col-md-12 inputFeild" id="txtFromDate" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <strong>To </strong>
+                                <input type="date" class="col-md-12 inputFeild" id="txtToDate" />
+                            </div>
+                    </div>
+
+                    <div class="btnss">
+                        <div class="searchbtn1" onclick="getStudentMarksReport()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div id="studentMarksUpdate" style="display:none">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="exp-in">
+                        <div class="exp"><button type="button" onclick="printReport()" class="btn disallowbtn">Print</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div id="loader" style="display:none" class="loader"></div>
+                <div class="col-md-12" style="margin-top:20px">
+                    <div class="col-md-12">
+                        <div class="table-responsive" id="printarea">
+
+                            <h3 style="text-align: center;font-weight: bold;">ERA UNIVERSITY LUCKNOW</h3>
+                            <!--<p style="text-align: center;">Sarfarazganj, Hardoi Road, Lucknow-226003</p>-->
+
+                            <table id="dtStudentMarksUpdate" class="table" style="width:100%">
+                                <thead>
+                                    <tr id="headerTop"></tr>
+
+                                    <tr id="topheading"> </tr>
+                                    <tr style="font-size: 12px;" id="heading">  </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+
+                                <tfoot>
+                                    <tr style="margin-top: 45px;font-family: verdana;font-size: 10px;margin-bottom:10px;">
+
+                                        <td style="width: 20%;padding-top: 70px;"><strong>Tabulator-l</strong></td>
+                                        <td style="width: 21%;padding-top: 70px;"><strong>Tabulator-ll</strong></td>
+                                        <td colspan="2" style="width: 20%;padding-top: 70px;"><strong>Joint Controller<br /> of Examinations</strong></td>
+                                        <td colspan="2" style="width: 15%;padding-top: 70px;"><strong>Controller <br />of Examinations</strong></td>
+                                        <td colspan="2" style="width: 20%;padding-top: 70px;"><strong>Vice Chancellor</strong></td>
+
+                                    </tr>
+
+                                </tfoot>
+
+                            </table>
+                            <div class="col-md-4"></div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/compilationSheet.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+	
+</body>
+</html>

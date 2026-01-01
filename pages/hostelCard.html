@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>CURRENCY MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+	 <script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+</head>
+
+<style type="text/css">
+       	@media print { 
+       		* {-webkit-print-color-adjust:exact;}
+       		
+       		#printMe {
+       			display: block;
+       		}
+			.print {
+				margin-left:20%;
+			}
+  #section-to-print {
+    position: absolute;
+    left: 50px;
+    top: 0px;
+  }
+  .print_area {
+  	width: 99%;border:1px solid;margin-left: 0;margin-top: 0;margin-bottom: 0;
+  }
+  
+}
+       </style>
+
+<body class="bg">
+
+<button style="float: right;margin-top:5%;margin-right:6%;" onclick="printDiv('printMe')"><img src="../images/print.png" alt="Print"> </button>
+        <div id="header"></div>
+       
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9">
+                        <hr style="margin-top:.5rem" />                      
+                        <div id='printMe' class="a4_hostelCard table-responsive"  style="margin-top:2px;">
+                           
+						   <div class="print" style="width: 378px;height: 220px; margin-top: 0px; background-color: whitesmoke; border-radius: 6px;padding: 6px;border:1px solid;">
+
+							<table style="width: 370px; font-size: 12px; margin-top: 0%; color: black;">
+			    				<tr>
+			    					<img style="width: 10%;float: left;padding: 3px 3px;" src="../images/eraLogo.png" alt=""/>	
+									
+									<p id="college" style="font-weight: bold;color:#800000;text-transform: uppercase;margin-left: 15%;font-size: 12px;"></p>
+			    				</tr>
+							</table>
+
+							<table style="width: 100%; font-size: 12px; margin-top: -1%; color: black;">
+			    				<tr>
+									<td>
+			    						<span id="photo"></span>
+									</td>
+									<td >
+									<div style="margin-left:3px;">
+			    						<table style="font-size: 11px; margin-top: 0%; color: black;">
+													
+														<tr>
+                                                            <td style="font-weight: bold;width:20%">Session</td>
+                                                            <td style="width:5%"><b>:</b></td>
+                                                            <td id="session" style="font-weight: bold;width:40%"> </td>															  
+															  
+                                                            <td id="photo" style="font-weight: bold;width:15%"></td>
+                                                        </tr>
+														</table>
+														<table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+														<tr>
+                                                            <td style="font-weight: bold;width:25%">Course</td>
+                                                            <td style="width:5%"><b>:</b></td>
+                                                            <td id="course" style="font-weight: bold;"></td>
+                                                           
+                                                        </tr>
+														</table>
+                                                    <table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+                                                        <tr>
+                                                            <td style="font-weight: bold;width: 25%">Student Name</td>
+                                                            <td style="width: 5%; font-weight: bold;">:</td>
+                                                            <td id="fname" style="width: 75%;font-weight: bold;">
+                                                                
+                                                            </td>
+                                                        </tr>
+														
+                                                        <tr>
+                                                            <td style="font-weight: bold;">Father Name</td>
+                                                            <td><b>: </b></td>
+                                                            <td id="fatherName" style="font-weight: bold;"></td>
+                                                        </tr>
+                                                      
+                                                        <tr>
+                                                            <td style="font-weight: bold;">Mobile No. </td>
+                                                            <td><b>:</b></td>
+                                                            <td id="mobile" style="font-weight: bold;"> </td>
+                                                        </tr>
+														<tr>
+                                                            <td style="font-weight: bold;">Date Of Birth</td>
+                                                            <td><b>:</b></td>
+                                                            <td id="dob" style="font-weight: bold;"> </td>
+                                                        </tr>
+														</table>
+														<table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+														<tr>
+                                                            <td style="font-weight: bold;width:23%">Eye Colour</td>
+                                                            <td style="width:5%"><b>:</b></td>
+                                                            <td id="eyeColor" style="font-weight: bold;width:18%"></td>
+
+															  <td style="font-weight: bold;width:23%">Blood Group</td>
+                                                            <td style="width:5%"><b>:</b></td>
+                                                            <td id="bloodGroup" style="font-weight: bold;width:15%"></td>
+                                                        </tr>	
+														</table>
+														<table style="width: 300px; font-size: 11px; margin-top: 0px; color: black;">
+														<tr>
+                                                            <td style="font-weight: bold;width:23%">Address</td>
+                                                            <td style="width:5%"><b>:</b></td>
+                                                            <td id="coresAddress" style="font-weight: bold;width:18%"></td>	
+                                                        </tr>	
+														</table>
+									</div>
+									</td>
+			    				</tr>
+							</table>
+
+							<table style="width: 100%; font-size: 12px; margin-top: 0%; color: black;">
+			    				<tr>
+									<td>
+			    						<p></p>
+									</td>
+									<td>
+			    						<input style="border:none;margin-top: 8px;" type="text" id="barcode"/>
+									</td>
+									<td>
+			    						<p></p>
+									</td>
+								</tr>
+								<tr>
+									<td>
+			    						<p>Librarian</p>
+									</td>
+									<td>
+			    						
+									</td>
+									<td>
+			    						<p>Signature</p>
+									</td>
+								</tr>
+							</table>	
+
+										
+							</div>
+                        
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+            </div>
+            <script src="../javascript/script.js"></script>
+           <script src="../javascript/hostelCard.js"></script>
+
+		    <script type="text/javascript">       
+			function printDiv(divName){
+			
+				var printContents = document.getElementById(divName).innerHTML;
+				//alert(printContents);
+				var originalContents = document.body.innerHTML;
+				document.body.innerHTML = printContents;
+				window.print();
+				document.body.innerHTML = originalContents;
+			}	
+       </script>
+       <script type="text/javascript">       	
+	       	shortcut.add("ctrl+p", function() {
+				//alert();
+	       		var printContents = document.getElementById("printMe").innerHTML;
+				var originalContents = document.body.innerHTML;
+				document.body.innerHTML = printContents;
+				window.print();
+				return false;
+				document.body.innerHTML = originalContents;
+	       		 });
+       </script>
+</body>
+</html>

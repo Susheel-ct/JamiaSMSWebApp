@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>USER LOGIN MASTER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="../assets/css/bootstrap-multiselect.css">
+    <style>
+        .multiselect.dropdown-toggle {
+            text-align: left;
+        }
+        .multiselect.dropdown-toggle b {
+                margin-left: 80%
+        }
+       .inputFeild {
+            height: 3rem !important;
+       }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmUserLogin">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    USER LOGIN MASTER
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-12">
+                            <!--College List-->
+                            <div class="col-md-3">
+                                <strong>College <span style="color:red">*</span> </strong>
+                                <select id="ddlCollege" class="col-md-12 inputFeild" required="required" onchange="getCourseList();"></select>
+                            </div>
+                            <!--Course List-->
+                            <div class="col-md-3">
+                                <span>Course<span style="color:red">*</span> </span>
+                                <select id="ddlCourse" class="col-md-12 inputFeild" multiple="multiple" required="required"></select>
+                            </div>
+                            <!--User Name-->
+                            <div class="col-md-3">
+                                <strong>User Name<span style="color:red">*</span> </strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtUserName" required autocomplete="off" placeholder="Enter User Name" />
+                            </div>
+                            <!--Password-->
+                            <div class="col-md-3">
+                                <strong>Password <span style="color:red">*</span> </strong>
+                                <input type="password" class="col-md-12 inputFeild" id="txtPassword" autocomplete="off" required placeholder="Enter Password" />
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <!--Name-->
+                            <div class="col-md-3">
+                                <strong>Name<span style="color:red">*</span> </strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtName" required placeholder="Enter Name" />
+                            </div>
+                            <!--Email-->
+                            <div class="col-md-3">
+                                <strong>Email<span style="color:red">*</span> </strong>
+                                <input type="email" class="col-md-12 inputFeild" id="txtEmail" required placeholder="Enter Email" />
+                            </div>
+                            <!--Mobile-->
+                            <div class="col-md-3">
+                                <strong>Mobile<span style="color:red">*</span> </strong>
+                                <input type="number" class="col-md-12 inputFeild" id="txtMobileNo" required placeholder="Enter Mobile" maxlength="10" />
+                            </div>
+                            <!--Department List-->
+                            <div class="col-md-3">
+                                <span>Department<span style="color:red">*</span> </span>
+                                <select id="ddlDepartment" class="col-md-12 inputFeild" required="required"></select>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <!--Role List-->
+                            <div class="col-md-3">
+                                <span>Role<span style="color:red">*</span> </span>
+                                <select id="ddlRole" class="col-md-12 inputFeild" required="required"></select>
+                            </div>
+                            <!--Designation List-->
+                            <div class="col-md-3">
+                                <span>Designation<span style="color:red">*</span> </span>
+                                <select id="ddlDesignation" class="col-md-12 inputFeild" required="required"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Button-->
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="saveUserLogin()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl">
+                        List of Users
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:31vh;">
+                    <table id="dtUserLogin" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">SNo</td>
+                                <td class="td_college">College</td>
+                                <td class="td_course">Course</td>
+                                <td class="td_userName">User</td>
+                                <td class="td_password">Password</td>
+                                <td class="td_name">Name</td>
+                                <td class="td_email">Email</td>
+                                <td class="td_mobileNo">Mobile</td>
+                                <td class="td_department">Department</td>
+                                <td class="td_role">Role</td>
+                                <td class="td_designation">Designation</td>
+                                <td class="td_action" style="width:9rem;">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/UserLoginMaster.js"></script>
+</body>
+</html>

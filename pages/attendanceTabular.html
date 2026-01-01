@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Tabular Report</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+     <style>
+      
+      .loader {
+  border: 4px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 4px solid #096279;
+  border-bottom: 4px solid #096279;
+
+  width: 35px;
+  height: 35px;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+  float: right;
+    margin-right: 33%;
+    margin-top: 5%;
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmStudentMarksUpdate">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                   Tabular Report
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>              
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Session</span>
+                    <select id="ddlSession" onchange="showdata();" class="col-md-12 inputFeild"></select>
+                </div>
+
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course</span>
+                    <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()"></select>
+                <!--<select id="ddlCourse" class="col-md-12 inputFeild" onchange="getProfessional()"></select>-->
+                </div>
+               
+                    <div class="col-md-2">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Semester</span>
+                        <select id="ddlSemester" class="col-md-12 inputFeild" ></select>
+                    </div>
+              
+                 <div class="col-md-2">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">From</span>                      
+                            <input type="date" class="col-md-12 inputFeild" id="fromdate"/>
+                    </div>
+                <div class="col-md-2">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">To</span>
+                        <input type="date" class="col-md-12 inputFeild" id="todate"/>
+                    </div>            
+                </div>		
+
+            <div class="col-md-12">
+                <div class="col-md-5"></div>
+                <div class="col-md-2" style="margin-top:10px">
+                    <button type="button" onclick="getStudentMarksReport()" class="btn btn-success btn-sm" id="btnSearch" style="margin-top:2rem;width: 100%;">Search</button>                 
+                </div>
+
+            </div>
+            </div>	
+    </form>
+    
+    <div id="studentMarksUpdate" style="display:none">
+        <button type="button" onclick="printReport()" class="btn btn-primary btn-sm" style="margin-top:1rem;width: 10%;float:right">Print</button>
+        <div class="row">
+             <div id="loader" style="display:none" class="loader"></div>
+            <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="table-responsive" id="printarea">
+                        <table id="dtStudentMarksUpdate" class="table">
+                            <thead>
+                                <tr id="topheading">
+                                </tr>
+                                <tr style="font-size: 12px;" id="heading" >  </tr>                                							
+                             </thead>
+                            <tbody>
+                              
+                            </tbody>
+
+                        </table>
+						<div class="col-md-4"></div>
+						
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/attendanceTabular.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+	
+</body>
+</html><!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+</head>
+<body>
+
+</body>
+</html>

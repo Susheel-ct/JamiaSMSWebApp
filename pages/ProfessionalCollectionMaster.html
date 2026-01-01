@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Professional Collection Master</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div id="header"></div>
+        <form id="frmProfessionalCollection">
+            <input type="hidden" id="hdnId"/>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:3rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Course <span style="color:red">*</span></span>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="ddlCourse" class="col-md-12 inputFeild" required="required"></select>
+                    </div>
+                    <div class="col-md-1">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Session <span style="color:red">*</span> </span>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="ddlSession" class="col-md-12 inputFeild" required="required"></select>
+                    </div>
+                    <div class="col-md-1">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Professional <span style="color:red">*</span></span>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="ddlProfessional" class="col-md-12 inputFeild" required="required"></select>
+                    </div>
+                </div>
+               
+                <div class="col-md-12" style="margin-top: 1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Fee Amt <span style="color:red">*</span></span>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="col-md-12 inputFeild" id="txtFeeAmount" placeholder="Enter Fee Amount" required="required" />
+                    </div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2">
+                        <button type="button" class="btn btn-success btn-sm" onclick="saveProfessionalCollection()" id="btnSave">Save</button>
+                        <button type="button" class="btn btn-warning btn-sm" onclick="clearControls()" id="btnReset">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9">
+                        <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="dtProfessionalCollectionList" class="table table-bordered table-striped table-hover">
+                                <thead>
+                                    <tr class="info">
+                                        <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_course" onclick="sortData(1)">Course<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_session" onclick="sortData(2)">Session<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_professional" onclick="sortData(3)">Professional<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_feeAmount" onclick="sortData(4)">Fee Amount<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_action">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+            </div>
+            <script src="../javascript/script.js"></script>
+           <script src="../javascript/ProfessionalCollectionMaster.js"></script>
+           
+            
+</body>
+</html>

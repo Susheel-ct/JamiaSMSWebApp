@@ -1,0 +1,197 @@
+﻿  
+<!--<style>
+    .sidebar-wrapper li:first-child {
+        background: #e2c79c !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+     .sidebar-wrapper li:nth-child(2) {
+        background: #d9b67a !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-wrapper li:nth-child(3) {
+        background: #cfa85b !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-wrapper li:nth-child(4)  {
+        background: #9a7c3f !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-wrapper li:nth-child(5) a {
+        background: #856b36 !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-wrapper li:nth-child(6) a {
+        background: #725b22 !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-wrapper li:nth-child(7) a {
+        background: #59471a !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-wrapper li:nth-child(8) a {
+        background: #483815 !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+</style>-->
+<!-- <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="../assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+
+  <link href="../assets/demo/demo.css" rel="stylesheet" />-->
+
+<style>    .navbar-brand {padding:0
+    }
+   .navbar-collapse.in {
+    overflow-y: unset;
+}
+    .navbar-collapse {flex-basis:1%;margin-top: 6%;
+    }
+    @media (min-width: 992px) {
+        .navbar-expand-lg .navbar-nav { display:none
+        }
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        if (JSON.parse(localStorage.getItem('userDetails')).thesisId == 0) {
+            $('#wrapper').find('#thesis').hide();
+            $('#wrapper').find('#thesisReport').hide();
+        }
+
+    });
+</script>
+
+    <div class="sidebar" id="wrapper" data-color="white" data-active-color="danger">
+      <!--
+        Tip 1: You can change the color of the sidebar using: data-color="blue | green | orange | red | yellow"
+    -->
+      <div class="logo">
+      
+          <div class="logo-image-small">
+           <!-- <img src="assets/img/logo-small.png">-->
+              
+               <span style="font-weight:bold;font-size:12px" id="profilePhoto"></span>
+               <span style="font-weight:bold;font-size:12px;margin-left:10%" id="user"></span>
+          </div>
+        
+        
+      </div>
+
+        <div class="sidebar-wrapper">
+            <ul class="nav">
+                <li>
+                    <a href="./StudentDashboard.html">
+                        <i class="nc-icon nc-bank"></i>
+                        <p>Dashboard</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="./studentUpdatePersonalDetails.html">
+                        <i class="nc-icon nc-compass-05"></i>
+                        <p>Update Profile</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="./StudentViewProfile.html">
+                        <i class="nc-icon nc-single-02"></i>
+                        <p>View Profile</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="./studentExamination.html">
+                        <i class="nc-icon nc-single-copy-04"></i>
+                        <p>Examination Form</p>
+                    </a>
+                </li>
+                <!--<li>
+        <a href="./studentExaminationNew.html">
+            <i class="nc-icon nc-single-copy-04"></i>
+            <p>Examination Form New</p>
+        </a>
+    </li>-->
+                <li>
+                    <a href="./verificationStudent.html">
+                        <i class="nc-icon nc-badge"></i>
+                        <p>View Examination Form</p>
+                    </a>
+                </li>
+
+                <!--<li>
+        <a href="./ViewResult.html">
+            <i class="fa fa-eye"></i>
+            <p>View Result</p>
+        </a>
+    </li>-->
+                <li>
+                    <a href="./StudentFeedbackForm.html">
+                        <i class="nc-icon nc-single-copy-04"></i>
+                        <p>Feedback</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="./eLogBook.html">
+                        <i class="nc-icon nc-single-copy-04"></i>
+                        <p>E-LogBook</p>
+                    </a>
+                </li>
+                <li>
+                    <a href="./StudentFeeUpload.html">
+                        <i class="nc-icon nc-single-copy-04"></i>
+                        <p>Upload Fee Details</p>
+                    </a>
+                </li>
+                <!--<li id="thesis">
+        <a href="./StudentThesisProgress.html">
+            <i class="nc-icon nc-caps-small"></i>
+            <p>Thesis Progress</p>
+        </a>
+    </li>
+    <li id="thesisReport">
+        <a href="./thesisProgressForm.html">
+            <i class="nc-icon nc-caps-small"></i>
+            <p>Thesis Progress Report</p>
+        </a>
+    </li>-->
+                <!--<li id="thesisUpload">
+        <a href="./uploadThesisProgressReport.html">
+            <i class="nc-icon nc-caps-small"></i>
+            <p>Thesis Upload</p>
+        </a>
+    </li>-->
+                <li>
+
+                    <a href="./StudentChangePassword.html">
+                        <i class="nc-icon nc-key-25"></i>
+                        <p>Change Password</p>
+                    </a>
+                </li>
+                <li class="active-pro">
+                    <a href="../index.html" onclick="clearLocalStorage()">
+                        <i class="nc-icon nc-button-power"></i>
+                        <p>Logout</p>
+                    </a>
+                </li>
+            </ul>
+      </div>
+       <!--<div id="header"></div>-->
+    </div>
+    <script>
+        var userList = JSON.parse(localStorage.getItem('userDetails')).studentName;
+        $('#user').text(userList);
+	</script>
+ <script src="assets/js/paper-dashboard.min.js?v=2.0.0" type="text/javascript"></script>
+ 

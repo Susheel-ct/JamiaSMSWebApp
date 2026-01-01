@@ -1,0 +1,194 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT MARKS</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmStudentMarksReport">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    STUDENT MARKS
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Enrollment No /Name</span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtEnrollmentNo" placeholder="Search Student Enrollment No or Name" onchange="getAutoCompleteList()" />
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Session</span>
+                    <select id="ddlSession" class="col-md-12 inputFeild" onchange="getSubjectList()"></select>
+                </div>
+
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course</span>
+                    <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()"></select>
+                <!--<select id="ddlCourse" class="col-md-12 inputFeild" onchange="getProfessional()"></select>-->
+                </div>
+                <div id="divSemester">
+                    <div class="col-md-2">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Semester</span>
+                        <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList()"></select>
+                    </div>
+                </div>
+                <div id="divProfessional" style="display:none">
+                    <div class="col-md-2">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Professional</span>
+                        <select id="ddlProfessional" class="col-md-12 inputFeild" onchange="getSubjectList()"></select>
+                    </div>
+                </div>
+                <div class="col-md-2" style="text-align:right;">
+
+                </div>
+            </div>		
+
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Subject</span>
+                    <select id="ddlSubjectss" class="col-md-12 inputFeild"></select>
+                </div>
+
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Exam Type</span>
+                    <select id="ddlExamType" class="col-md-12 inputFeild"></select>
+                </div>
+
+				<div class="col-md-2" style=" margin-top: 10px;">
+						 <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold;">Barcode</span> <br>   
+				
+						<div style="background-color:white;padding: 3px 10px;border-radius: 3px;margin-top: 4px;">
+							<label class="radio-inline" style="font-size: 12px;">
+										<input checked="checked" type="radio" name="ddlBarCode" value="1">Yes
+							</label>
+							<label style="font-size: 12px;" class="radio-inline">
+										<input type="radio" name="ddlBarCode" value="0">No
+							 </label>
+						</div>
+                </div>
+
+                <div class="col-md-2" style="margin-top:10px">
+                    <button type="button" onclick="getStudentMarksReport()" class="btn btn-success btn-sm" id="btnSearch" style="margin-top:2rem;width: 100%;">Search</button>
+                   
+                </div>
+
+            </div>
+            </div>
+			<hr style="border:1px solid darkgray;margin-left:10%;margin-right:10%;margin-top:2%">
+			 <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+
+				<div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Name of Examination </span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtExamName" placeholder="Name of Examination" />
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Date of Examination </span>
+                     <input type="date" class="col-md-12 inputFeild" id="txtExamDate" />
+                </div>
+
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Paper</span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtPaperName" placeholder="Paper" />
+                </div>
+                <div>
+                    <div class="col-md-2">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Subject Exam Type</span>
+                        <select id="ddlSubjectType" class="col-md-12 inputFeild" >-- Select --</select>
+                    </div>
+                </div>
+
+				</div>
+			</div>
+
+			 <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+
+				  <div>
+                    <div class="col-md-2">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Subject Sub Type</span>
+                        <select id="ddlSubjectSubType" class="col-md-12 inputFeild"></select>
+                    </div>
+                </div>             
+
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Total Marks</span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtMarks" placeholder="Total Marks" />
+                </div>
+              <div class="col-md-2">
+			   <button type="button" class="btn btn-warning btn-sm" onclick="clearAllControls()" id="btnReset" style="margin-top:3rem;width: 49%;">Reset</button>
+                    <button type="button" onclick="updateStudentBarcode()" class="btn btn-danger btn-sm" id="btnSubmit" style="margin-top:3rem;width: 49%;">Submit</button>
+			  </div>
+
+				</div>
+			</div>
+			
+    </form>
+    <div id="studentMarksReport" style="display:none;">
+        <div class="row">
+            <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <div class="table-responsive">
+                        <table id="dtStudentMarksReport" class="table table-bordered table-striped table-hover">
+                            <thead>
+                                <tr class="info">
+                                    <td class="td_id" style="display:none"></td>
+                                    <td class="td_EnrollmentNo">Enrollment No</td>
+									 <td  class="td_StudentId">Student Id</td>
+									 <td style="display:none" class="td_StudentIdText">Student Id textbox</td>
+                                    <td class="td_Name">Name</td>                                   
+                                    <td  id="barcode" class="td_barcode">Barcode</td>
+                                </tr>
+								
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/BarcodeDetails.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+	<script>
+	$("input[type='radio']").click(function(){
+	var radio=$("input[name=ddlBarCode]:checked").val();
+	//alert(radio);
+	if (radio=="0"){
+		
+		$('.td_barcode').hide();		
+	}
+	if (radio=="1"){
+		
+		$('.td_barcode').show();		
+	}
+	});
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Receive Installment Fee</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="../assets/css/bootstrap-multiselect.css">
+    <style>
+        .multiselect.dropdown-toggle {
+            text-align: left;
+        }
+
+            .multiselect.dropdown-toggle b {
+                margin-left: 80%
+            }
+
+        .inputFeild {
+            height: 3rem !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmReceiveInstallmentFee">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    RECEIVE FEE
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!-- ..... Session List .....-->
+                        <div class="col-md-3">
+                            <strong>Session<span style="color:red">*</span> </strong>
+                            <select id="ddlSession" style="height:32px;font-size:13px" class="col-md-12 form-control" required="required"><option value="">--Select--</option></select>
+                        </div>
+                        <!-- ..... Currency List .....-->
+                        <div class="col-md-3">
+                            <strong>Currency </strong>
+                            <select id="ddlcurrency" title="Currency" class="col-md-12 inputFeild"><option value="">--Selct--</option></select>
+                        </div>
+                        <!--..... Student Code /Name .....-->
+                        <div class="col-md-3">
+                            <strong>Student Code /Name <span style="color: red">*</span> </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtStudentCodeSearch" placeholder="Search Student Code or Name" required onchange="getAutoCompleteList();" />
+                        </div>
+                        <!--..... Search .....-->
+                        <div class="col-md-3">
+                            <div class="btnss btn1">
+                                <div class="searchbtn1" id="btnSearch" onclick="getTotalFee(); getInstallmentNo(); showDetails(); getStudentInstallmentFeeList();"><i class="fa fa-search"></i>Search</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="row div_StudentFeeDetails" style="margin-top:10px;display:none;">
+            <div class="col-md-12">
+                <!--..... Total Fees .....-->
+                <div class="col-md-2">
+                    <strong>Total Course Fees</strong>
+                    <input type="text" class="col-md-12 inputFeild" id="txttotalCourseFees" disabled />
+                </div>
+
+                <!--..... Installment List .....-->
+                <div class="col-md-2" id="installmentDiv" style="display:none;">
+                    <strong>Installment</strong>
+                    <select id="ddlInstallmentNo" class="col-md-12 inputFeild" onchange="getStudentInstallmentFeeList();"><option value="">--Selct--</option></select>
+                </div>
+                <!-- Payment Date -->
+                <div class="col-md-2">
+                    <strong>Payment Date<span style="color:red">*</span></strong>
+                    <input type="date" id="txtpaymentDate" class="col-md-12 inputFeild" required />
+                </div>
+                <!-- Fine -->
+                <div class="col-md-2">
+                    <strong>Fine</strong>
+                    <input type="text" id="txtfine" class="col-md-12 inputFeild" required />
+                </div>
+                <!--..... Received Amount .....-->
+                <div class="col-md-2">
+                    <strong>Paid Amount</strong>
+                    <input type="number" class="col-md-12 inputFeild" id="txtPaidAmount" min="0" />
+                </div>
+
+                <!--..... Payment Mode .....-->
+                <div class="col-md-2">
+                    <strong>Payment Mode</strong>
+                    <select id="ddlPayMode" class="col-md-12 inputFeild" multiple="multiple" onchange="getAllPaymentModeDetaile();"></select>
+                </div>
+            </div>
+        </div>
+        <div class="row div_StudentFeeDetails" style="margin-top: 10px; display: none;">
+            <div class="col-md-12">
+                <div class="col-md-6 table-responsive commontbl" style="max-height:49vh;display:none" id="feeDetails">
+                    <h4 id="">Fees Details</h4>
+                    <table id="dtInstallmentDetails" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.No</td>
+                                <td class="td_feeTypeId" style="display:none;">Id</td>
+                                <td class="td_feeType">Fee Head</td>
+                                <td class="td_Installment">Installmmet</td>
+                                <td class="td_InstallmentAmount">Amount (Rs).</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="col-md-6 table-responsive commontbl" style="max-height:49vh;display:none;" id="divPaymentMode">
+                    <h4 id="">Payment Mode Details</h4>
+                    <table id="tblPaymentModeDetaile" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.No</td>
+                                <td class="td_PaymentModeId" style="display:none;">Id</td>
+                                <td class="td_PaymentMode">Payment Mode</td>
+                                <td class="td_PaymentAmount">Amount</td>
+                                <td class="td_Remark">Remark</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-12">
+                    <div class="btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="saveStudentFee()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--..... For Hide and Show Balance Amount and Due Date .....-->
+    <script>
+        $(document).ready(function () {
+            $('#balanceAmountDiv').hide();
+            $('#dueDateDiv').hide();
+            $('#ddlpaymentType').change(function () {
+                var paymentType = $(this).val();
+
+                if (paymentType == "2") {
+                    $('#balanceAmountDiv').show();
+                    $('#dueDateDiv').show();
+                }
+                else if (paymentType == "1") {
+                    $('#balanceAmountDiv').hide();
+                    $('#dueDateDiv').hide();
+                }
+            });
+        });
+    </script>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/ReceiveCourseFee.js"></script>
+</body>
+</html>
+
+<!--<div class="row" style="margin-top:10px;" id="div_studentFeeDetail">
+    <div class="col-md-12">
+        <div class="col-md-3"></div>
+        <div class="col-md-6 table-responsive commontbl" style="max-height:49vh;">
+            <h4 id="">Payment Mode Details</h4>
+            <table id="tblPaymentModeDetaile" class="table table-striped">
+                <thead>
+                    <tr>
+                        <td class="td_srno">S.No</td>
+                        <td class="td_PaymentMode">Payment Mode</td>
+                        <td class="td_PaymentAmount">Amount</td>
+                        <td class="td_Remark">Remark</td>
+                        <td class="td_action">Action</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="col-md-3"></div>
+    </div>
+</div>-->
+
+<!--<div class="col-md-12" style="margin-top:1rem;display:none;">
+    <div class="col-md-2">-->
+<!--..... Payment Method or Payment Type .....-->
+<!--<strong>Payment Method or Payment Type</strong>
+    <select id="ddlpaymentType" class="col-md-12 inputFeild">
+        <option value="" disabled selected>--Select--</option>
+        <option value="1">Full Payment</option>
+        <option value="2">Partial Payment</option>
+    </select>
+</div>-->
+<!--..... Balance Amount .....-->
+<!--<div class="col-md-2" id="balanceAmountDiv">
+    <strong>Balance Amount</strong>
+    <input type="number" class="col-md-12 inputFeild" id="txtBalanceAmount" min="0" />
+</div>-->
+<!--..... Due Date .....-->
+<!--<div class="col-md-2" id="dueDateDiv">
+        <strong>Due Date</strong>
+        <input type="date" class="col-md-12 inputFeild" id="txtDueDate" />
+    </div>
+</div>-->

@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Timetable</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+     
+        .timetable {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+            .timetable th, .timetable td {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: center;
+            }
+
+            .timetable th {
+                background-color: #f2f2f2;
+            }
+
+        .time-slot {
+            width: 100px;
+        }
+
+        .subject {
+            font-weight: bold;
+        }
+
+        .classroom {
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="container">
+        <h1 class="text-center">Weekly Timetable</h1>
+        <table id="scheduleTable" border="1">
+            <thead id="tableHeader"></thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Schedule Class Modal -->
+    <div class="modal fade" id="scheduleModal" tabindex="-1" aria-labelledby="scheduleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="scheduleModalLabel">Schedule Class</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="scheduleForm">
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" class="form-control" id="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="classroom">Classroom</label>
+                            <input type="text" class="form-control" id="classroom" required>
+                        </div>
+                        <input type="hidden" id="scheduleDay">
+                        <input type="hidden" id="scheduleTime">
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal -->
+    <div class="modal fade" id="cellModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Edit Cell</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="modalInput" class="form-control">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="saveModal">Save changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalStudentInfo" class="modal" style="max-width: 1500px!important; ">
+        <div class="modal-header">
+            <h5 class="modal-title" id="modalTitle">Edit Cell</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+        <div class="table-responsive tbl-dvv" id="printarea" style="margin-top:50px">
+            <div class="row">
+                <div class="col-md-12"> <img style="margin-bottom:10px;margin-left:38%" src="../images/Eralogonew.png" /></div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-6" style="text-align: center;"><label class="fontWeigth">Course:</label> <label id="lbl_course" class="fontWeigth"></label></div>
+                    <!--<div class="col-md-4" style="text-align: center;"> <label class="fontWeigth">Semester:</label>  <label id="lbl_semester" class="fontWeigth"></label></div>-->
+                    <div class="col-md-6" style="text-align: center;"><label class="fontWeigth">Session:</label> <label id="lbl_session" class="fontWeigth"></label></div>
+                </div>
+            </div>
+
+            <div class="input-group srch">
+                <input type="text" id="txtSearchBox" class="form-control" autocomplete="off" placeholder="Search Here" title="Type Keyword Name.." />
+                <div class="input-group-btn">
+                    <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                </div>
+            </div>
+
+       
+        </div>
+    </div>
+
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="../javascript/script.js"></script>
+    <script>
+        $(document).ready(function () {
+            var obj = {
+                startWeek: '2024-05-26'
+            }
+            $.ajax({
+                url: baseURL + 'MasterTimeTable/GetMasterTimeTableTemplate',
+                method: 'POST',
+                data: obj,
+                headers: {
+                    accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                },
+                success: function (response) {
+                    const $tableHeader = $('#tableHeader');
+                    const $tableBody = $('#tableBody');
+                    var apiData = response.responseValue.masterTimeTable;
+                    // Generate table headers dynamically
+                    const headers = Object.keys(apiData[0]);
+                    const $headerRow = $('<tr></tr>');
+
+                    $.each(headers, function (index, header) {
+                        let $th;
+                        if (header.toLowerCase() === "weekdays") {
+                            $th = $('<th></th>').text("WeekDays");
+
+                        }
+                        else {
+
+                            $th = $('<th></th>').text(header);
+
+
+                        }
+
+                        $headerRow.append($th);
+
+
+                    });
+
+                    $tableHeader.append($headerRow);
+
+                    // Populate the table body with data
+                    $.each(apiData, function (index, rowData) {
+                        const $row = $('<tr></tr>');
+
+                        $.each(headers, function (index, header) {
+                            let $td;
+                            const cellValue = rowData[header] !== null ? rowData[header] : '';
+                            if (header.toLowerCase() === "weekdays") {
+                                $td = $('<td></td>').html(cellValue.replace(' ', '<br>'))
+                            }
+                            else {
+                                const lecture = header;
+                                const day = rowData["weekDays"];
+                                const dayafterSpilt = day.split(" ")[0]
+                                $td = $('<td></td>').text(cellValue);
+                                /*$td.html(`<a class="modal-button" data-day="${day}" data-lecture="${lecture}">New</a>`);*/
+                                // Create a button/link to open modal for each lecture and day
+                                const $button = $('<a class="modal-button">Edit</a>');
+                                // Attach a unique event handler for each button
+                                $button.on('click', function () {
+                                    openModal(lecture, dayafterSpilt);
+                                });
+                                $td.append($button);
+                            }
+
+                            $row.append($td);
+                        });
+                        //$tableBody.on('click', '.modal-button', function () {
+                        //    const day = $(this).data('day'); // Get the day from the data attribute
+                        //    const lecture = $(this).data('lecture'); // Get the lecture from the data attribute
+                        //    openModal(lecture, day);
+                        //});
+                        $tableBody.append($row);
+                    });
+                },
+                error: function (error) {
+                    console.error('Error fetching data', error);
+                }
+            });
+        });
+
+        //// Attach event listener to the modal buttons
+        //$('.modal-button').on('click', function () {
+        //    alert();
+        //    const day = $(this).data('day'); // Get the day from the data attribute
+        //    const lecture = $(this).data('lecture'); // Get the lecture from the data attribute
+        //    openModal(lecture, day);
+        //});
+
+        function openModal(lecture, day) {
+            // Code to open modal for inputting data for the lecture on the day
+            // You can use lecture and day parameters to customize the modal or handle the data
+            // Replace this with your modal opening logic
+            alert("Input data for " + lecture + " on " + day);
+            //$('#cellModal').show()
+            $('#modalStudentInfo').modal('show');
+        }
+    </script>
+</body>
+
+
+
+</html>

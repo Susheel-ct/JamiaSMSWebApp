@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Designation Master</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <div class="main_wrap_inner">
+            <div class="custom_container">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-12 title mainh">
+                            Intern Designation Master
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class=" fieldsec-in">
+                            <div class=" fieldsec">
+                                <div class="row">
+                                    <div class="col-md-12">
+
+                                        <div class="form-group">
+
+                                            <div class="col-md-3">
+                                                <span>Designation Name</span>
+                                                <input name="Txt_designation" type="text" id="txtDesignation" class="form-control" placeholder="Enter Designation.....">
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-12 btnss">
+
+                            <div> <img style="width: 16vh;" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png" class="resetbtn"/></div>
+                            <div> <img style="width: 16vh;" onclick="insertInternDesignation()" id="" src="../images/submit_btn.png" class="savebtn" /></div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:20px;">
+                    <div class=" fieldsec-in">
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                <input type="text" id="txtname" style="width: 100%; height: 40px; margin-bottom:20px;" class="form-control" onkeyup="myFunction()" placeholder="Search for..." title="Type in a name">
+                                <table class="table table-striped" id="tblDesignation" onscroll="true">
+
+                                    <thead>
+                                        <tr>
+                                            <th class="td_Sno">Sno.</th>
+                                            <th class="td_DesigName">Designaion Name</th>
+                                            <th class="td_Action">Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+
+
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/InternMaster.js"></script>
+
+</body>
+</html>

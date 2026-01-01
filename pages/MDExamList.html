@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MD/DIPLOMA EXAM LIST</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+    <form id="frmStudentMarksUpdate">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12 title mainh">
+                     MD/DIPLOMA EXAM LIST                   
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+
+                            <div class="fieldsec">
+                                <div class="col-md-3">
+                                    <select id="ddlSession" style="height:32px;font-size:13px" class="col-md-12 form-control"></select>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <select id="ddlCourse" style="height:32px;font-size:13px" class="col-md-12 form-control"></select>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <select style="height:32px;font-size:13px" id="examType" class="col-md-12 form-control">
+                                        <option value="">Exam Type*</option>
+                                        <option value="1">Main</option>
+                                        <option value="2">Supple</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="btnss btntop">
+                                        <div class="searchbtn1" onclick="getExamList()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                                    </div>
+                                </div>
+                            </div>
+                                
+                </div>               
+        </div>
+
+
+    </form>
+    <div id="studentMarksUpdate" style="display:none;">
+        <div class="row">
+            <div class="col-md-12" style="margin-top:2rem">
+                    <div class="table-responsive">
+                        <table id="dtStudentMarksUpdate" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_sno">SNO.</td>
+                                    <td class="td_barcode">BARCODE</td>
+                                    <td class="td_examname">EXAM NAME</td>
+                                    <td class="td_papername">PAPER NAME</td>
+                                    <td class="td_maxmark">MAX MARK</td>
+                                    <td class="td_minmark">MIN MARK</td>
+                                    <td class="td_action">VIEW</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+        </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/MDExamList.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+   
+
+</body>
+</html>

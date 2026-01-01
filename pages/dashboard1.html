@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Managment System</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <link href="../stylesheet/grid.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <!--<link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>-->
+    <!--<script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../javascript/script.js"></script>
+    <!--<script src="../javascript/DynamicMenu.js"></script>-->
+</head>
+
+    <script>
+        $(document).ready(function () {
+            dashboardMaster();           
+        });
+
+
+        var dashboardMaster = function () {
+
+            var obj = {
+                userId: JSON.parse(localStorage.getItem('userDetails')).userId
+            }
+
+            $.ajax({
+                url: baseURL + "StudentAdmissionMaster/GetDashboardData",
+                method: "POST",
+                data: obj,
+                headers: {
+                    accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                }, complete: function () {
+                },
+                success: function (data) {
+                    
+                    $('#course').html(data.responseValue.dashboard[0].courseCount);
+                    $('#subject').html(data.responseValue.dashboard[0].subjectCount);
+                    $('#topic').html(data.responseValue.dashboard[0].topicCount);
+                    $('#studentCount').html(data.responseValue.dashboard[0].studentCount);
+                    $('#facultyCount').html(data.responseValue.dashboard[0].teacherCount);
+                  
+                   
+                }, error: function (error) {
+                    alert(error.responseJSON);
+                }, failure: function (data) {
+                    console.log(data);
+                }
+            });
+        }
+    </script>
+    <style>
+        .notification {
+            background-color: #cfa85b;
+            color: white;
+            text-decoration: none;
+            padding: 15px 26px;
+            position: absolute;
+            right: 100px;
+            top: 25px;
+            border-radius: 2px;
+            font-family: Arial, Helvetica, sans-serif;
+            text-decoration: none;
+        }
+     
+        /*.notification:hover {
+                background: #cfa85b;
+            }*/
+        .notification .badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            padding: 5px 10px;
+            border-radius: 50%;
+            background-color: red;
+            color: white;
+        }
+        .dropbtn {
+            background-color: #cfa85b;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: inherit;
+            background-color: #f1f1f1;
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                .dropdown-content a:hover {
+                    background-color: #ddd;
+                }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /*.dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+        }*/
+        .dropbtn {
+            background-color: #cfa85b;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            margin-left:10px;
+        }
+        .dropbtn a{
+            text-decoration:none;
+            color:#ffffff;
+        }
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: inherit;
+            background-color: #f1f1f1;
+            min-width: 100px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                /*.dropdown-content a:hover {
+                    background-color: #ddd;
+                }*/
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /*.dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+        }*/
+        .dropdown-content a {
+            text-align: left;
+        }
+       
+    </style>
+<body style="background-color:white">
+    <!--Header Start-->
+    <div id="header"></div>
+    <main id="page-content-wrapper" role="main" >
+
+        <form id="frmFillBlanks">
+            <input type="hidden" id="hdnId" />
+
+            <div class="row" style="margin-top: 2.1%;">
+
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="gidarea">
+                        <div class="row">
+                            <div class="col-md-8">
+                                </div>
+                            
+
+                                <!--<div class="panel" style="height: 55px">
+                <div class="panel-heading" style="font-size: 0px;"><h3 style="text-align:center;font-weight: bold;margin-top: 5px;">WELCOME TO SMS PORTAL</h3></div>
+            </div>-->
+                                <!--<div class="dropdown">
+                                    <button class="dropbtn">Transaction</button>
+                                    <div class="dropdown-content">
+                                        <a href="ReceiveCourseFee.html">Receive Fee</a>
+                                        <a href="supplementryExamFee.html">Receive Supplementary Fee</a>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6" style="margin-left: -14rem;">
+                                <div class="dropdown" style="margin-left:25px">
+                                    <button class="dropbtn">Report</button>
+                                    <div class="dropdown-content">
+                                        <a href="feePortfolio.html">Fee Scheduler</a>
+                                        <a href="feeCollection.html">Fee Collection</a>
+                                        <a href="outstandingFeeReport.html">Fee Outstanding</a>
+                                        <a href="SupplementryFeeReport.html">Supplementry Fee</a>
+                                        <a href="StudentFeeReport.html">Student Fee Report</a>
+                                        <a href="studentCount.html">Student Count</a>
+
+                                    </div>
+                                </div>
+                            </div>-->
+                            <div class="col-md-4">
+                                <a href="outstandingFeeReport.html" class="notification" style="text-decoration: none;">
+                                    <span style="font-size:18px"><b>Student Fee Due</b></span>
+                                    <span class="badge" id="dueFeeCount">109</span>
+                                </a>
+                            </div>
+                            <!--<div class="row" style="margin-top: 10%;">
+            <!--<div class="col-md-3" style="margin-top: 9%;"><img style="width: 30vh;" src="../images/Group 7.png" alt="course" /></div>
+            <div class="col-md-7">
+                <div class="">
+                    <div class="row">
+
+
+                        <div class="col-md-4 col-sm-6">
+
+                            <div class="row">
+                                <div class="col-xs-5"><img style="width:13vh;" src="../images/course.png" alt="course" /></div> <div class="col-xs-6">
+                                    <div class="numbers">
+                                        <p>Course</p>
+                                        <div id="course"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4 col-sm-6">
+
+                            <div class="col-xs-5"><img style="width: 13vh;" src="../images/student.png" alt="student" /></div> <div class="col-xs-6">
+                                <div class="numbers">
+                                    <p>Student</p>
+                                    <div id="studentCount"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+
+
+                    </div>
+                </div>
+            </div>
+            <!--<div class="dropdown" style="margin-left:25px">
+                <button class="dropbtn" style="position: absolute;right: 109rem;top: -23rem;">Report</button>
+                <div class="dropdown-content">
+                    <a href="#">Fee Portfolio</a>
+                    <a href="#">Fee Collection</a>
+                    <a href="#">Fee Outstanding</a>
+
+
+                </div>
+            </div>
+        </div>-->
+
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 ">
+                                <h1>Transactions</h1>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="col-md-10 ">
+                                <div class="col-md-2 dropbtn">
+                                    <a href="ReceiveCourseFee.html">Receive Fee</a>
+
+                                </div>
+                               
+                                <div class="col-md-3 dropbtn"> <a href="supplementryExamFee.html">Receive Supplementary Fee</a></div>
+                            </div>
+                        </div>
+                        <div class="row " style="margin-top:100px">
+                            <div class="col-md-2 ">
+                                <h1>Reports</h1>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div class="col-md-2 dropbtn">
+                                <a href="feePortfolio.html">Fee Scheduler</a>
+                            </div>
+                            <div class="col-md-2 dropbtn">
+                                <a href="feeCollection.html">Fee Collection</a>
+
+                            </div>
+                            <div class="col-md-2 dropbtn">
+                                <a href="outstandingFeeReport.html">Fee Outstanding</a>
+
+                            </div>
+                          
+
+                          
+                        </div>
+                        <div class="row" style="margin-top:10px;">
+                            <div class="col-md-2 dropbtn">
+                                <a href="SupplementryFeeReport.html">Supplementry Fee</a>
+
+                            </div>
+                            <div class="col-md-2 dropbtn">
+                                <a href="StudentFeeReport.html">Student Fee Report</a>
+
+                            </div>
+                            <div class="col-md-2 dropbtn">
+
+                                <a href="studentCount.html">Student Count</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div><!---End of row-->
+        </form>
+
+    </main>
+
+    <div id="qwertyuio"></div>
+    <div style="margin-top: -2%;" id="footer"></div>
+    <!--<script src="../javascript/DynamicMenu.js"></script>-->
+    <script>
+        //var parentMenuu, subMenu;
+
+        //$('#sidemenu')
+        //$.each(JSON.parse(localStorage.getItem('menuDetails')), function () {
+
+        //    if (this.parentID === 0) {
+        //        alert("fqwer");
+        //        var parentMenuu = '<span>test</span>';
+        //        //$.each(JSON.parse(localStorage.getItem('menuDetails')), function () {
+
+        //        //});  
+        //        alert(parentMenuu);
+        //        $(parentMenuu).appendTo('#asdf');
+        //        // $('#sidemenu').append('<li>Saddam</li>');
+        //        //parentMenu = '';
+        //    }
+
+        //});
+    </script>
+    
+</body>
+</html>

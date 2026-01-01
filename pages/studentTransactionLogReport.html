@@ -1,0 +1,288 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT TRANSACTION LOG REPORT</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style type="text/css">
+        .mytable table, thead, tr, td {
+            border: 1px solid black !important;
+            text-align: center;
+        }
+        .modal {
+            display: none; 
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.6); 
+        }
+        .modal-content {
+            position: relative;
+            margin: 10% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            max-width: 600px;
+            background-color: #fff;
+        }
+        .image-preview {
+            display: none;
+        }
+        .close-button {
+            font-size: 24px;
+            color: red;
+            cursor: pointer;
+        }
+        .modal a.close-modal {
+            position: absolute;
+            top: 2.5px;
+            right: 1.5px;
+            display: block;
+            width: 34px;
+            height: 30px;
+            text-indent: -9999px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAAAXNSR0IArs4c6QAAA3hJREFUaAXlm8+K00Acx7MiCIJH/yw+gA9g25O49SL4AO3Bp1jw5NvktC+wF88qevK4BU97EmzxUBCEolK/n5gp3W6TTJPfpNPNF37MNsl85/vN/DaTmU6PknC4K+pniqeKJ3k8UnkvDxXJzzy+q/yaxxeVHxW/FNHjgRSeKt4rFoplzaAuHHDBGR2eS9G54reirsmienDCTRt7xwsp+KAoEmt9nLaGitZxrBbPFNaGfPloGw2t4JVamSt8xYW6Dg1oCYo3Yv+rCGViV160oMkcd8SYKnYV1Nb1aEOjCe6L5ZOiLfF120EjWhuBu3YIZt1NQmujnk5F4MgOpURzLfAwOBSTmzp3fpDxuI/pabxpqOoz2r2HLAb0GMbZKlNV5/Hg9XJypguryA7lPF5KMdTZQzHjqxNPhWhzIuAruOl1eNqKEx1tSh5rfbxdw7mOxCq4qS68ZTjKS1YVvilu559vWvFHhh4rZrdyZ69Vmpgdj8fJbDZLJpNJ0uv1cnr/gjrUhQMuI+ANjyuwftQ0bbL6Erp0mM/ny8Fg4M3LtdRxgMtKl3jwmIHVxYXChFy94/Rmpa/pTbNUhstKV+4Rr8lLQ9KlUvJKLyG8yvQ2s9SBy1Jb7jV5a0yapfF6apaZLjLLcWtd4sNrmJUMHyM+1xibTjH82Zh01TNlhsrOhdKTe00uAzZQmN6+KW+sDa/JD2PSVQ873m29yf+1Q9VDzfEYlHi1G5LKBBWZbtEsHbFwb1oYDwr1ZiF/2bnCSg1OBE/pfr9/bWx26UxJL3ONPISOLKUvQza0LZUxSKyjpdTGa/vDEr25rddbMM0Q3O6Lx3rqFvU+x6UrRKQY7tyrZecmD9FODy8uLizTmilwNj0kraNcAJhOp5aGVwsAGD5VmJBrWWbJSgWT9zrzWepQF47RaGSiKfeGx6Szi3gzmX/HHbihwBser4B9UJYpFBNX4R6vTn3VQnez0SymnrHQMsRYGTr1dSk34ljRqS/EMd2pLQ8YBp3a1PLfcqCpo8gtHkZFHKkTX6fs3MY0blKnth66rKCnU0VRGu37ONrQaA4eZDFtWAu2fXj9zjFkxTBOo8F7t926gTp/83Kyzzcy2kZD6xiqxTYnHLRFm3vHiRSwNSjkz3hoIzo8lCKWUlg/YtGs7tObunDAZfpDLbfEI15zsEIY3U/x/gHHc/G1zltnAgAAAABJRU5ErkJggg==')
+        }
+        @media (max-width: 767px) {
+            .modal-content {
+                max-width: 90%;
+            }
+        }
+        @media (min-width: 768px) {
+            .modal-dialog {
+                width: 435px;
+                margin: 0px auto;
+            }
+        }
+        @media print {
+
+            .mytable table, thead, tr, td {
+                border: 1px solid black !important;
+                text-align: center;
+            }
+
+            #printMe {
+                display: block;
+            }
+
+            a[href]:after {
+                content: none !important;
+            }
+
+            #section-to-print {
+                position: absolute;
+                left: 10px;
+                top: 0px;
+            }
+
+            .print_area {
+                width: 99%;
+                border: 1px solid;
+                margin-left: 0;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            .bg_pattern {
+                background: url('../images/eraLogo.png') repeat
+            }
+
+            .watermark {
+                margin-top: 10%;
+            }
+
+            #padding td {
+                padding: 3px
+            }
+
+            .bg {
+                background-color: #525659
+            }
+
+            .a4 {
+                width: 210mm;
+                height: auto;
+                background-color: white;
+                border: 1px solid;
+                margin-left: 20%;
+                margin-top: 2%;
+                margin-bottom: 2%;
+                font-family: verdana;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <input type="hidden" id="hdnId" />
+    <!--Form Start Here-->
+    <form id="frmStudentMarksUpdate">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title" style="margin-bottom:2rem;">
+                    STUDENT TRANSACTION LOG REPORT
+                    <div class="title-border" style="width:42rem;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="col-md-12">
+                        <div style="border:1px solid #928770;height:110px;padding:20px 0px 0px 0px;border-radius: 5px;">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <!--Form Date-->
+                                    <div class="col-md-3">
+                                        <span style="font-family:Verdana;font-size:1.3rem; float:left;">Date From</span>
+                                        <input type="date" id="dateFrom" class="col-md-12 inputFeild"  />
+                                    </div>
+                                    <!--To Date-->
+                                    <div class="col-md-3">
+                                        <span style="font-family: Verdana;font-size:1.3rem;float:left;">Date To</span>
+                                        <input type="date" id="dateTo" class="col-md-12 inputFeild" />
+                                    </div>
+                                    <!--student Name-->
+                                    <div class="col-md-3">
+                                        <span style="font-family:Verdana;font-size:1.3rem; float:left;">Student Code or Name</span>
+                                        <input type="text" class="col-md-12 inputFeild" id="txtStudentCode" placeholder="Search Student Code or Name" required="" onchange="getAutoCompleteList();" />
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+            <!--For Button (Search And Reset)-->
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2" style="margin-left:16px;">
+                    <img style="width: 13vh;margin-top:1rem;width: 46%;" id="btnSubmit" onclick="getStudentTransactionLogReport();" src="../images/Search.png" />
+                    <img style="width: 16vh;margin-top:1rem;width: 46%;" onclick="clearAllControls()" id="btnReset" src="../images/reset_btn.png" />
+                    <div style="display:none" id="btnSave">Save</div>
+                </div>
+            </div>
+        </div>
+    </form>
+  
+    <div class="row">
+        <div class="col-md-12" >
+            <div class="col-md-2"></div>
+            <div class="col-md-10">
+                <!--For search Button (Start Here)-->
+                <div class="input-group" style="width:50%;margin-left:auto;">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                    <div class="input-group-btn">
+                        <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                    </div>
+                </div>
+                <!--For search Button (End Here)-->
+                <!--For Print Button (Start Here)-->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-10">
+                            <button style="margin-top:1rem;width:6%;float:right;font-size:15px;" onclick="printReport()"
+                                    class="btn btn-primary btn-sm">
+                                Print <i class="fa fa-print" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!--For Print Button (End Here)-->
+                <div id="printarea">
+                    <div class="table-responsive mytable" style="height:55rem; margin-top:7px;">
+                        <!--Data Table (Start Here)-->
+                        <table id="dtStudentInfoList" class="table table-striped ">
+                            <thead>
+                                <tr>
+                                    <td class="thead_colspan" colspan="15">
+                                        <div class="head">
+                                            <div class="report-heding" style="text-align:center;">
+                                                <div class="p-2">
+                                                    <img style="margin-left:0px;" src="../images/Eralogonew.png" id="logo" />
+                                                    <hr style="border-top: 2px solid darkgray;width:278px;">
+                                                </div>
+                                                <div class="p-2">
+                                                    <h4 style="font-weight: bold;font-size:20px;text-align:center;
+                                                         margin-top: 0px;">
+                                                        Student Transaction Log Report - (<span id="spnfromDate"></span>-<span id="spntoDate"></span>)
+                                                    </h4>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="td_srno" style="border: 1px solid black;">SNo</td>
+                                    <td class="td_course" style="border: 1px solid black;">Course</td>
+                                    <td class="td_studentId" style="border: 1px solid black;">Student Id</td>
+                                    <td class="td_studentName" style="border: 1px solid black;">Student Name</td>
+                                    <td class="td_action" style="border: 1px solid black;">Action</td>
+                                    <td class="td_description" style="border: 1px solid black;">Description</td>
+                                    <td class="td_photo" style="border: 1px solid black;">Photo</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <!--Data Table (End Here)-->
+                    </div>
+                    <!-- Modal for image preview -->
+                    <div class="modal " id="imagePreviewModal" tabindex="-1" role="dialog" aria-labelledby="basicModal" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                            <div class="modal-content">
+                                <!-- Modal header with heading -->
+                                <div class="modal-header" style="padding: 5px;border-bottom: none;">
+                                    <h3 class="modal-title" id="image"></h3>
+                                </div>
+                                <!-- Image preview content will be displayed here -->
+                                <div id="imagePreviewContainer" style="text-align:center">
+                                <!-- Image preview content -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+    </div>
+  <script src="../javascript/script.js"></script>
+  <script src="../javascript/studentTransactionLogReport.js"></script>
+</body>
+</html>
+<!--FOR PRINT BUTTON-->
+<script type="text/javascript">
+    var printReport = function () {
+        $('.td_photo').hide()
+        var divToPrint = document.getElementById('printarea');
+        var style = "<style>";
+        style = style + "#dtStudentInfoList {width: 100%;font: 0.8rem calibri;border-collapse: collapse;text-align: center;}";
+        style = style + "thead { font-weight:bold;}";
+        style = style + "</style>";
+        var newWin = window.open('', 'Print-Window');
+        newWin.document.open();
+        newWin.document.write(style);
+        newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+        newWin.document.close();
+         $('.td_photo').show()
+    }
+</script>

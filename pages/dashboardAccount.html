@@ -1,0 +1,638 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Managment System</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <link href="../stylesheet/grid.css" rel="stylesheet" />
+    <link href="../stylesheet/dashboard1.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <!--<link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>-->
+    <!--<script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../javascript/script.js"></script>
+    <!--<script src="../javascript/DynamicMenu.js"></script>-->
+
+  
+</head>
+
+   
+    <style>
+        .notification {
+            background-color: #cfa85b;
+            color: white;
+            text-decoration: none;
+            padding: 15px 26px;
+            position: absolute;
+            right: 100px;
+            top: 25px;
+            border-radius: 2px;
+            font-family: Arial, Helvetica, sans-serif;
+            text-decoration: none;
+        }
+     
+        /*.notification:hover {
+                background: #cfa85b;
+            }*/
+        .notification .badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            padding: 5px 10px;
+            border-radius: 50%;
+            background-color: red;
+            color: white;
+        }
+        .dropbtn {
+            background-color: #cfa85b;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: inherit;
+            background-color: #f1f1f1;
+            min-width: 250px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                .dropdown-content a:hover {
+                    background-color: #ddd;
+                }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /*.dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+        }*/
+        .dropbtn {
+            background-color: #cfa85b;
+            color: white;
+            padding: 16px;
+            font-size: 16px;
+            border: none;
+            margin-left:10px;
+        }
+        .dropbtn a{
+            text-decoration:none;
+            color:#ffffff;
+        }
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: inherit;
+            background-color: #f1f1f1;
+            min-width: 100px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+            .dropdown-content a {
+                color: black;
+                padding: 12px 16px;
+                text-decoration: none;
+                display: block;
+            }
+
+                /*.dropdown-content a:hover {
+                    background-color: #ddd;
+                }*/
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /*.dropdown:hover .dropbtn {
+            background-color: #3e8e41;
+        }*/
+        .dropdown-content a {
+            text-align: left;
+        }
+       
+    </style> 
+<body style="background: #F8F8F8 ">
+    <!--Header Start-->
+    <div id="header"></div>
+    <main id="page-content-wrapper" role="main" >
+
+        <form id="frmFillBlanks">
+            <input type="hidden" id="hdnId" />
+
+            <div class="row" style="margin-top: 2.1%;">
+
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="gidarea">
+
+                        <section class="dashboard container">
+                            <div class="dashbrd-div">
+                                <h2>Dashboard</h2>
+                            </div>
+                            <div class="transctn-div">
+                                <h3>Transactions</h3>
+                            </div>
+                            <!--<div class="first-div">-->
+                            <div class="div-two">
+                                <div class="first-part sb" style="  background-color: #FFC37C;">
+                                    <div class="bg-colr">
+
+                                        <div class="row">
+                                            <a href="ReceiveCourseFee.html">
+                                                <div class="col-md-6">
+
+                                                    <div class="txt-mettr">
+                                                        <h5>Receive <br> Fee</h5>
+
+                                                    </div>
+
+                                                </div>
+
+                                                <div class="col-md-6">
+                                                    <div class="pic-rightt">
+                                                        <img src="../images/Illustration1.png" alt="pic">
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="first-part sb" style=" background-color: #ECECEC;">
+                                    <div class="bg-colr">
+                                        <div class="row">
+                                            <a href="supplementryExamFee.html">
+                                                <div class="col-md-6">
+                                                    <div class="txt-mettr">
+                                                        <h5>Receive <br>Supplementary <br> Fee</h5>
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="pic-rightt">
+                                                        <img src="../images/ilistration2.png" alt="pic">
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="first-part sb" style="  background-color: #AAD3FF;">
+                                    <div class="bg-colr">
+
+                                        <div class="row">
+                                            <a href="outstandingFeeReport.html">
+                                                <div class="col-md-6">
+
+                                                    <div class="txt-mettr">
+                                                        <h5>Student Fee <br> Due</h5>
+                                                    </div>
+                                                    <div class=" lft-txt-div">
+                                                        <h6>Student Due Fee</h6>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="pic-rightt">
+                                                        <img src="../images/ilustration3.png" alt="pic">
+                                                    </div>
+                                                    <div style="margin-top: 113px" ><h6><span id="dueFeeCount"></span></h6></div>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="transctn-div">
+                                <h3>Reports</h3>
+                            </div>
+                            <div class="flx-seond">
+                                <div class="mainn-div">
+                                    <a href="feePortfolio.html">
+                                        <div class="listing-div">
+                                            <ul>
+                                                <li>
+                                                    <div class="circl-div">
+                                                        <img src="../images/fee-schedule.png" alt="schedule-pic">
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="txtt2-div">
+                                                        <h6>Fee Scheduler</h6>
+                                                    </div>
+
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="mainn-div">
+                                    <a href="feeCollection.html">
+                                        <div class="listing-div">
+                                            <ul>
+                                                <li>
+                                                    <div class="circl-div">
+                                                        <img src="../images/fee-collection.png" alt="colectn-pic">
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="txtt2-div">
+                                                        <h6>Fee Collection</h6>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="colorr-bg2">
+
+                                            <div class="listing2-div">
+                                                <ul>
+                                                    <li>
+                                                        <div class="lft-txt-div">
+                                                            <h5>Total Fee Collection</h5>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="rit-txt-div">
+                                                            <h6> <i class="fa fa-inr"></i><span id="totalCollection"></span></h6>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+
+                                            </div>
+                                        </div>
+                                    </a>
+
+                                </div>
+                                <div class="mainn-div">
+                                    <a href="outstandingFeeReport.html">
+                                        <div class="listing-div">
+                                            <ul>
+                                                <li>
+                                                    <div class="circl-div">
+                                                        <img src="../images/fee-ous.png" alt="outt-pic">
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="txtt2-div">
+                                                        <h6>Total Outstanding Fee</h6>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="colorr-bg2">
+                                            <div class="listing2-div">
+                                                <ul>
+                                                    <li>
+                                                        <div class="lft-txt-div">
+                                                            <h5>Fee Outstanding </h5>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="rit-txt-div">
+                                                            <h6> <i class="fa fa-inr"></i> <span id="totalOutstanding"></span></h6>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        </a>
+                                </div>
+                                <div class="mainn-div">
+                                    <a href="SupplementryFeeReport.html">
+                                        <div class="listing-div">
+                                            <ul>
+                                                <li>
+                                                    <div class="circl-div">
+                                                        <img src="../images/fee-suplem.png" alt="sule-pic">
+                                                    </div>
+
+                                                </li>
+                                                <li>
+                                                    <div class="txtt2-div">
+                                                        <h6>Supplementary Fee </h6>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="colorr-bg2">
+                                            <div class="listing2-div">
+                                                <ul>
+                                                    <li>
+                                                        <div class="lft-txt-div">
+                                                            <h5>Fee Supplementary </h5>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="rit-txt-div">
+                                                            <h6> <i class="fa fa-inr"></i> <span id="totalReceived"></span></h6>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="mainn-div">
+                                    <a href="StudentFeeReport.html">
+                                        <div class="listing-div">
+                                            <ul>
+                                                <li>
+                                                    <div class="circl-div">
+                                                        <img src="../images/fee-report-stu.png" alt="schedule-pic">
+
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="txtt2-div">
+                                                        <h6>Student Fee Receipt</h6>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </a>
+                                    <!--<div class="colorr-bg2">
+                                        <div class="listing2-div">
+                                            <ul>
+                                                <li>
+                                                    <div class="lft-txt-div">
+                                                        <h5>Total Student Count</h5>
+                                                    </div>
+                                                </li>
+                                                <li>
+                                                    <div class="rit-txt-div">
+                                                        <h6> <i class="fa fa-inr"></i> 5,000</h6>
+                                                    </div>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>-->
+                                </div>
+
+
+                                <div class="mainn-div">
+                                    <a href="studentCount.html">
+                                        <div class="listing-div">
+                                            <ul>
+                                                <li>
+                                                    <div class="circl-div"><img src="../images/fee-stu-count.png" alt="count-pic"></div>
+                                                </li>
+                                                <li>
+                                                    <div class="txtt2-div">
+                                                        <h6>Student Count</h6>
+                                                    </div>
+                                                </li>
+                                            </ul>
+
+                                        </div>
+
+
+                                        <div class="colorr-bg2">
+                                            <div class="listing2-div">
+                                                <ul>
+                                                    <li>
+                                                        <div class="lft-txt-div">
+                                                            <h5>Total Student Count</h5>
+                                                        </div>
+                                                    </li>
+                                                    <li>
+                                                        <div class="rit-txt-div">
+                                                            <h6><span id="studentCount"></span>  </h6>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </section>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!--<div id="qwertyuio"></div>
+    <div style="margin-top: -2%;" id="footer"></div>-->
+
+            <div class="footer">
+                <p>
+                    SMS Portal copyright © All Right Reserved <span id="year"></span> . Designed By <span>
+                        <span id="clr">C</span>riterion <span id="clr">T</span>ech
+                    </span>
+                </p>
+            </div>
+
+
+            <!-- JavaScript Here -->
+
+            <script>
+                $(document).ready(function () {
+                    dashboardMaster();
+                    getTotalCollection();
+                    totalOutstandingFee();
+                    getTotalDueStudent();
+                    getSupplementryFee();
+                    dashboardMaster();
+                });
+                var getTotalCollection = function () {
+                    var obj = {
+                        /* userId=JSON.parse(localStorage.getItem('userDetails')).userId*/
+                    }
+
+                    $.ajax({
+                        url: baseURL + "feePortfolio/GetAllFeeReceived",
+                        method: "POST",
+                        data: JSON.stringify(obj),
+                        contentType: "application/json; charset=utf-8",
+                        headers: {
+                            accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                        },
+                        statusCode: {
+                            401: function (response) {
+                                window.location.href = "../index.html";
+                            }
+                        },
+                        success: function (response) {
+                            //console.log(response);
+                            if (response.status == 1) {
+
+
+                                $('#totalCollection').html(response.responseValue.feePortfolio[0].totalReceivedAmount + ".00");
+
+
+
+                            }
+
+                        }, error: function (error) {
+                            alert(error.responseJSON);
+                        }, failure: function (data) {
+                            console.log(data);
+                        }
+
+                    });
+                }
+
+                var totalOutstandingFee = function () {
+                    var obj = {
+
+                    }
+                    $.ajax({
+                        url: baseURL + "feePortfolio/GetAllOutstandingFee",
+                        method: "POST",
+                        data: JSON.stringify(obj),
+                        contentType: "application/json; charset=utf-8",
+                        headers: {
+                            accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                        },
+                        statusCode: {
+                            401: function (response) {
+                                window.location.href = "../index.html";
+                            }
+                        },
+                        success: function (response) {
+                           
+                            if (response.status == 1) {
+
+
+                                $('#totalOutstanding').html(response.responseValue.table1[0].totalFeeCollection + ".00");
+
+                            }
+                        }, error: function (error) {
+                            alert(error.responseJSON);
+                        }, failure: function (data) {
+                            console.log(data);
+                        }
+                    });
+                }
+                var getTotalDueStudent = function () {
+
+                    var obj = {
+                        userId: JSON.parse(localStorage.getItem('userDetails')).userId
+                    }
+
+                    $.ajax({
+                        url: baseURL + "DashboardDetails/GetTotalStudent",
+                        method: "POST",
+                        data: obj,
+                        headers: {
+                            accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                        }, complete: function () {
+                        },
+                        success: function (data) {
+
+                            $('#dueFeeCount').html(data.responseValue.studentCount[0].totalStudent);
+
+
+
+                        }, error: function (error) {
+                            alert(error.responseJSON);
+                        }, failure: function (data) {
+                            console.log(data);
+                        }
+                    });
+                }
+                var getSupplementryFee = function () {
+
+
+                    var dataObj = {
+                  
+                        userId: JSON.parse(localStorage.getItem('userDetails')).userId
+                    }
+                 
+                    //console.log(dataObj);
+                    $.ajax({
+                        url: baseURL + "SupplementryFeeReport/GetSupplementryReport",
+                        method: "POST",
+                        data: JSON.stringify(dataObj),
+                        contentType: "application/json; charset=utf-8",
+                        headers: {
+                            accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                        },
+                        statusCode: {
+                            401: function (response) {
+                                window.location.href = "../index.html";
+                            }
+                        },
+                        success: function (response) {
+                            if (response.status == 1) {
+                           
+
+                                $('#totalReceived').html(response.responseValue.supplementryExamFee[0].totalCollection + ".00");
+                              
+                             
+
+                            }
+                            
+                        }, error: function (error) {
+                            alert(error.responseJSON);
+                        }, failure: function (data) {
+                            console.log(data);
+                        }
+                    });
+                }
+                var dashboardMaster = function () {
+
+                    var obj = {
+                        userId: JSON.parse(localStorage.getItem('userDetails')).userId
+                    }
+
+                    $.ajax({
+                        url: baseURL + "StudentAdmissionMaster/GetDashboardData",
+                        method: "POST",
+                        data: obj,
+                        headers: {
+                            accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                        }, complete: function () {
+                        },
+                        success: function (data) {
+
+                            $('#course').html(data.responseValue.dashboard[0].courseCount);
+                            $('#subject').html(data.responseValue.dashboard[0].subjectCount);
+                            $('#topic').html(data.responseValue.dashboard[0].topicCount);
+                            $('#studentCount').html(data.responseValue.dashboard[0].studentCount);
+                            $('#facultyCount').html(data.responseValue.dashboard[0].teacherCount);
+
+
+                        }, error: function (error) {
+                            alert(error.responseJSON);
+                        }, failure: function (data) {
+                            console.log(data);
+                        }
+                    });
+                }
+                document.getElementById("year").innerHTML = new Date().getFullYear();
+            </script>
+
+</body>
+</html>

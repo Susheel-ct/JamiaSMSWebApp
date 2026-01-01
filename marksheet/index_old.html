@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+       <title>Marksheet</title>
+       <link rel="stylesheet" href="css/custom.css">
+       <link rel="stylesheet" href="css/bootstrap.min.css">
+       <script src="js/bootstrap.min.js"></script>
+<script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+       <style type="text/css">
+       	.input {
+       		border:none;border-bottom: 1px dotted;background: transparent;font-size: 12px;
+       	}
+       	.labels {
+       		padding-left: 20vh;font-size: 13px;font-weight: bold;font-family: Serif;
+       	}
+       	.labels1 {
+       		padding-left: 8vh;font-size: 13px;font-weight: bold;font-family: Serif;
+       	}
+
+       	.watermark {
+    opacity: 0.1;
+    color: BLACK;
+    position: absolute;
+    top:50%;
+    right:40%;
+   
+}
+.tabl td {
+	padding-left: 5px;
+	width: 10%;
+	font-size: 13px;
+	font-family: serif;
+	
+}
+.pattern {       
+
+}
+       </style>
+       <style type="text/css">
+       	@media print { 
+       		* {-webkit-print-color-adjust:exact;}
+       		
+       		#printMe {
+       			display: block;
+       		}
+  #section-to-print {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+  }
+  .print_area {
+  	width: 99%;border:1px solid;margin-left: 0;margin-top: 0;margin-bottom: 0;
+  }
+  .bg_pattern {
+  	background: url('img/AUB_Pattern_img.png') repeat
+  }
+  .watermark{
+  	margin-top:20%;
+  }
+}
+       </style>
+       
+    </head> 
+    <body class="bg"> 
+    	
+
+<button style="float: right;" onclick="printDiv('printMe')">Print </button>
+    	<div id='printMe' class="bg_pattern" style="height:auto;width: 80%;box-shadow: 0 0 4px;position: absolute;margin-left: 10%;margin-top: 4%;background: url('img/AUB_Pattern_img.png') repeat;border:1px solid">
+    		<div class="watermark"><img style="width: 40%;margin-left: 60%" src="img/logo.png"/></div>
+    		<div id="section-to-print" class="print_area">
+			    	<table>
+			    		<tr>
+			    			<img style="width: 15%;float: left;padding: 10px 10px;" src="img/logo.png" alt=""/>
+			    			<h2
+			    			 style="margin-left: 27%;font-family: Serif;font-weight: bold;margin-top: 5%;font-size: 27px">AMERICAN UNIVERSITY OF BARBADOS
+			    			
+			    				<p style="margin-left: 15%;font-family: Serif;font-weight: bold;padding-top: 6px">SCHOOL OF MEDICINE</p>
+			    				<p style="margin-left: 20%;font-family: cursive;font-weight: bold;font-size: 18px">Academic Transcript</p></h2>
+
+			    		</tr>
+			    		<hr style="border-top: 2px solid darkgray;margin-left: 4%;margin-right: 4%;">
+
+			    		<tr style="line-height: 12px;">
+			    			<td class="labels">Name:</td><td><input type="text" id="name" class="input" style=""/></td>
+			    			<td class="labels1">Student ID:</td><td><input type="text" id="student_id" class="input"/></td>
+			    			<td class="labels1">Program:</td><td><input type="text" id="program" class="input"/></td>
+			    		</tr>
+			    		<tr style="line-height: 12px;">
+			    			<td class="labels">Address:</td><td><textarea type="text" id="name" class="input"></textarea></td>
+			    			<td class="labels1">Date of Birth:</td><td><input type="text" id="student_id" class="input"/></td>
+			    			<td class="labels1">Matriculated:</td><td><input type="text" id="program" class="input"/></td>
+			    		</tr>
+			    		<tr style="line-height: 12px;">
+			    			<td colspan="2"></td>
+			    			<td class="labels1">Date Issued:</td><td><input type="text" id="student_id" class="input"/></td>
+			    			<td class="labels1">Course Level:</td><td><input type="text" id="program" class="input"/></td>
+			    		</tr>
+
+			    		<tr style="line-height: 10px"><td style="display: none">fgh</td></tr>
+
+
+			    			<table style="margin-top: 10px;width: 49%;float: left;margin-left: 0.5%">
+
+
+			    				<tr class="" style="border: 1px solid;padding-left: 5px;">
+			    				
+				    				<td style="padding-left: 5px">COURSE CODE </td>
+				    				<td>COURSE TITLE</td>
+				    				<td>CRED</td>
+				    				<td>GRD</td> 				    				
+			    				
+			    				</tr>
+
+			    		<tr style="border:;border-bottom: 1px solid">
+			    				<tr style="border:1px solid;font-size: 11px;border-bottom: none">
+			    					<td style="padding-left: 5px;" colspan="4">
+			    						Basic Medical Sciences<br>
+											Transfer Credit - <br>
+											International American University<br>
+											College of Medicine, St. Lucia <br>
+											Basic Sciences Cumulative CH (T/C) 92
+											<hr style="border-top: 2px dotted darkgray;margin-left: 2%;margin-right: 2%;margin-top: 5px;margin-bottom: 5px;">
+									</td>			    					
+
+			    				</tr>
+
+			    				<tr style="border:1px solid;font-size: 11px;border-bottom: none;border-top: none">
+			    					<th colspan="4">Clinical Sciences: Clerkships </th>						
+
+			    				</tr>
+
+			    				<tr style="border:1px solid;font-size: 11px;border-bottom: none;border-top: none">
+
+			    					<td colspan="4"><strong>June 07, 2015 - Aug 29, 2015</strong></td>
+			    				</tr>
+
+			    				<tr style="border:1px solid;font-size: 11px;border-bottom: none;border-top: none">
+			    					<td>GSUR6002</td>
+			    					<td>General Surgery </td>
+			    					<td>12 weeks Core </td>
+			    					<td>P</td>
+			    				</tr>
+
+			    				<tr style="border:1px solid;font-size: 11px;border-bottom: none;border-top: none">
+
+			    					<td colspan="4"><strong>June 08, 2015 - Aug 29, 2015</strong></td>
+			    				</tr>
+
+			    				<tr style="border:1px solid;font-size: 11px;border-bottom: none;border-top: none">
+			    					<td>GSUR6002</td>
+			    					<td>General Surgery </td>
+			    					<td>12 weeks Core </td>
+			    					<td>P</td>
+			    				</tr>
+			    		</tr>		
+
+			   				 </table>
+
+			   				 <table style="margin-top: 10px;width: 48%;float: left;">
+
+
+			    				<tr class="" style="border: 1px solid;">
+			    				
+				    				<td style="padding-left: 5px">ROTATION DATES</td>
+				    				<td>SPECIALITY</td>
+				    				<td>WEEKS</td>
+				    				<td>GRD</td> 				    				
+			    				
+			    				</tr>
+
+			    				
+			    				<tr style="font-size: 11px;">
+			    					<td colspan="4"><strong>Clinical Sciences: Clerkships</strong> </td>
+								
+
+			    				</tr>
+			    				
+			    				<tr style="font-size: 11px;">
+
+			    					<td><br/><strong>June 08, 2015 - Aug 29, 2015</strong></td>
+			    				</tr>
+
+			    				<tr style="font-size: 12px;">
+			    					<td>GSUR6002</td>
+			    					<td>General Surgery </td>
+			    					<td>12 weeks Core </td>
+			    					<td>P</td>
+			    				</tr>
+
+			   				 </table>
+		 
+
+
+			    	</table>
+	    	</div>
+    	</div>
+   	
+       <script type="text/javascript">
+       
+		function printDiv(divName){
+			var printContents = document.getElementById(divName).innerHTML;
+			var originalContents = document.body.innerHTML;
+			document.body.innerHTML = printContents;
+			window.print();
+			document.body.innerHTML = originalContents;
+		}
+	
+       </script>
+       <script type="text/javascript">
+       	
+       	shortcut.add("ctrl+p", function() {
+//alert();
+       		var printContents = document.getElementById("printMe").innerHTML;
+			var originalContents = document.body.innerHTML;
+			document.body.innerHTML = printContents;
+			window.print();
+			document.body.innerHTML = originalContents;
+
+       		 });
+       </script>
+    </body> 
+</html>

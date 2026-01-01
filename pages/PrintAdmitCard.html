@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>PRINT ADMIT CARD</title>
+     <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+<style type="text/css">
+    #ul-list {
+        margin: 0;
+        font-size: 10px;
+        padding: 0;
+        margin-left: 10px;
+        margin-top: 1px;
+    }
+
+    .container {
+        width: 100%;
+        box-sizing: border-box;
+        height: auto;
+        font-family: 'Arial Rounded MT Bold', Arial, Helvetica, sans-serif;
+        margin-top: 11.25px;
+    }
+
+    .content {
+        width: 100%;
+        box-sizing: border-box;
+        height: auto;
+        border: 1px solid green;
+        background: #edf1ea;
+    }
+
+    .prop-name {
+        width: 100%;
+        box-sizing: border-box;
+        background: green;
+        color: white;
+    }
+
+    .img-content {
+        width: 15%;
+        box-sizing: border-box;
+        float: left;
+        padding: 2px 0 0 2px;
+    }
+
+        .img-content img {
+            width: 83px;
+            border-radius: 2px;
+        }
+
+    .pro-heading {
+        width: 85%;
+        box-sizing: border-box;
+        float: left;
+        text-align: center;
+    }
+
+    .clear-fix {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    .head-font {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    .stu-detail {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .tbl-stu-detail {
+        width: 100%;
+    }
+
+    .td1 {
+        font-size: 10px;
+        font-weight: bold;
+        padding: 2px;
+    }
+
+    .td2 {
+        font-size: 10px;
+        padding: 2px;
+    }
+
+    .center-photo-sign {
+        width: 100%;
+        box-sizing: border-box;
+        border-top: 1px solid green;
+    }
+
+    .exam-center {
+        width: 73%;
+        box-sizing: border-box;
+        float: left;
+    }
+
+    .left-studing {
+        width: 69%;
+        box-sizing: border-box;
+        float: left;
+        border-right: 1px solid green;
+    }
+    /* ---- */
+    .right-time {
+        width: 31%;
+        box-sizing: border-box;
+        float: left;
+        text-align: center;
+        padding: 5px 2px 5px 2px;
+        font-size: 13px;
+    }
+    /* ---- */
+    .photo-sign {
+        width: 27%;
+        box-sizing: border-box;
+        border-left: 1px solid green;
+        float: left;
+        text-align: center;
+        padding: 2.5px;
+        padding-bottom: 10px;
+    }
+
+        .photo-sign .img {
+            width: 130px;
+            height: 100px;
+            border-radius: 2px;
+        }
+
+        .photo-sign .sign {
+            width: 130px;
+            height: 28px;
+            border-radius: 2px;
+        }
+
+    .clg-std {
+        border-bottom: 1px solid green;
+    }
+    /* ---- */
+    .exm-cntr .cntrl-sign {
+        width: 130px;
+        margin-top: 2px;
+        height: 28px;
+    }
+
+    .subject {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 5px 0 3px 2px;
+    }
+
+    #ol-subject {
+        margin: 0;
+        padding: 0;
+        margin-left: 20px;
+        padding-top: 3px;
+        /*list-style: number;*/
+    }
+
+        #ol-subject li {
+            font-size: 10px;
+            font-weight: 400;
+            font: 'Arial Rounded MT Bold', Arial, Helvetica, sans-serif;
+            letter-spacing: 1px;
+            padding-top: 1px;
+        }
+
+    .note {
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .stu-info {
+        font-weight: bold;
+        font-size: 13px;
+    }
+    #print-button {           
+            box-sizing: border-box;
+            width: 100px;           
+            background: #337AB7;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            padding: 8px;
+            font-size: 14px;
+                    }
+    tbody .td_Subject {
+        padding-left: 8px;
+        font-weight: normal;
+    }
+
+    @media print {
+        #print-button {
+                display:none;
+            }
+        }
+</style>
+</head>
+<body>
+    <div align="right">
+        <div onclick="window.print();" id="print-button"> Print Receipt</div>
+    </div>
+    <div class="container">
+        <div class="content">
+            <div class="prop-name">
+                <div class="img-content">
+                    <img src="https://www.erauniversity.in/exam/admin/images/logo1.png">
+                </div>
+                <div class="pro-heading">
+                    <div class="head-font">ERA UNIVERSITY, LUCKNOW (UP)</div>
+                    <b style="font-size:14px;">EXAMINATION CARD</b>
+                </div>
+                <div class="clear-fix"></div>
+            </div>
+
+            <div class="stu-detail">
+                <table class="tbl-stu-detail">
+                    <tr>
+                        <td class="td1">ENROLLMENT NO.</td>
+                        <td class="td2" id="lblEnrollmentNo"></td>
+                        <td class="td1">ROLL NO.</td>
+                        <td class="td2" id="lblRollNo"></td> 
+                    </tr>
+                    <tr>
+                        <td class="td1">NAME OF THE CANDIDATE</td>
+                        <td class="td2" id="lblCandidateName"></td> 
+                        <td class="td1">FATHER'S NAME </td>
+                        <td class="td2" id="lblFatherName"></td> 
+                    </tr>
+                    <tr>
+                        <td class="td1">GENDER</td>
+                        <td class="td2" id="lblGender"></td> 
+                        <td class="td1">STUDENT TYPE</td>
+                        <td class="td2" id="lblStudentType"></td> 
+                    </tr>
+                    <tr>
+                        <td class="td1">COURSE</td>
+                        <td class="td2" id="lblCourse">                       
+                        </td>
+                        <td class="td1">MONTH OF EXAMINATION</td>
+                        <td class="td2" id="lblMonthOfExam"></td>                           
+                        
+                    </tr>
+                </table>
+            </div>
+
+            <div class="center-photo-sign">
+                <div class="exam-center">
+                    <div class="" style="border-bottom: 1px solid green;">
+                        <div class="left-studing">
+                            <div class="clg-std td1">
+                                COLLEGE STUDYING :
+                                <div style="font-weight: 200; padding-top: 5px;"  id="lblCollegeStudying">
+                                   
+                                </div>
+                            </div>
+                            <div class="td1">
+                                CENTRE OF EXAMINATION :
+                                <div style="font-weight: 200; padding-top: 5px;"  id="lblCenterOfExamination">                                  
+                                </div>
+                            </div>
+                        </div>
+                        <div class="right-time td1">
+                            TIMING OF EXAMINATION
+                            <br>
+                           
+                            <span style="font-size: 14PX;">
+                                <label id="lblExamTime"></label>
+                            </span>
+                            <br>
+                        </div>
+                        <div class="clear-fix"></div>
+                    </div>
+
+                    <div class="subject td1">
+                        <!--<div>SUBJECTS :</div>-->
+                        <div>
+                            <!--<label id="lblSubjects"></label>-->
+                            <table id="dtSubjectList">
+                                <thead>
+                                    <tr>
+                                        <td class="td_Subject">SUBJECTS:</td>                                      
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- End of Subject -->
+                </div>
+                <!-- exam-center -->
+                <div class="photo-sign">
+                    <div class="td1">PHOTO</div>
+                    <div>
+                        <div id="studentPhoto"></div>
+                    </div>
+                    <div class="td1">SIGNATURE</div>
+                    <div>
+                        <div id="studentSignature"></div>
+                    </div>
+
+                    <div class="exm-cntr td1">
+                        <img src="../images/exam-control.jpg" class="cntrl-sign"><br>
+                        <span style="margin-top: 1px;">CONTROLLER OF EXAMINATION</span>
+                    </div>
+                    <!--End  exm-cntr -->
+                </div>
+                <!--- photo-sign -->
+                <div class="clear-fix"></div>
+            </div>
+            <!--- End center-photo-sign -->
+        </div>
+        <!-- End of content -->
+
+        <div class="note"><b>Note:</b> Candidates should bring this admit card for appearing in the examination, failing which they will not be allowed to appear in the examination. The result shall be declared subject to eligibility of the candidate.</div>
+        <div class="stu-info">अभ्यर्थियों के लिए आवश्यक  सूचना</div>
+
+        <ol id="ul-list">
+            <li>अभ्यर्थी को केन्द्राध्यक्ष, सहायक केन्द्राध्यक्ष एवं कक्ष निरीक्षकों के निर्देषो का सर्वथा अनुपालन करना होगा।</li>
+            <li>उत्तर पुस्तिका के आवरण पृष्ठ पर वांछित सूचनाओं के अतिरिक्त अन्य किसी पृष्ठ पर नाम, अनुक्रमांक या अन्य चिन्ह अंकित करना अनुचित साधन के प्रयोग की श्रेणी में माना जायेगा।</li>
+            <li>अभ्यर्थी अपनी उत्तर पुस्तिका कक्ष निरीक्षक के हाथ में सौंपे बिना परीक्षा कक्ष से बाहर नहीं जा सकेगा।</li>
+            <li>परीक्षा कक्ष में किसी प्रकार की पाठ्य पुस्तक/सहायक पुस्तक/मोबाईल/केलकुलेटर/नोट्स इत्यादि नहीं लाई जा सकती है। ऐसा पाये जाने पर  छात्र के विरूद्ध नियमानुसार कार्यवाही की जाएगी।</li>
+            <li>परीक्षा कक्ष में अशान्ति उत्पन्न करने वाले अभ्यर्थी नियमानुसार दंड के भागी होंगे। परीक्षा बहिश्कार करने/छूट जाने पर परीक्षा को पुनः सम्पन्न कराने का विश्वविद्यालय का कोई दायित्व नहीं होगा।</li>
+        </ol>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/PrintAdmitCard.js"></script>
+</body>
+
+
+</html>

@@ -1,0 +1,121 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Details</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <!--<script src="../assets/js/jquery-1.12.4.js"></script>-->
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <main id="page-content-wrapper_" role="main">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    STUDENT DETAILS
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <select id="ddlSession" style="height:32px;font-size:13px" class="col-md-12 form-control" required="required"><option value="">Session*</option></select>
+                        </div>
+                        <div class="col-md-2">
+                            <select id="ddlCollege" class="col-md-12 form-control btch-hegt" onchange="getCourseList();">
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select id="ddlCourse" style="height:32px;font-size:13px" onchange="getSemList();" class="col-md-12 form-control" required="required"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <select style="height:32px;font-size:13px" required id="ddlSemester" class="col-md-12 form-control"><option value="">Semester*</option></select>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" class="col-md-12 inputFeild" id="txtStudentCode" placeholder="Search Student Code or Name" required="" onchange="getAutoCompleteList();" style="margin-top:2px;" />
+                        </div>
+                    </div>
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="searchbtn1" onclick="getAllStudentList()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+            </div>
+            <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)">X</span></div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="just">
+                        <div class="subheadtbl">List of Students</div>
+                        <div><button type="button" id="exportToExcel" class="btn excelbtn">Export To Excel <i class="fa fa-file-excel-o" aria-hidden="true"></i></button></div>
+                        <div class="input-group">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table id="dtStudentInfoList" class="table table-striped">
+                            <thead>
+                                <tr class="">
+                                    <td class="td_srno" onclick="sortData(0)">SNo</td>
+                                    <td class="td_session" onclick="sortData(7)">Session</td>
+                                    <td class="td_name" onclick="sortData(7)">Name</td>
+                                    <td class="td_enrol" onclick="sortData(7)">Enrollment No</td>
+                                    <td class="td_studentCode" onclick="sortData(8)">Student Id</td>
+                                    <td class="td_Password" onclick="sortData(9)">Password</td>
+                                    <td class="td_email" onclick="sortData(8)">Gaurdian E-mail</td>
+                                    <td class="td_fathername" onclick="sortData(7)">Father Name</td>
+                                    <td class="td_age" onclick="sortData(8)">Age/Gender</td>
+                                    <td class="td_mobile" onclick="sortData(8)">Mobile No</td>
+                                    <td class="td_semester" onclick="sortData(5)">Semester</td>
+                                    <td class="td_course" onclick="sortData(4)">Course</td>
+                                    <td class="td_action noExl" style="width:15%;">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody id="dtStudentInfoListValue"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/StudentDetails1.js"></script>
+    <script src="../assets/js/jquery.table2excel.js"></script>
+    <script>
+        $("#exportToExcel").click(function (e) {
+            $("#dtStudentInfoList").table2excel({
+                exclude: ".noExl",
+                name: "Excel Document Name",
+                filename: "StudentList" + new Date().toISOString().replace(/[\-\:\.]/g, "") + ".xls",
+                fileext: ".xls",
+                exclude_img: true,
+                exclude_links: true,
+                exclude_inputs: true
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>EXAMINATION FORM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        hr {
+            display: block;
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+            margin-left: auto;
+            margin-right: auto;
+            border-style: inset;
+            border-width: 1px;
+            color: green;
+        }
+
+        .backGroundColor {
+            background: #80808026 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmExaminationForm">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    EXAMINATION FORM
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Student Name / Student Code</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtStudentCode" placeholder="Student Code / Student Name" required="" onchange="getAutoCompleteList()" />
+                        </div>
+                        <div class="col-md-9">
+                            <div class="btnss btn1">
+                                <div class="searchbtn1" onclick="getStudentInfo()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <form id="frmExaminationInfo">
+            <div id="examinationInfo" class="fieldsec" style="display:none;">
+
+                <div class="col-md-3">
+                    <strong>Student Name </strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtStudentName" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Father's Name</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtFatherName" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Mother's Name</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtMotherName" readonly="readonly" />
+                </div>
+
+
+                <div class="col-md-3">
+                    <strong>Mobile No</strong>
+                    <input type="number" class="col-md-12 inputFeild backGroundColor" id="txtMobileNo" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Date-of-Birth</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtDOB" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Gender</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtGender" readonly="readonly" />
+                </div>
+
+                <div class="col-md-3">
+                    <strong>Category</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtCategory" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Religion</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtReligion" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Course</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtCourse" readonly="readonly" />
+                </div>
+
+
+                <div class="col-md-3">
+                    <strong>Alloted Roll No <span style="color: red"></span></strong>
+                    <input readonly type="text" class="col-md-12 inputFeild" id="txtAllotedRollNo" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Semester</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtCurrentSemester" readonly="readonly" />
+                    <input type="hidden" id="txtCourse1" />
+                    <input type="hidden" id="txtSession1" />
+                    <input type="hidden" id="txtSemester1" />
+                    <select style="font-family: Verdana; font-size: 1.3rem;  float: left; margin-top: 1rem;display:none" id="ddlSemester" class="col-md-12 inputFeild" required="required"></select>
+                </div>
+                <div class="col-md-3">
+                    <strong>Session</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtSession" />
+                    <select onchange="getSubjectList()" style="font-family: Verdana; font-size: 1.3rem;  float: left; margin-top: 1rem;display:none" id="ddlSession" class="col-md-12 inputFeild" required="required"></select>
+                </div>
+
+
+
+                <div class="col-md-3" style="display:none">
+                    <strong>BatchId</strong>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtBatchId" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Batch</strong>
+                    <input readonly="readonly" type="text" class="col-md-12 form-control" id="txtBatch" />
+                </div>
+                <div class="col-md-3">
+                    <strong>Photo</strong>
+                    <div id="studentPhoto"></div>
+                </div>
+                <div class="col-md-3">
+                    <strong>Signature</strong>
+                    <div id="studentSignature"></div>
+                </div>
+
+
+
+                <div class="col-md-3">
+                    <strong>Exam Type<sup style="color:red">*</sup></strong>
+                    <select id="ddlExamType" onchange="examType(this.value)" class="col-md-12 inputFeild" required="required">
+                        <option value="">Select</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <div id="dvCheckBoxListControl" class="checkboxes chkk"></div>
+                    <div id="supplesubjects" class="checkboxes"></div>
+                </div>
+
+
+                <div id="previousExamDetailHide" >
+
+                    <div class="row">
+                        <div class="col-md-12" style="margin-top:2rem">
+                            <span class="col-md-12 formh">DETAILS OF PREVIOUS EXAMINATION</span>
+                        </div>
+
+
+                        <div class="col-md-12">
+                            <div class="col-md-3">
+                                <strong>Examination Name</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtExaminationName" placeholder="Examination Name" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Passing Year</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="txtPassingYear" placeholder="Passing Year" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Board/University</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtBoardUniversity" placeholder="Board / University" />
+                            </div>
+
+                            <div class="col-md-3">
+                                <strong>Roll No</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="txtRollNo" placeholder="Roll No" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Marks Obtained</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="txtMarksObtained" placeholder="Marks Obtained" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Max Marks</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="txtMaxMarks" placeholder="Max Marks" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-12 btnss">
+                            <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                            <div class="savebtn1" onclick="submitExaminationForm()" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </form>
+
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/examination.js"></script>
+</body>
+</html>

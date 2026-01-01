@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>FEE COLLECTION MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+        <div id="header"></div>
+        <form id="frmFeeCollectionMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9 title">
+                        Fee Collection Master
+                        <div class="title-border"></div>
+                    </div>
+                </div>
+            </div><!---End of row-->
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1 w11">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Course <span style="color:red">*</span> </span>
+                    </div>
+                    <div class="col-md-2 w14">
+                        <select id="ddlCourse" class="col-md-12 inputFeild" required="required"></select>
+                    </div>
+                    <div class="col-md-1 w11">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Session <span style="color:red">*</span> </span>
+                    </div>
+                    <div class="col-md-2 w14">
+                        <select id="ddlSession" class="col-md-12 inputFeild" required="required"></select>
+                    </div>
+                    <div class="col-md-1 w11">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Fee Type <span style="color:red">*</span> </span>
+                    </div>
+                    <div class="col-md-2 w14">
+                        <select id="ddlFeeReceiveType" class="col-md-12 inputFeild" required="required"></select>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1 w11">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Fee Amt.In(<label id="lblCurrency" style="color: red;"></label>)<span style="color:red">*</span> </span>
+                    </div>
+                    <div class="col-md-2 w14">
+                        <input type="number" id="txtFeeAmount" class="col-md-12 inputFeild" placeholder="Enter Fee Amount" required="required" />
+                    </div>
+                    <div class="col-md-1 w11">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Duration <span style="font-size:1rem;">(in month)</span><span style="color:red">*</span> </span>
+                    </div>
+                    <div class="col-md-2 w14">
+                        <input type="number" id="txtDuration" class="col-md-12 inputFeild" placeholder="Enter Duration" required="required" />
+                    </div>
+                    <div class="col-md-1 w11"></div>
+                        <div class="col-md-2" style="margin-top:0.5rem;">
+                            <button type="button" onclick="saveFeeCollection()" class="btn btn-success btn-sm" id="btnSave">Save</button>
+                            <button type="button" onclick="clearControls()" class="btn btn-warning btn-sm">Reset</button>
+                        </div>
+                    </div><!---- End of 12-->
+                </div>
+        </form>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9">
+                        <hr style="margin-top:0.5rem;"/>
+                        <input type="text" id="txtSearch" style="width: 100%; height: 25px; border-color: #3c8dbc;" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                            <table id="dtFeeCollectionList" class="table table-bordered table-striped table-hover">
+                                <thead>
+                                    <tr class="info">
+                                        <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Course" onclick="sortData(1)">Course<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Session" onclick="sortData(2)">Session<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_FeeReceiveType" onclick="sortData(3)">Fee Type<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_FeeAmount" onclick="sortData(4)">Fee Amount<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Duration" onclick="sortData(5)">Duration (in month)<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_action">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+            </div>
+            <script src="../javascript/script.js"></script>
+            <script src="../javascript/FeeCollectionMaster.js"></script>
+            
+</body>
+</html>

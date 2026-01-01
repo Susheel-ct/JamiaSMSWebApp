@@ -1,0 +1,963 @@
+<!--<link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>-->
+<!------ Include the above in your HEAD tag ---------->
+
+<style type="text/css">
+   
+
+    body {
+        background: white;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .navbar-fixed-top {
+        top: 0;
+        border-width: 0 0 1px;
+    }
+
+    .navbar-default .navbar-nav #user-profile {
+        height: 50px;
+        padding-top: 15px;
+        padding-left: 58px;
+    }
+
+        .navbar-default .navbar-nav #user-profile img {
+            height: 45px;
+            width: 45px;
+            position: absolute;
+            top: 2px;
+            left: 8px;
+            padding: 1px;
+        }
+
+    main {
+        min-height: 87%;
+    }
+
+    #wrapper {
+        padding-top: 50px;
+        padding-left: 0;
+        -webkit-transition: all .5s ease;
+        -moz-transition: all .5s ease;
+        -o-transition: all .5s ease;
+        transition: all .5s ease;
+    }
+
+    @media (min-width: 750px) {
+        #wrapper {
+            padding-left: 225px;
+        }
+    }
+
+    @media (min-width: 750px) {
+        #wrapper #sidebar-wrapper {
+            width: 225px;
+        }
+
+        #page-content-wrapper {
+            margin-left: 240px;
+        }
+    }
+
+    @media (min-width: 1000px) {
+
+        #page-content-wrapper {
+            margin-left: 20px;
+        }
+    }
+
+
+
+    #sidebar-wrapper {
+        border-right: 1px solid #e7e7e7;
+    }
+
+    #sidebar-wrapper {
+        z-index: 1000;
+        position: fixed;
+        left: 225px;
+        width: 0;
+        height: 100%;
+        margin-left: -225px;
+        overflow-y: auto;
+        background: #f8f8f8;
+        -webkit-transition: all .5s ease;
+        -moz-transition: all .5s ease;
+        -o-transition: all .5s ease;
+        transition: all .5s ease;
+    }
+
+        #sidebar-wrapper .sidebar-nav {
+            position: absolute;
+            top: 0;
+            width: 225px;
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+            #sidebar-wrapper .sidebar-nav li {
+                text-indent: 0;
+                line-height: 45px;
+            }
+
+                #sidebar-wrapper .sidebar-nav li a {
+                    display: block;
+                    text-decoration: none;
+                    color: white;/*//428bca;*/
+                }
+
+    .sidebar-nav li:first-child a {
+        background: #071b3a !important;
+        color: #fff !important;
+    }
+
+    #sidebar-wrapper .sidebar-nav li a .sidebar-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 14px;
+        padding: 0 2px;
+        display: inline-block;
+        text-indent: 7px;
+        margin-right: 10px;
+        color: #fff;
+        float: left;
+    }
+
+    #sidebar-wrapper .sidebar-nav li a .caret {
+        position: absolute;
+        margin-left: 75%;
+        margin-top: -24px;
+        color: yellow;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul.panel-collapse {
+        -moz-padding-start: 0;
+        -webkit-padding-start: 0;
+        -khtml-padding-start: 0;
+        -o-padding-start: 0;
+        padding-start: 0;
+        padding: 0;
+    }
+
+        #sidebar-wrapper .sidebar-nav li ul.panel-collapse li i {
+            margin-right: 10px;
+			
+        }
+
+
+
+    @media (max-width: 750px) {
+        #wrapper #sidebar-wrapper {
+            width: 45px;
+        }
+
+        #page-content-wrapper {
+            margin-left: 80px;
+        }
+
+        #wrapper #sidebar-wrapper #sidebar #sidemenu li ul {
+            position: fixed;
+            left: 0;
+            margin-top: -45px;
+            z-index: 1000;
+            width: 200px;
+            height: 0;
+        }
+    }
+
+    .nav {
+        color: #fff;
+    }
+
+    li ul a {
+        color: white;
+        padding: 0px 0px 0px 80px;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul.listpadding {
+        /*background-color: #152c40;*/
+        padding: 0px 0px 0px 0px;
+        line-height: 38px;
+        font-size: 13px;
+    }
+
+    /*#sidebar-wrapper .sidebar-nav li ul#master {
+        background: #6aa3d5 !important;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul#attendance {
+        background: #0a406f !important;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul#report {
+        background: #2b6496 !important;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul#Examination {
+        background: #072c4c !important;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul#Feedback {
+        background: #13222f !important;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul#account {
+        background: #0e1a23 !important;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul#feeMaster {
+        background: #428bca !important;
+    }
+
+    #sidebar-wrapper .sidebar-nav li ul#receiveFee {
+        background: #428bca !important;
+    }
+    #sidebar-wrapper .sidebar-nav li ul#student {
+        background: #3071a9 !important;
+    }
+    #sidebar-wrapper .sidebar-nav li ul#faculty {
+        background: #245682 !important;
+    }
+    #sidebar-wrapper .sidebar-nav li ul#MarksheetOther {
+        background: #072c4c !important;
+    }*/
+
+    .sidebar-nav li:first-child a {
+        background: #e2c79c !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(2) a {
+        background: #d9b67a !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(3) a {
+        background: #cfa85b !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(4) a {
+        background: #9a7c3f !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(5) a {
+        background: #856b36 !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(6) a {
+        background: #725b22 !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(7) a {
+        background: #59471a !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(8) a {
+        background: #483815 !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(9) a {
+        background: #302617 !important;
+        color: #fff !important;
+        margin-left: -9px;
+    }
+
+    .sidebar-nav li:nth-child(10) a {
+        background: #231c11 !important;
+        color: #fff !important;
+    }
+
+    .sidebar-nav li:last-child a {
+        background: #080401 !important;
+        color: #fff !important;
+    }
+</style>
+<style>a {
+    cursor: pointer;
+}</style>
+
+<script type="text/javascript">
+    function hi(abc) {
+        var id = abc.substring(abc.lastIndexOf('#') + 1);
+        //alert(id);
+        /* var d = document.getElementById("master").className;
+         alert(d);
+d.className += " abc";*/
+
+
+        var clicked_id = [id];
+
+
+        if (clicked_id == "attendance") {
+            //alert("transct");
+            document.getElementById("master").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+            document.getElementById("attendance").classList.Toggle("in");
+        }
+
+        if (clicked_id == "account") {
+            //alert("acc");
+            document.getElementById("attendance").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("master").classList.remove("in");
+            document.getElementById("report").classList.remove("in");
+            document.getElementById("receiveFee").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+			document.getElementById("mdmarksheet").classList.remove("in");
+            document.getElementById("account").classList.Toggle("in");
+        }
+
+        if (clicked_id == "feeMaster") {
+            //alert("report");
+
+            document.getElementById("attendance").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("master").classList.remove("in");
+            document.getElementById("receiveFee").classList.remove("in");
+            document.getElementById("feeMaster").classList.Toggle("in");
+            document.getElementById("report").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mdmarksheet").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+        }
+
+        if (clicked_id == "receiveFee") {
+            //alert("report");
+			document.getElementById("master").classList.remove("in");
+			document.getElementById("feeMaster").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+			document.getElementById("receiveFee").classList.Toggle("in");
+        }
+
+		 if (clicked_id == "student") {
+            //alert(clicked_id);
+            document.getElementById("master").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+            document.getElementById("student").classList.Toggle("in");
+        }
+
+        if (clicked_id == "Feedback") {
+            //alert("feed");
+            document.getElementById("master").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("faculty").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+			document.getElementById("Feedback").classList.Toggle("in");
+        }
+        if (clicked_id == "Examination") {
+            //alert("exam");
+            document.getElementById("attendance").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("master").classList.remove("in");
+            document.getElementById("report").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("Examination").classList.Toggle("in");
+            document.getElementById("receiveFee").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+        }
+        if (clicked_id == "master") {
+            //alert("master");
+            document.getElementById("student").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+            document.getElementById("master").classList.Toggle("in");
+        }
+        if (clicked_id == "report") {
+            //alert("report");
+			document.getElementById("master").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+			document.getElementById("report").classList.Toggle("in");
+        }
+		if (clicked_id == "faculty") {          
+
+			document.getElementById("master").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+			document.getElementById("faculty").classList.Toggle("in");
+        }
+		if (clicked_id == "MarksheetOther") {          
+
+			document.getElementById("master").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.Toggle("in");
+        }
+		if (clicked_id == "mbbsmarksheet") {          
+
+			document.getElementById("master").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+			document.getElementById("mbbsmarksheet").classList.Toggle("in");
+		}
+		if (clicked_id == "mdmarksheet") {
+
+		    document.getElementById("master").classList.remove("in");
+		    document.getElementById("receiveFee").classList.remove("in");
+		    document.getElementById("student").classList.remove("in");
+		    document.getElementById("report").classList.remove("in");
+		    document.getElementById("attendance").classList.remove("in");
+		    document.getElementById("faculty").classList.remove("in");
+		    document.getElementById("MarksheetOther").classList.remove("in");
+		    document.getElementById("account").classList.remove("in");
+		    document.getElementById("Feedback").classList.remove("in");
+		    document.getElementById("Examination").classList.remove("in");
+		    document.getElementById("feeMaster").classList.remove("in");
+		    document.getElementById("mbbsmarksheet").classList.remove("in");
+		    document.getElementById("mdmarksheet").classList.Toggle("in");
+		}
+		if (clicked_id == "mbbsIAmarks") {          
+
+			document.getElementById("master").classList.remove("in");
+			document.getElementById("receiveFee").classList.remove("in");
+			document.getElementById("student").classList.remove("in");
+			document.getElementById("report").classList.remove("in");
+			document.getElementById("attendance").classList.remove("in");
+			document.getElementById("faculty").classList.remove("in");
+			document.getElementById("MarksheetOther").classList.remove("in");
+            document.getElementById("account").classList.remove("in");
+            document.getElementById("Feedback").classList.remove("in");
+            document.getElementById("Examination").classList.remove("in");
+            document.getElementById("feeMaster").classList.remove("in");			
+            document.getElementById("mbbsmarksheet").classList.remove("in");
+            document.getElementById("mdmarksheet").classList.remove("in");
+			document.getElementById("mbbsIAmarks").classList.Toggle("in");
+        }
+		
+        /*var myArr = ["attendance", "report", "master","Examination", "Feedback", "account"];
+        myArr.forEach(function(elem){
+          if (elem == clicked_id) {
+            return;
+          }
+        alert(elem);
+        var test="'"+elem+"'";
+        alert(test);
+          //var t=document.getElementById(+elem+).classList.remove("in");
+        });*/
+
+    }
+</script>
+
+
+<body>
+    <div id="navbar-wrapper">
+        <header>
+            <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+                <div class="container-fluid" style="background: #edebe4;box-shadow: 0 5px 6px -5px #7b7474;">
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-collapse">
+                            <span class="sr-only">Toggle navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+                        <a class="navbar-brand" href="#">
+                            <div class="noPadding" style="float: left;">
+                                <img src="../images/logo.png" style="width: 95%;margin-top: -0.9rem;" />
+                            </div>
+                            <div class="noPadding pull-center" style="float: left; margin-left: -20%; margin-top: -1%;">
+                                <span class="mainHead1" style="font-size:2.1rem"></span><br>
+                                <!-- <span class="boldtext"><b>S.M.S Portal</b></span> -->
+                            </div>
+                        </a>
+                    </div>
+                    <div id="navbar-collapse" class="collapse navbar-collapse">
+                        <!--<form class="navbar-form navbar-left" role="search">
+                            <div class="input-group">
+                                <h4 style="font-family: none;font-size: 24px;margin-top: 4px;margin-bottom: 4px;">Student Management System</h4>
+                            </div>
+                        </form>-->
+                        <h4 class="boldtext pull-right dropdown" onClick="userOptions()">
+                            <img src="../images/user.svg" style="width:3rem"/>&nbsp;<b style="padding: 5px;font-size: 14px;" id="user"></b><img src="../images/profileArrow.svg" />
+                            <div id="userDropdown" class="dropdown-content">
+                                <a href="../index.html">Logout</a>
+                            </div>
+                        </h4>
+                    </div>
+                </div>
+            </nav>
+        </header>
+    </div>
+    <div id="wrapper">
+        <div id="sidebar-wrapper" style="background-color: #010508">
+            <aside id="sidebar">
+                <ul id="sidemenu" class="sidebar-nav menuClass" style="width: 26.8rem">
+                    <!--<li>
+                        <a href="dashboard.html">
+                            <span class="sidebar-icon"><i class="fa fa-dashboard"></i></span>
+                           Dashboard
+                        </a>
+                        <ul id="dashboard" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="CurrencyMaster.html"><li>Currency Master</li></a>
+                            </ul>
+                    </li>-->
+
+
+                    <li>
+                        <a  href="dashboard.html">
+                            <span class="sidebar-icon"><i class="fa fa-dashboard"></i></span>
+                            <span class="nav">Dashboard</span>
+                            
+                        </a>
+                        
+                    </li>
+
+
+                    <li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" aria-expanded="false" aria-controls="master" href="#master">
+                            <span class="sidebar-icon"><i class="fa fa-list"></i></span>
+                            <span class="nav">Masters</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="master" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a style="padding: 0px 0px 0px 80px;" href="assignMenu.html">
+                            <li>Assign User Menu</li></a>
+                            <a href="CurrencyMaster.html">
+                            <li>Currency Master</li></a>
+                            <a href="CollegeMaster.html">
+                            <li>College Master</li></a>
+                            <a href="DepartmentMaster.html">
+                            <li>Department Master</li></a>
+                            <a href="RoleMaster.html">
+                            <li>Role Master</li></a>
+                            <a href="DesignationMaster.html">
+                            <li>Designation Master</li></a>
+                            <a href="UserLoginMaster.html">
+                            <li>User Login Master</li></a>
+                            <a href="SessionMaster.html">
+                            <li>Session Master</li></a>
+                            <a href="CourseMaster.html">
+                            <li>Course Master</li></a>
+                            <a href="SemesterMaster.html">
+                            <li>Semester Master</li></a>
+                            <!--<a href="ProfessionalMaster.html"><li>Professional Master</li></a>-->
+                            <a href="SubjectMaster.html">
+                            <li>Subject Master</li></a>
+                            <!--<a href="SubjectTypeMaster.html"><li>Assign Subject</li></a>
+    <a href="passMarks.html"><li>Assign Subject Marks</li></a>-->
+                            <a href="AdmissionByMaster.html">
+                            <li>Admission By Master</li></a>
+                            <a href="DocumentTypeMaster.html">
+                            <li>Document Type Master</li></a>
+                            <a href="LocationMaster.html">
+                            <li>Location Master</li></a>
+                            <a href="TopicMaster.html">
+                            <li>Topic Master</li></a>
+                            <a href="CategoryMaster.html">
+                            <li>Category Master</li></a>
+                            <a href="menuMaster.html"><li>Menu Master</li></a>
+                        </ul>
+                    </li>
+
+                    <!--<li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" aria-expanded="false" aria-controls="attendance" href="#feeMaster">
+                            <span class="sidebar-icon"><i class="fa fa-newspaper-o"></i></span>
+                            <span class="nav">Fee Masters</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="feeMaster" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="FeeTypeMaster.html"><li>Fee Type Master</li></a>
+                            <a href="FeeMaster.html"><li>MBBS</li></a>
+                            <a href="FeeCollectionMaster.html"><li>Other Course</li></a>
+                        </ul>
+                    </li>-->
+                    <li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" aria-expanded="false" aria-controls="attendance" href="#receiveFee">
+                            <span class="sidebar-icon"><i class="fa fa-cc-visa"></i></span>
+                            <span class="nav">Fee</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="receiveFee" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="FeeTypeMaster.html"><li>Fee Type Master</li></a>
+                            <a href="FeeReceiveMaster.html"><li>Fee Master</li></a>
+                            <a href="StudentWiseFeeMaster.html"><li>Student Wise Fee Master</li></a>
+                            <!--<a href="FeeReceive.html"><li>Receive Admission Fee</li></a>-->
+                            <a href="ReceiveCourseFee.html"><li>Receive Course Fee</li></a>
+                           <a href="StudentFeeReport.html"><li>Student Fee Report</li></a>
+                            <a href="paidFeeOnline.html"><li>Approve Online Fee</li></a>
+                             <a href="updateFeeOnline.html"><li>Update Online Fee</li></a>
+                        </ul>
+                    </li>
+                    <li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" aria-expanded="false" aria-controls="attendance" href="#student">
+                            <span class="sidebar-icon"><i class="fa fa-users"></i></span>
+                            <span class="nav">Student</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="student" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="StudentMaster1.html"><li>Student Admission</li></a>
+                            <!--<a href="AddStudentAttachmentInfo1.html"><li>Add Student Attachment</li></a>-->
+                            <a href="StudentDetails1.html"><li>View & Update Details</li></a>
+							<a href="updateEnrol.html"><li>Assign Enrollment No</li></a>
+                            <a href="updateRoll.html"><li>Assign Roll No</li></a>
+                            <!--<a href="AdmitCard.html"><li>Admit Card</li></a>-->
+                            <a href="PromoteStudent.html"><li>Promote Student</li></a>
+                        </ul>
+                    </li>
+					<li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#report">
+                            <span class="sidebar-icon"><i class="fa fa-industry"></i></span>
+                            <span class="nav">Report</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="report" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <!--<a href="slipAward.html"><li>Slip Marks & Award</li></a>-->
+                            <a href="studentCount.html"><li>Student Count</li></a>
+                            <a href="timeTableReport.html"><li>Time Table</li></a>
+                            <a href="tabulationchart.html"><li>Tabulation Chart</li></a>
+                            <a href="tabularReportMsc.html"><li>Tabulation Chart MSC</li></a>
+                            <a href="tabularReport.html"><li>Tabulation Chart MBBS</li></a>
+                            <a href="compilationSheet.html"><li>Compilation Sheet</li></a>
+							<a href="feeCollection.html"><li>Fee Collection</li></a>
+						    <a href="studentList.html"><li>Student List</li></a>
+						    <a href="studentHostelList.html"><li>Hosteler List</li></a>
+						    <a href="feeFinalReport.html"><li>Student Fee Details</li></a>
+						    <a href="studentReport.html" target="_blank"><li>Student Data</li></a>
+                            <a href="gaurdianDetails.html"><li>Gaurdian Details</li></a>
+							<!--<a href="ViewRawLogByStudent.html"><li>Student Attendance Log</li></a>
+                            <a href="SubjectWiseStudentAttendance.html"><li>Student Attendance</li></a>-->
+							<a href="StudentResult.html"><li>Student Result</li></a>
+							<a href="StudentTotalMarks.html"><li>Student Total Marks</li></a>
+							<a href="studentMarksReport.html"><li>Student Marks Between</li></a>
+							
+                        </ul>
+                    </li>
+                    <li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" aria-expanded="false" aria-controls="attendance" href="#faculty">
+                            <span class="sidebar-icon"><i class="fa fa-user"></i></span>
+                            <span class="nav">Faculty</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="faculty" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="TeacherMaster.html"><li>Teacher Joining</li></a>
+                            <a href="TeacherDetails.html"><li>View & Update Details</li></a>
+                        </ul>
+                    </li>
+                    <li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" aria-expanded="false" aria-controls="attendance" href="#attendance">
+                            <span class="sidebar-icon"><i class="fa fa-exchange"></i></span>
+                            <span class="nav">Attendance</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="attendance" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <!--<a href="AssignMachineKeyword.html"><li>Assign Machine Keyword</li></a>-->
+
+                            <a href="DeviceLocationMapping.html"><li>Device Location Mapping</li></a>
+                            <a href="DeviceStudentMapping.html"><li>Device Student Mapping</li></a>
+                            <a href="DeviceTeacherMapping.html"><li>Device Teacher Mapping</li></a>
+                            <a href="PunchingRules.html"><li>Punching Rules</li></a>
+
+                            <a href="TimeTable.html"><li>Time Table</li></a>
+                            <a href="TimeTableExtra.html"><li>Time Table Extra</li></a>
+                            <a href="resetTimeTable.html"><li>Reset Time Table</li></a>
+                            <a href="getTimeTable.html"><li>Update Time Table Topic</li></a>
+                            <a href="detainStudent.html"><li>Detain Student</li></a>
+                            <a href="studentGroupMapping.html"><li>Student Group Mapping</li></a>
+                            <a href="classGroup.html"><li>Course Group Master</li></a>
+                            <a href="TopicSubjectMapping.html"><li>Topic Subject Mapping</li></a>
+                        </ul>
+                    </li>
+                  
+                   <li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#Examination">
+                            <span class="sidebar-icon"><i class="fa fa-book"></i></span>
+                            <span class="nav">Admit Card</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="Examination" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="examStudents.html"><li>Student List</li></a>
+                            <a href="VerifiedStudents.html"><li>Verified Students</li></a>
+                            
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#MarksheetOther">
+                            <span class="sidebar-icon"><i class="fa fa-book"></i></span>
+                            <span class="nav">Marksheet Other </span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="MarksheetOther" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a style="padding: 0px 0px 0px 80px;" href="resultDetail.html"><li>Add Result Details</li></a>
+                            <a style="padding: 0px 0px 0px 80px;" href="SubjectTypeMaster.html"><li>Assign Subject</li></a>
+                            <a style="padding: 0px 0px 0px 80px;" href="passMarks.html"><li>Assign Passing Marks</li></a>
+                            <a style="padding: 0px 0px 0px 80px;" href="examination.html"><li>Fill Examination Form</li></a>
+                            <a style="padding: 0px 0px 0px 80px;" href="StudentMarks.html"><li>Add Copy Details</li></a>
+                            <a style="padding: 0px 0px 0px 80px;" href="studentmarksfeed.html"><li>Add Copy Marks</li></a>
+                            <a style="padding: 0px 0px 0px 80px;" href="../marksheet" target="_blank"><li>View Marksheet</li></a>
+							<a style="padding: 0px 0px 0px 80px;" href="../marksheet" target="_blank"><li>View Marksheet</li></a>
+                            <a style="padding:0px 0px 0px 80px;" href="onlineResultRelease.html"><li>Online Result Release</li></a>
+                        
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a style="margin-left: -9px;" onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#mbbsmarksheet">
+                            <span class="sidebar-icon"><i class="fa fa-book"></i></span>
+                            <span class="nav">Marksheet MBBS</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="mbbsmarksheet" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="updateRollMbbs.html"><li>Update MBBS Roll No</li></a>
+                            <a href="MbbsSubjectMaster.html"><li>Assign Subject Marks</li></a>
+                            <a href="examination.html"><li>Fill Examination Form</li></a>
+                            <a href="mbbsStudentMarks.html"><li>Add Copy Details</li></a>
+                            <a href="mbbsStudentMarksFeed.html"><li>Add Copy Marks</li></a>
+                            <a href="../marksheet" target="_blank"><li>View Marksheet</li></a>
+							<a href="../marksheet/suppliIndex.html" target="_blank"><li>View Suppli Marksheet</li></a>
+                        </ul>
+                    </li>
+
+                    <li>
+                        <a style="margin-left: -9px;" onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#mdmarksheet">
+                            <span class="sidebar-icon"><i class="fa fa-book"></i></span>
+                            <span class="nav">Marksheet MD Diploma</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="mdmarksheet" class="panel-collapse collapse panel-switch listpadding" role="menu">                           
+                            <a href="examination.html"><li>Fill Examination Form</li></a>
+                            <a href="MDCopydetails.html"><li>Add Copy Details</li></a>
+                           
+                            <a href="../marksheet" target="_blank"><li>View Marksheet</li></a>
+							<a href="../marksheet/suppliIndex.html" target="_blank"><li>View Suppli Marksheet</li></a>
+                        </ul>
+                    </li>
+                   <!-- <li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#mbbsmarksheet">
+                            <span class="sidebar-icon"><i class="fa fa-book"></i></span>
+                            <span class="nav">Marksheet MBBS</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="mbbsmarksheet" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="MbbsSubjectMaster.html"><li>Assign Subject Marks</li></a>
+                            <a href="examination.html"><li>Fill Examination Form</li></a>
+                            <a href="mbbsStudentMarks.html"><li>Add Copy Details</li></a>
+                            <a href="mbbsStudentMarksFeed.html"><li>Add Copy Marks</li></a>
+                            <a href="../marksheet" target="_blank"><li>View Marksheet</li></a>
+							<a href="../marksheet/suppliIndex.html" target="_blank"><li>View Suppli Marksheet</li></a>
+                        </ul>
+                    </li>-->
+					 <li>
+                        <a style="margin-left: -9px;" onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#mbbsIAmarks">
+                            <span class="sidebar-icon"><i class="fa fa-book"></i></span>
+                            <span class="nav">Internal Marks MBBS</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="mbbsIAmarks" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="IaAssessment.html"><li>Assign Assessment Type</li></a>
+                            <a href="mbbsIAmarks.html"><li>Assign Marks</li></a>
+                            <a href="mbbsIAReport.html"><li>IA Marks Report</li></a>                           
+                        </ul>
+                    </li>
+                    <!--<li>
+                        <a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#Marksheet">
+                            <span class="sidebar-icon"><i class="fa fa-book"></i></span>
+                            <span class="nav">Marksheet</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="Marksheet" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="../marksheet" target="_blank"><li>View Marksheet</li></a>
+                        </ul>
+                    </li>-->
+                    
+                    <li>
+                        <a class="collapsed toggle-switch" href="AssignNotice.html">
+                            <span style="margin-left: -10px" class="sidebar-icon"><i class="fa fa-sticky-note-o"></i></span>
+                            <span class="nav font-bold">Assign Notice</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a style="margin-left: -9px;" onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#Feedback">
+                            <span class="sidebar-icon"><i class="fa fa-commenting-o"></i></span>
+                            <span class="nav">Feedback</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="Feedback" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="feedbackList.html"><li>Feed Back Report</li></a>                            
+                        </ul>
+                    </li>
+
+                    <!--<li>
+                        <a style="margin-left: -9px;" onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" href="#account">
+                            <span class="sidebar-icon"><i class="fa fa-money"></i></span>
+                            <span class="nav">Account</span>
+                            <b class="caret"></b>
+                        </a>
+                        <ul id="account" class="panel-collapse collapse panel-switch listpadding" role="menu">
+                            <a href="CourseWiseFeePaymentApproval.html"><li>Payment Approval</li></a>
+                            <a href="CourseWiseFeeUpdatePayement.html"><li>Update Payment</li></a>
+                            <a href="CancelAdmission.html"><li>Cancel Admission</li></a>
+                            <a href="RefundPayment.html"><li>Refund Payment</li></a>
+                        </ul>
+                    </li>-->
+                    <li>
+                        <a class="collapsed toggle-switch" href="UserChangePassword.html">
+                            <span style="margin-left: -10px" class="sidebar-icon"><i class="fa fa-key"></i></span>
+                            <span class="nav font-bold">Change Password</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="collapsed toggle-switch" href="#">
+                            <span class="sidebar-icon"><i class="fa fa-power-off"></i></span>
+                            <span onClick="clearLocalStorage()" class="nav font-bold">Logout</span>
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+        </div>
+    </div>
+	<script>
+	var userList = JSON.parse(localStorage.getItem('userDetails')).userName;
+		 $('#user').text(userList);
+	</script>
+    <script>
+        if (JSON.parse(localStorage.getItem('userDetails')).role !== 'Admin') {
+           $('#sidebar ul').empty();
+         var menuList = JSON.parse(localStorage.getItem('menuDetails'));
+		 
+          var log = '';
+
+          var logout = '<li><a class="collapsed toggle-switch" href= "#"><span class="sidebar-icon"><i class="fa fa-power-off"></i></span><span onClick="clearLocalStorage()" class="nav font-bold">Logout</span></a></li>';
+          var dashboard = '<li><a href= "#" ><span class="sidebar-icon"><i class="fa fa-dashboard"></i></span><a href="dashboard.html" class="font-bold">Dashboard</a></a></li>';
+           var changePassword = '<li><a class="collapsed toggle-switch" href= "UserChangePassword.html"><span style="margin-left: -10px" class="sidebar-icon"><i class="fa fa-key"></i></span><span class="nav font-bold">Change Password</span></a></li>';
+         if (menuList.length > 0) {
+              for (var i = 0; i < menuList.length; i++) {
+                    var finalmenu = '';
+                   if (menuList[i].parentID === 0) {
+                        var parentMenu = '', subMenu = '';
+
+                        parentMenu = '<li><a onClick="hi(this.href)" class="collapsed toggle-switch" data-toggle="collapse" aria-expanded="false" aria-controls="master" href="#' + menuList[i].menuID + '"><span class="sidebar-icon"><i class="fa fa-list"></i></span><span class="nav">' + menuList[i].menuName + '</span><b class="caret"></b></a><ul id="' + menuList[i].menuID + '" class="panel-collapse collapse panel-switch listpadding" role="menu">';
+                       for (var j = 0; j < menuList.length; j++) {
+                            if (menuList[i].menuID === menuList[j].parentID) {
+                               subMenu = subMenu + '<a href="' + menuList[j].url + '"><li>' + menuList[j].menuName + '</li></a>';
+                          }
+                        }
+                     finalmenu = parentMenu + subMenu + '</ul></li>';
+
+                  }
+                    log = log + finalmenu;
+                 finalmenu = '';
+              }
+
+                log = dashboard + log + changePassword + logout;
+               $('#sidebar ul').append(log);
+           }
+            else {
+               log = dashboard + log + changePassword + logout;
+               $('#sidebar ul').append(log);
+           }
+        }
+    </script>
+</body>

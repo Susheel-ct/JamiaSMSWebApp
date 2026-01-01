@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Managment System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <link href="../stylesheet/grid.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <!--<link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>-->
+    <!--<script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../javascript/script.js"></script>
+    <!--<script src="../javascript/DynamicMenu.js"></script>-->
+</head>
+
+<script>
+    $(document).ready(function () {
+        dashboardMaster();
+    });
+
+
+    var dashboardMaster = function () {
+
+        var obj = {
+            userId: JSON.parse(localStorage.getItem('userDetails')).userId
+        }
+
+        $.ajax({
+            url: baseURL + "StudentAdmissionMaster/GetDashboardData",
+            method: "POST",
+            data: obj,
+            headers: {
+                accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+            }, complete: function () {
+            },
+            success: function (data) {
+
+                $('#course').html(data.responseValue.dashboard[0].courseCount);
+                $('#subject').html(data.responseValue.dashboard[0].subjectCount);
+                $('#topic').html(data.responseValue.dashboard[0].topicCount);
+                $('#studentCount').html(data.responseValue.dashboard[0].studentCount);
+                $('#facultyCount').html(data.responseValue.dashboard[0].teacherCount);
+
+
+            }, error: function (error) {
+                alert(error.responseJSON);
+            }, failure: function (data) {
+                console.log(data);
+            }
+        });
+    }
+</script>
+
+<style>
+    .dashb-in {
+        display: flex;
+        gap: 45px;
+        align-items: center;
+        justify-content: center;
+        margin-top: 20%;
+        flex-wrap: wrap;
+    }
+    .dashb20 {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        text-align: center;
+    }
+    @media (max-width: 767px) {
+        .dashb-in {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<body style="background-color:white">
+    <!--Header Start-->
+    <div id="header"></div>
+    <main id="page-content-wrapper1" role="main">
+        <div class="mid">
+            <form id="frmFillBlanks">
+                <input type="hidden" id="hdnId" />
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="gidarea">
+                            <div class="row">
+                                <div class="col-md-12">
+
+                                    <div class="dashb-in">
+                                        <a href="CourseMaster.html">
+                                            <div class="dashb">
+                                                <div class="dashb20">
+                                                    <div class="dd"><img style="width:13vh;" src="../images/course.png" alt="course" /></div>
+                                                    <div class="dd1">
+                                                        <div class="numbers">
+                                                            <p>Course</p>
+                                                            <div id="course"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="SubjectMaster.html"> 
+                                            <div class="dashb">
+                                                <div class="dashb20">
+                                                    <div class="dd"><img style="width: 13vh;" src="../images/Subject.png" alt="subject" /></div>
+                                                    <div class="dd1">
+                                                        <div class="numbers">
+                                                            <p>Subject</p>
+                                                            <div id="subject"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                        <a href="studentCount.html">
+                                            <div class="dashb">
+                                                <div class="dashb20">
+                                                    <div class="dd"><img style="width: 13vh;" src="../images/student.png" alt="student" /></div>
+                                                    <div class="dd1">
+                                                        <div class="numbers">
+                                                            <p>Student</p>
+                                                            <div id="studentCount"></div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!---End of row-->
+            </form>
+        </div>
+    </main>
+
+    <div id="qwertyuio"></div>
+    <div style="margin-top: -2%;" id="footer"></div>
+    <!--<script src="../javascript/DynamicMenu.js"></script>-->
+    <script>
+                //var parentMenuu, subMenu;
+
+                //$('#sidemenu')
+                //$.each(JSON.parse(localStorage.getItem('menuDetails')), function () {
+
+                //    if (this.parentID === 0) {
+                //        alert("fqwer");
+                //        var parentMenuu = '<span>test</span>';
+                //        //$.each(JSON.parse(localStorage.getItem('menuDetails')), function () {
+
+                //        //});
+                //        alert(parentMenuu);
+                //        $(parentMenuu).appendTo('#asdf');
+                //        // $('#sidemenu').append('<li>Saddam</li>');
+                //        //parentMenu = '';
+                //    }
+
+                //});
+    </script>
+
+</body>
+</html>

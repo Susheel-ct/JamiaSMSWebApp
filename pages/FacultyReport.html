@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>View Courses and Subject Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+  
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    View Courses and Subject Report
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec stufield">
+                        <!--SESSION-->
+                        <div class="col-md-3">
+                            <span style="font-family:Verdana;font-size:1.3rem;float:left;">Session <span style="color:red">*</span> </span>
+                            <select id="ddlSession" class="col-md-12 inputFeild"></select>
+                        </div>
+                        <!--Get CourseList-->
+                        <div class="col-md-3">
+                            <span style=" font-family: Verdana;font-size: 1.3rem;font-weight: bold;margin-top: 1rem">Course<span style="color:red">*</span></span>
+                            <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required="required" onchange="getSemesterList();"><option value="">Course</option></select>
+                        </div>
+                        <!--SEMESTER-->
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem">Semester<span style="color:red">*</span> </span>
+                                <select id="ddlSemester" class="col-md-12 inputFeild"><option value="">Semester</option></select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div style="display:none" id="btnSave">Save</div>
+                            <div class="btnss btn1">
+                               <div class="searchbtn1" id="submit" onclick="getSingleTeacherReport()"><i class="fa fa-search"></i>Search</div>
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div id='printarea'>
+            <div class="loading-area" id="loader" style="display:none">
+                <div class="loader">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+            <div id="studentMarksUpdate">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="just" style="justify-content:right;">
+                            <button style="display:none;" onclick="printReport()" class="btn disallowbtn">
+                                Print <i class="fa fa-print" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="table-responsive commontbl" style="max-height:55vh;">
+                            <table id="dtFacultyInfoList" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_srno">SNo</td>
+                                        <td class="td_course">Course</td>
+                                        <td class="td_semester">Semester</td>
+                                        <td class="td_subject">Subject</td>
+
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/facultyAssignedSubject.js"></script>
+    <!--FOR PRINT BUTTON-->
+    <script type="text/javascript">
+        var printReport = function () {
+            $('.td_action').hide();
+            var divToPrint = document.getElementById('printarea');
+            var style = "<style>";
+            style = style + "#lectureReport {width: 100%;font: 0.7rem calibri;}";
+            style = style + "thead { font-weight:bold;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+            $('.td_action').show();
+        }
+    </script>
+</body>
+
+</html>
+
+
+
+
+

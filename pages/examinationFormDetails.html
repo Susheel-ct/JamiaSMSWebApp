@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Students</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <div class="mid">
+
+        <form id="frmStudentMarksReport">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    STUDENTS EXAM FORM
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <strong>Session<span style="color:red;">*</span></strong>
+                            <select id="ddlSession" class="col-md-12 form-control"></select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <strong>Course<span style="color:red;">*</span></strong>
+                            <select id="ddlCourse" class="col-md-12 form-control" onchange="getSemList()"></select>
+                        </div>
+                        <div id="divSemester">
+                            <div class="col-md-2">
+                                <strong>Semester<span style="color:red;">*</span></strong>
+                                <select id="ddlSemester" class="col-md-12 form-control"></select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Exam Type<span style="color:red;">*</span></strong>
+                            <select id="examType" class="col-md-12 form-control">
+                                <option value="">--Select--</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>From Date</strong>
+                            <input type="date" id="txtFromDate" class="form-control" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>To Date</strong>
+                            <input type="date" id="txtToDate" class="form-control" />
+                        </div>
+                    </div>
+
+                    <div class="btnss">
+                        <div class="searchbtn1" onclick="searchStudents()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+
+
+            </div>
+
+        </form>
+
+        <div id="studentMarksReport">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="just">
+                        <div class="subheadtbl">Student Exam Form List</div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl">
+                        <table id="dtStudentMarksReport" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td style="font-size:12px;" class="td_sno">SNO</td>
+                                    <td style="font-size:12px;" class="td_batch">BATCH</td>
+                                    <td style="font-size:12px;" class="td_enroll">ENROLLMENT NO</td>
+                                    <td style="font-size:12px;" class="td_name">STUDENT NAME</td>
+                                    <td style="font-size:12px;" class="td_examtype">EXAM TYPE</td>
+                                    <td style="font-size:12px;" class="td_mobile">MOBILE</td>
+                                    <td style="font-size:12px;" class="td_date">DATE</td>
+                                    <td class="td_image">IMAGE</td>
+                                    <td style="font-size:12px;text-align:left !important;width:16%" class="td_action">ACTION</td>
+                                    <td style="font-size:12px;" class="td_formStatus">Form Status</td>
+                                    <td style="font-size:12px;" class="td_remark">Remark</td>
+                                    <td style="font-size:12px;" class="td_feeStatus">Fee Status</td>
+                                </tr>
+
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- MODAL POPUP FOR STUDENT PERSONAL INFORMATION -->
+
+    <div id="modalStudentInfo" class="modal custompopup ">
+        <p id="heading" class="printheading" style="display:none">Subject Details</p>
+        <p id="heading1" class="printheading" style="display:none">Previous Marks</p>
+        <p id="heading2" class="printheading" style="display:none">Cancel Examination Form</p>
+        <p id="heading3" class="printheading" style="display:none">Update Examination Form</p>
+
+        <div class="detailsprint-in">
+            <div class="detailsprint">
+                <div class="detailsprint1">
+                    <div class="detailsprint-inner"> Name -</div>
+                    <div class="detailsprint-inner"><span id="name"></span></div>
+                </div>
+                <div class="detailsprint1">
+                    <div class="detailsprint-inner"> Enrollment No-</div>
+                    <div class="detailsprint-inner"><span id="enrollmentNo"></span></div>
+                </div>
+            </div>
+
+            <div class="detailsprint">
+                <div class="detailsprint1">
+                    <div class="detailsprint-inner"> Course -</div>
+                    <div class="detailsprint-inner"><span id="courseName"></span></div>
+                </div>
+                <div class="detailsprint1">
+                    <div class="detailsprint-inner"> Semester -</div>
+                    <div class="detailsprint-inner"><span id="semester"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <table id="dtStudentAllSubjectList" class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr class="">
+                    <td class="td_subjects">Subject</td>
+                    <td class="td_detained">Detain In Theory</td>
+                    <td class="td_detainedPractical">Detain In Practical</td>
+
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <table id="dtStudentAllSubject" class="table table-bordered table-striped table-hover">
+            <thead>
+                <tr class="">
+                    <td class="td_subjects">Subject</td>
+                    <td class="td_detained">Selected for Examination</td>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <div id="dtPreviousMarks" class="table table-striped table-hover">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Session</strong>
+                            <select id="ddlSession1" class="col-md-12 form-control"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Exam Type</strong>
+                            <select id="examType1" class="col-md-12 form-control">
+                                <option value="">--Select--</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>EXAMINATION NAME</strong>
+                            <input type="text" class="col-md-12 form-control" id="txtExaminationName" placeholder="Examination Name" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>PASSING YEAR</strong>
+                            <input type="number" class="col-md-12 form-control" id="txtPassingYear" placeholder="Passing Year" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>BOARD/UNIVERSITY</strong>
+                            <input type="text" class="col-md-12 form-control" id="txtBoardUniversity" placeholder="Board / University" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>ROLL NO</strong>
+                            <input type="text" class="col-md-12 form-control" id="txtRollNo" placeholder="Roll No" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>MARKS OBTAINED</strong>
+                            <input type="number" class="col-md-12 form-control" id="txtMarksObtained" placeholder="Marks Obtained" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>MAX MARKS</strong>
+                            <input type="number" class="col-md-12 form-control" id="txtMaxMarks" placeholder="Max Marks" />
+                        </div>
+                    </div>
+                    <div class="btnss" style="justify-content:center;">
+                        <div class="savebtn1" id="updateBtn"></div>
+                        <div class="savebtn1" id="updated" style="display:none;">Updated</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="dtCancelForm" class="table table-striped table-hover">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="txtarea">
+                            <textarea id="txtCancelRemark" class="col-md-12 form-control" placeholder="Reason For Cancelation" maxlength="250"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12" style="margin-top: 20px;text-align: center;" id="btnSubmit">
+                    <!--<input type="button" class="btn btn-danger btn-lg" value="Cancel Form" onclick="cancelExaminationForm()" />-->
+                    <!--<button class="btn btn-success btn-lg">Cancel Form</button>-->
+                </div>
+            </div>
+        </div>
+
+        <a href="javascript" rel="modal:close" class="btn closebtn"><i class="fa fa-times"></i></a>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/examinationFormDetails.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+
+</body>
+
+</html>

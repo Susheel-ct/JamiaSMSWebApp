@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+       <title>PbBsc Marksheet</title>
+       <link rel="stylesheet" href="css/custom.css">
+       <link rel="stylesheet" href="css/bootstrap.min.css">
+       <script src="js/bootstrap.min.js"></script>
+		<script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+      <script src="js/bcaSuppli.js"></script>
+	 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>       
+
+	  <script>
+	      $(document).ready(function () {
+	          getStudentMarksDetails();
+
+	      });
+	  </script>
+       
+    </head> 
+    <body class="bg"> 
+
+        <button style="float: right;margin-top:5%;margin-right:1%;" onclick="finalConfirm()">Confirm Marksheet</button>
+        <button style="float: right;margin-top:5%;margin-right:1%;" onclick="printDiv('printMe')"><img src="../../images/print.png" alt="Print"> </button>
+
+
+        <div id='printMe' class="a4">
+
+            <h4 id="college" style="text-align: center;font-weight: bold;margin-top: 1%"></h4>
+            <h4 style="text-align: center;font-weight: bold;font-size: 16px;">Statement of Marks</h4>
+
+            <p style="text-align: center;font-weight:bold;font-size: 15px;"><span id="course"></span> <span id="semester"></span> <span id="year"></span>&nbsp;<span id="examType"> </span> Examination <span id="batch"></span> </p>
+
+
+            <table style="margin-left: 5%;width: 96%" class="personal_info">
+                <tr>
+                    <td style="width:11%">ENROLLMENT No.</td>
+                    <td style="width:2%">:</td>
+                    <td style="width: 50%;"><div id="enrollNo"></div></td>
+                    <td style="width:7%">ROLL No.</td>
+                    <td style="width:2%">:</td>
+                    <td style="width: 22%;"><div id="rollNo"></div></td>
+                </tr>
+                <tr>
+                    <td style="width:14%">NAME OF CANDIDATE</td>
+                    <td style="width:2%">:</td>
+                    <td style="width: 27%;"><div id="name"></div></td>
+                    <td style="width:11%">FATHER'S NAME</td>
+                    <td style="width:2%">:</td>
+                    <td style="width: 22%;"><div id="fatherName"></div></td>
+                </tr>
+            </table>
+            <br />
+
+            <div class="row">
+                <div class="col-xs-6 col-sm-6" style="padding-right:0px!important">
+
+                    <table id="table" class="mark_head tableTop tableTops" style="width: 100%; /*margin-left: 3%;*/ margin-top: 2px; height: 290px; max-height: 290px;">
+
+                        <thead>
+                            <tr><td style="border: 1px solid;font-size: 16px;" colspan="7" id="firstsem1">First Semester</td></tr>
+                            <tr style="height: 25px;">
+                                <td class="td_subject" style="font-size: 16px" rowspan="2">Name of Subjects</td>
+                                <td class="td_maxMark" style="font-size: 16px" colspan="3">Maximum Marks</td>
+                                <td class="td_minMark" style="font-size: 16px" colspan="3">Marks Obtained</td>
+
+
+                            </tr>
+                            <tr style="border:1px solid">
+                                <td style="font-size: 16px">EA</td>
+                                <td style="font-size: 16px">IA</td>
+                                <td style="font-size: 16px">Total</td>
+                                <td style="font-size: 16px">EA</td>
+                                <td style="font-size: 16px">IA</td>
+                                <td style="font-size: 16px">Total</td>
+                            </tr>
+
+                        </thead>
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="col-xs-6 col-sm-6" style="padding-left:0px!important">
+                    <table id="table1" class="mark_head tableTop1 tableTops" style="width: 100%;/* margin-left: -2.7%; */margin-top: 2px; height: 290px; max-height: 290px; ">
+
+                        <thead>
+                            <tr><td style="border: 1px solid;font-size: 16px;" colspan="7" id="secondsem1">Second Semester</td></tr>
+                            <tr style="height: 25px;">
+                                <td class="td_subject" style="font-size: 16px" rowspan="2">Name of Subjects</td>
+                                <td class="td_maxMark" style="font-size: 16px" colspan="3">Maximum Marks</td>
+                                <td class="td_minMark" style="font-size: 16px" colspan="3">Marks Obtained</td>
+
+
+                            </tr>
+                            <tr style="border:1px solid">
+                                <td style="font-size: 16px">EA</td>
+                                <td style="font-size: 16px">IA</td>
+                                <td style="font-size: 16px">Total</td>
+                                <td style="font-size: 16px">EA</td>
+                                <td style="font-size: 16px">IA</td>
+                                <td style="font-size: 16px">Total</td>
+                            </tr>
+
+                        </thead>
+                        <tbody></tbody>
+
+                    </table>
+
+                </div>
+            </div>
+            <!-- <table style="width: 96%;margin-left: 2%;margin-top: 4px">
+         <tr>
+            <td style="font-size: 15px;text-align: left;font-weight:bold">Practical </td>
+         </tr>
+
+
+    </table>-->
+            <!-- <table id="table1" class="mark_head" style="width: 96%;margin-left: 2%;">
+
+
+
+      <thead>
+    <tr style="height: 35px;">
+          <td class="td_subject" style="font-size: 13px" rowspan="2">Name of Subjects</td>
+          <td class="td_maxMark" style="font-size: 13px" colspan="3">External</td>
+          <td class="td_minMark" style="font-size: 13px" colspan="3">Internal</td>
+          <td style="font-size: 13px" rowspan="2">Total</td>
+          <td style="font-size: 13px" rowspan="2">Result</td>
+    </tr>
+    <tr style="border:1px solid">
+          <td style="font-size: 13px">Max</td>
+          <td style="font-size: 13px">Min</td>
+          <td style="font-size: 13px">Obt</td>
+          <td style="font-size: 13px">Max</td>
+          <td style="font-size: 13px">Min</td>
+          <td style="font-size: 13px">Obt</td>
+    </tr>
+
+    </thead>
+           <tbody></tbody>
+
+    </table> -->
+
+
+            <table id="dtCurrentSem" class="" style="width: 97%;margin-left: 1.5%;border:1px solid;font-size: 10px;text-align: left;">
+                <tr>
+                    <td style="width: 20%;border: 1px solid;font-weight: bold;padding: 3px;">Carry Over Paper(s) : <span id="carryover1"></span> </td>
+                    <td style="width: 50%;border: 1px solid;font-weight: bold;padding: 3px;">Codes : <span id="carrycode1"></span></td>
+                    <td style="width: 20%;border: 1px solid;font-weight: bold;padding: 3px;" rowspan="2">Grace Marks (<span id="gracemarks"></span>) : <span id="gracemarkscode"></span></td>
+                </tr>
+                <tr>
+                    <td style="width: 20%;border: 1px solid;font-weight: bold;padding: 3px;">Carry Over Paper(s) : <span id="carryover2"></span></td>
+                    <td style="width: 50%;border: 1px solid;font-weight: bold;padding: 3px;">Codes : <span id="carrycode2"></span></td>
+                </tr>
+            </table>
+
+            <!--<table id="" class="table" style="width: 49%;margin-left: 25%;margin-top:5px;font-weight: bold;">
+
+                  <tbody>
+
+                       <tr style="font-size: 11px;">
+                            <td rowspan="2" style="border: 1px solid;">Total Marks Obtained</td>
+                           <td style="border: 1px solid;"><span id="firstsem"></span></td>
+                           <td style="border: 1px solid;"><span id="secondsem"></span></td>
+                           <td style="border: 1px solid;">Grand Total</td>
+                       </tr>
+                       <tr style="font-size: 11px;">
+
+                           <td style="border: 1px solid;"><span id="td_obtmarks"></span>/<span id="td_totalmarks"></span></td>
+                            <td style="border: 1px solid;"><span id="td_obtmarks2"></span>/<span id="td_totalmarks2"></span></td>
+                            <td style="border: 1px solid;"><span id="td_grandobt"></span>/<span id="td_totalgrand"></span></td>
+                       </tr>
+                       <tr style="font-size: 11px;">
+                            <td style="border: 1px solid;">Result</td>
+                           <td style="border: 1px solid;"><span id="result1"></span></td>
+                           <td style="border: 1px solid;"><span id="result2"></span></td>
+                           <td style="border: 1px solid;"><span id="grandresult"></span></td>
+                       </tr>
+                   </tbody>
+
+               </table>-->
+
+            <table id="dtStudentMarksUpdate" class="table" style="width: 49%;margin-left: 25%;margin-top:5px;font-weight: bold;">
+
+                <thead>
+                    <tr style="font-size: 12px;" id="head">  </tr>
+                    <tr style="font-size: 12px;" id="heading">  </tr>
+
+                </thead>
+                <tbody>
+
+                    <tr style="font-size: 12px;" id="grandResult">  </tr>
+                </tbody>
+
+            </table>
+
+
+            <table style="margin-top: 60px;width: 90%;margin-left: 5%;font-family: verdana;font-size: 10px">
+                <tr>
+                    <td style="width: 30%"><strong>Checked By</strong></td>
+                    <td style="width: 30%"><strong>Officer I/c Results</strong></td>
+
+                    <td style="width: 30%;padding-left: 10%;margin-top: -20px">
+                        <strong>Controller of Examinations</strong>
+                    </td>
+                </tr>
+
+            </table>
+            <div>
+                <span style="font-size: 10px;margin-left: 5%;font-weight: bold">Dated - <span id="resultDate"></span></span>
+
+            </div>
+
+
+
+            <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 4px;margin-bottom: 0px">
+
+            <table style="margin-left: 3%">
+                <span style="font-weight: bold;font-size: 12px;margin-left: 3%"><u>NOTES :-</u>   </span>
+                <tr>
+                    <td style="font-weight: bold;font-size: 10px">1. The marks as entered in the University Marks Register shall be final in case of any discrepancy.</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;font-size: 10px">
+                        2. Abbreviations:A=Absent, Th=Theory,Max=Maximum , IA=Internal Assessment,Pr=Practical,Obt=Obtain Marks,Sem=Semester,NA=Not Applicable,,PCP=Promoted with Carry Paper<br />
+                        3. Minimum passing marks is 40% in theory & practical examination separately in each subject.
+                    </td>
+                </tr>
+            </table>
+            <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 2px;margin-bottom: 3px">
+            <p style="font-weight: bold;font-size: 12px;margin-left: 3%">SARFARAZGANJ, HARDOI ROAD, LUCKNOW- 226003(U.P.) Website : <span style="font-size: 12px">www.erauniversity.in</span></p>
+
+
+        </div>
+		
+    	
+ <script type="text/javascript">
+     function printDiv(divName) {
+
+         var printContents = document.getElementById(divName).innerHTML;
+         //alert(printContents);
+         var originalContents = document.body.innerHTML;
+         document.body.innerHTML = printContents;
+         window.print();
+         document.body.innerHTML = originalContents;
+     }
+       </script>
+       <script type="text/javascript">
+           shortcut.add("ctrl+p", function () {
+               //alert();
+               var printContents = document.getElementById("printMe").innerHTML;
+               var originalContents = document.body.innerHTML;
+               document.body.innerHTML = printContents;
+               window.print();
+               return false;
+               document.body.innerHTML = originalContents;
+           });
+       </script>
+
+    </body> 
+</html>

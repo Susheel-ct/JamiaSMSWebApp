@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>FEE TYPE MASTER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmFeeType">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    ADD FEE TYPE MASTER
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <strong>Fee Type <span style="color:red">*</span></strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtFeeType" placeholder="Enter Fee Type" required="required" />
+                        </div>
+                        <!--<div class="col-md-1"></div>-->
+                            <div class="col-md-1">
+                                <strong>Is Extra Charges</strong>
+                                <input type="checkbox" class="col-md-12 inputFeild" id="isCharges" style="-webkit-box-shadow:inset 0 0px 1px white;margin-left:-29px;height:20px;"/>
+                            </div>
+                            <div class="col-md-5">
+                                <div class=" btnss btn1">
+                                    <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                                    <div class="savebtn1" onclick="saveFeeType()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                                    <div style="display:none;" id="btnSave">Save</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl">Fee  Master List</div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:49vh;">
+                    <table id="dtFeeTypeList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">SNo</td>
+                                <td class="td_feeType">Fee Type</td>
+                                <td class="td_isCharges">Is Extra Charges</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/FeeTypeMaster.js"></script>
+</body>
+</html>

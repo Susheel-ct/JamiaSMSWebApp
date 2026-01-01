@@ -1,0 +1,30 @@
+<link href="../stylesheet/common.css" rel="stylesheet" />
+<style>
+    .footerbg p {
+        margin-bottom: 0;
+        padding: 10px;
+        color: #008e48;
+    }
+
+    .footerbg {
+        width: 100%;
+        height: auto;
+        margin-top: 5px;
+        border-top: 1px solid #008e4833;
+        float: left;
+        padding: 0px;
+        text-align: center;
+        position: absolute;
+        bottom: 0;
+        background: #008e480f;
+    }
+</style>
+<div class="footerbg">
+    <p>
+        SMS Portal copyright &copy; All Right Reserved <span id="year"></span> .  &nbsp;Designed By
+        <span style="font-size: 18px;">C</span><span>riterion</span> <span style="font-size: 18px;">T</span><span style="">ech</span>
+    </p>
+</div>
+<script>
+    document.getElementById("year").innerHTML = new Date().getFullYear();
+</script>

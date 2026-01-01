@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+       <title>Marksheet</title>
+       <link rel="stylesheet" href="css/custom.css">
+       <link rel="stylesheet" href="css/bootstrap.min.css">
+       <script src="js/bootstrap.min.js"></script>
+	   <script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+	 
+	
+       <style type="text/css">
+       	.input {
+       		border:none;border-bottom: 1px dotted;background: transparent;font-size: 12px;
+       	}
+       	.labels {
+       		padding-left: 20vh;font-size: 13px;font-weight: bold;font-family: 'Source Serif Pro', serif;
+       	}
+       	.labels1 {
+       		padding-left: 8vh;font-size: 13px;font-weight: bold;font-family: 'Source Serif Pro', serif;
+       	}
+
+       	.watermark {
+    opacity: 0.1;
+    color: BLACK;
+    position: absolute;
+    top:50%;
+    right:40%;
+   
+}
+.tabl td {
+	padding-left: 5px;
+	width: 10%;
+	font-size: 13px;
+	font-family: 'Source Serif Pro', serif;
+	
+}
+.pattern {       
+
+}
+       </style>
+       <style type="text/css">
+       	@media print { 
+       		* {-webkit-print-color-adjust:exact;}
+       		
+       		#printMe {
+       			display: block;
+       		}
+  #section-to-print {
+    position: absolute;
+    left: 10px;
+    top: 0px;
+  }
+  .print_area {
+  	width: 99%;border:1px solid;margin-left: 0;margin-top: 0;margin-bottom: 0;
+  }
+  .bg_pattern {
+  	background: url('img/AUB_Pattern_img.png') repeat
+  }
+  .watermark{
+  	margin-top:10%;
+  }
+}
+       </style>
+       
+    </head> 
+
+    <body class="bg">     	
+
+<button style="float: right;" onclick="printDiv('printMe')">Print </button>
+    	<div id='printMe' class="bg_pattern" style="height:auto;width: 80%;box-shadow: 0 0 4px;position: absolute;margin-left: 10%;margin-top: 3%;background: url('img/AUB_Pattern_img.png') repeat;border:1px solid">
+    		<div class="watermark"><img style="width: 50%;margin-left: 60%" src="img/logo.png"/></div>
+    		<div id="section-to-print" class="print_area">
+			    	<table>
+			    		<tr>
+			    			<img style="width: 13%;float: left;padding: 10px 10px;" src="img/logo.png" alt=""/>
+			    			<h3
+			    			 style="margin-left: 27%;font-family: 'Source Serif Pro', serif;font-weight: bold;margin-top: 3%;font-size: 26px">AMERICAN UNIVERSITY OF BARBADOS
+			    			
+			    				<p style="margin-left: 15%;font-family: 'Source Serif Pro', serif;font-weight: bold;padding-top: 6px">SCHOOL OF MEDICINE</p>
+			    				<p style="margin-left: 20%;font-family: cursive;font-weight: bold;font-size: 18px">Academic Transcript</p></h3>
+
+			    		</tr>
+			    		<hr style="border-top: 2px solid darkgray;margin-left: 4%;margin-right: 4%;margin-bottom: 2px">
+
+			    		<tr style="line-height: 8px;">
+			    			<td class="labels">Name:</td><td class="border2"><input type="text" id="name" class="input" style=""/></td>
+			    			<td class="labels1">Student ID:</td><td class="border2"><input type="text" id="student_id" class="input"/></td>
+			    			<td class="labels1">Program:</td><td class="border2"><input type="text" id="program" class="input"/></td>
+			    		</tr>
+			    		<tr style="line-height: 8px;">
+			    			<td class="labels">Address:</td><td class="border2"><textarea style="line-height: 12px;" type="text" id="name" class="input"></textarea></td>
+			    			<td class="labels1">Date of Birth:</td><td class="border2"><input type="text" id="student_id" class="input"/></td>
+			    			<td class="labels1">Matriculated:</td><td class="border2"><input type="text" id="program" class="input"/></td>
+			    		</tr>
+			    		<tr style="line-height: 8px;">
+			    			<td colspan="2"></td>
+			    			<td class="labels1">Date Issued:</td><td class="border2"><input type="text" id="student_id" class="input"/></td>
+			    			<td class="labels1">Course Level:</td><td class="border2"><input type="text" id="program" class="input"/></td>
+			    		</tr>
+
+			    		<!-- <tr style="line-height: 10px"><td style="display: none">fgh</td></tr> -->
+
+
+			    			<table style="margin-top: 10px;margin-left: 0.5%;width: 98%">
+
+			    				<tr>
+			    					<td>
+			    						<table class="tabl">
+			    							<tr style="border: 1px solid;padding-left: 5px;">
+			    				
+							    				<td style="padding-left: 5px">COURSE CODE </td>
+							    				<td>COURSE TITLE</td>
+							    				<td>CRED</td>
+							    				<td>GRD</td> 
+							    			</tr>
+			    						</table>
+			    					</td>
+
+
+			    					<td >
+			    						<table class="tabl">
+			    							<tr class="" style="border: 1px solid;">			    				
+							    				<td style="padding-left: 5px">ROTATION DATES</td>
+							    				<td>SPECIALITY</td>
+							    				<td>WEEKS</td>
+							    				<td>GRD</td> 				    				
+			    							</tr>
+			    						</table>
+			    					</td>
+
+			    				</tr>
+
+			    				<tr style="border: 1px solid;">
+			    					<td>
+			    					<table style="width: 100%;font-family: 'Source Serif Pro', serif">
+			    						<tr class="border1">
+			    							<td style="padding-left: 5px;" colspan="4">
+			    									<span class="bold">Basic Medical Sciences<br>
+													Transfer Credit - </span>
+													<span>International American University<br>
+													College of Medicine, St. Lucia <br>
+													Basic Sciences Cumulative CH (T/C) 92</span>
+												<hr style="border-top: 2px dotted darkgray;margin-left: 2%;margin-right: 2%;margin-top: 5px;margin-bottom: 5px;">
+											</td>	
+			    						</tr>
+			    						<tr class="border1">
+			    					<th colspan="4">Clinical Sciences: Clerkships </th>						
+
+			    				</tr>
+
+			    				<tr class="border1">
+
+			    					<td colspan="4"><strong>June 07, 2015 - Aug 29, 2015</strong></td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td>GSUR6002</td>
+			    					<td>General Surgery </td>
+			    					<td>12 weeks Core </td>
+			    					<td>P</td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td colspan="4"><strong>June 08, 2015 - Aug 29, 2015</strong></td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td>GSUR6002</td>
+			    					<td>General Surgery </td>
+			    					<td>12 weeks Core </td>
+			    					<td>P</td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td colspan="4"><strong>June 09, 2015 - Aug 29, 2015</strong></td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td>GSUR6002</td>
+			    					<td>General Surgery </td>
+			    					<td>12 weeks Core </td>
+			    					<td>P</td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td colspan="4"><strong>June 10, 2015 - Aug 29, 2015</strong></td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td>GSUR6002</td>
+			    					<td>General Surgery </td>
+			    					<td>12 weeks Core </td>
+			    					<td>P</td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td colspan="4"><strong>June 11, 2015 - Aug 29, 2015</strong></td>
+			    				</tr>
+
+			    				<tr class="border1">
+			    					<td>GSUR6002</td>
+			    					<td>General Surgery </td>
+			    					<td>12 weeks Core </td>
+			    					<td>P</td>
+			    				</tr>
+			    					</table>
+			    					</td>
+
+			    					<td style="display: inline;">
+			    						<table style="width: 100%" >
+			    						<tr class="border2">
+			    							<td colspan="4"><strong>Clinical Sciences: Clerkships</strong> </td>			    
+			    						</tr>
+			    					</table>
+			    					</td>
+			    				</tr>
+							 </table>
+
+							<table>
+			    				<tr>
+			    					<td style="width: 25%">
+			    						<table style="margin: 6px;">
+			    						<tr style="width: 20%;border:1px solid;font-weight: bold;font-size: 11px;background: white;">
+			    							<td style="border: 1px solid;padding: 5px;">
+					    						<li style="list-style: none">T/C = TRANSFER CREDITS </li>
+												<li style="list-style: none">W = WITHDRAWN</li>
+												<li style="list-style: none">I = INCOMPLETE</li>
+												<li style="list-style: none">P = PASS</li>
+												<li style="list-style: none">F = Fail</li>
+												<li style="list-style: none">PM 1-5 = PREMEDICAL SEMESTERS</li>
+												<li style="list-style: none">MD 1-5 = Basic Medical Science Semester</li>
+												<li style="list-style: none">MD 6-11 = CLINICAL SCIENCES <br>
+														   Clerkships/Rotations	</li>
+
+			    							</td>
+			    						</tr>
+			    						<tr>
+			    							<td style="font-size: 9px;padding-left: 20px"><p>Transcript is only valid when imprinted with the signature of the Registrar and the University Dean. Transcript is also embossed with the institutional seal</p></td>
+			    						</tr>
+			    					</table>
+			    					</td>
+
+			    					<td style="width: 60%;display: inline;">
+			    						<table style="margin-left: 6px;width: 70%">
+
+			    						<tr style="border:none;"><td colspan="4" style="text-align: center;"><h4 style="font-family: 'Source Serif Pro', serif;font-weight: bold;font-size: 13px">TRANSCRIPT TOTALS</h4></td></tr>	
+
+			    						<tr class="earned_hrs" style="font-size: 9px;margin-top: -10px">
+			    							<td> </td>
+			    							<td> Earned Hrs</td>
+			    							<td>CRED-Hrs </td>
+			    							<td> Points GPA</td>
+			    						</tr>
+			    						<tr class="earned_hrs" style="font-size: 10px">
+			    							<td>TOTAL INSTITUTION </td>
+			    							<td>0.00</td>
+			    							<td>0.00</td>
+			    							<td>0.00</td>
+			    						</tr>
+			    						<tr class="earned_hrs" style="font-size: 10px">
+			    							<td>TOTAL TRANSFER</td>
+			    							<td>92.00</td>
+			    							<td>92.00</td>
+			    							<td>P</td>
+			    						</tr>
+			    						<tr class="earned_hrs" style="font-size: 10px">
+			    							<td>OVERALL</td>
+			    							<td>92.00</td>
+			    							<td>92.00</td>
+			    							<td>P</td>
+			    						</tr>
+			    					</table>
+
+			    					<table style="margin-left: 6px;width: 70%;margin-top: 10px">			    							
+
+			    						<tr class="earned_hrs" style="font-size: 11px">
+			    							<td colspan="3">CLINICAL SCIENCES (CLERKSHIPS)</td>		    							
+			    						</tr>
+			    						<tr class="earned_hrs" style="font-size: 11px">
+			    							<td>TOTAL TRANSFER</td>
+			    							<td>92.00</td>
+			    							<td>92.00</td>			    							
+			    						</tr>
+			    						<tr class="earned_hrs" style="font-size: 11px">
+			    							<td>OVERALL</td>
+			    							<td>92.00</td>
+			    							<td>92.00</td>			    						
+			    						</tr>
+			    						<tr style="border:none;">
+			    							<td colspan="4" style="text-align: center;">
+			    								<h4 style="font-family: 'Source Serif Pro', serif;font-weight: bold;font-size: 11px">************* End of Transcript**************************</h4>
+			    							</td>
+			    						</tr>
+			    						
+			    					</table>
+			    					</td>
+			    				</tr>
+
+			    	</table>
+
+			    	<table style="margin-top: 10px;width: 100%;margin-left: 5%;font-family: 'Source Serif Pro', serif;font-size: 12px">
+			    		<tr >
+			    			<td style="width: 30%">
+			    				<hr style="border-top: 1px solid black;margin-right: 40%;margin-bottom: 1px">
+			    			<strong>Afzal Mehdi, Registrar</strong></td>
+			    			<td style="width: 30%">
+			    				<hr style="border-top: 1px solid black;margin-right: 30%;margin-bottom: 1px">
+			    			<strong>Professor Dr. Syed Kazmi, Dean</strong></td>
+
+
+			    			<td style="width: 30%;padding-left: 10%;margin-top: -20px">
+			    				<hr style="margin-right: 40%;">
+			    			<strong>UNIVERSITY SEAL</strong></td>
+			    		</tr>
+			    	</table>
+	    	</div>
+    	</div>
+   	
+       <script type="text/javascript">       
+			function printDiv(divName){
+				var printContents = document.getElementById(divName).innerHTML;
+				var originalContents = document.body.innerHTML;
+				document.body.innerHTML = printContents;
+				window.print();
+				document.body.innerHTML = originalContents;
+			}	
+       </script>
+       <script type="text/javascript">       	
+	       	shortcut.add("ctrl+p", function() {
+				//alert();
+	       		var printContents = document.getElementById("printMe").innerHTML;
+				var originalContents = document.body.innerHTML;
+				document.body.innerHTML = printContents;
+				window.print();
+				document.body.innerHTML = originalContents;
+	       		 });
+       </script>
+    </body> 
+</html>

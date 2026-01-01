@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>COURSE GROUP MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <!--<script src="../assets/js/jquery.tablesorter.combined.js"></script>-->
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmCourseGroupMaster">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Course Group Master
+                    <div class="title-border" style="width:24rem;"></div>
+                </div>
+            </div>
+        </div><!---End of row-->
+        <div class="row">
+            <div class="col-md-12" style="margin-top:1rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="col-md-12">
+                        <div class="brd_outer" style="border: 1px solid #928770;height:125px;padding: 15px 20px 0px 20px;margin-top: 1rem;border-radius: 5px;">
+                            <div class="row">
+                                <div style="margin-top:1rem">
+                                    <!--For Class Group-->
+                                    <div class="col-md-3 courseGroup ">
+                                        <span style="font-family: Verdana; ">Course Group</span>
+                                        <input style="height:40px;width:40rem;font-size:13px" type="text" class="col-md-12 inputFeild" title="Enter Course Group" id="txtCourseGroup" placeholder=" Enter Course Group" />
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Button-->
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-3" style="margin-top:2rem; margin-left:1.5rem;">
+                    <img style="width: 16vh" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png" />
+                    <img style="width: 16vh" onclick="saveCourseGroup()" id="" src="../images/submit_btn.png" />
+                    <div style="display:none" id="btnSave">Save</div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <!--For Search Bar-->
+    <div class="col-md-12" style="margin-top: 3rem">
+        <div class="col-md-2"></div>
+        <div class="col-md-5" style="font-size: 16px;">List of Course Group</div>
+        <div class="col-md-5">
+            <div class="input-group">
+                <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name..">
+                <div class="input-group-btn">
+                    <button class="btn btn-default">
+                        <i class="glyphicon2 glyphicon-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Table Bind Here-->
+    <div class="row">
+        <div class="col-md-12" style="margin-top:1rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-10">
+                <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                    <table id="dtCourseGroupList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_coursegroup" onclick="sortData(1)">CourseGroup<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    <!--Table End-->
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/courseGroup.js"></script>
+</body>
+</html>

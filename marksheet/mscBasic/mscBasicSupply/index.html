@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+       <title>Marksheet</title>
+       <link rel="stylesheet" href="css/custom.css">
+       <link rel="stylesheet" href="css/bootstrap.min.css">
+       <script src="js/bootstrap.min.js"></script>
+	   <script src="js/mscBasicSupply.js"></script>
+		<script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+       <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> 
+      <script>
+	  $(document).ready(function () {   
+			getStudentMarksDetails();   
+   
+		});
+	  </script>
+       
+    </head> 
+    <body class="bg"> 
+        <button style="float: right;margin-top:5%;margin-right:1%;" onclick="finalConfirm()">Confirm Marksheet</button>
+        <button style="float: right;margin-top:5%;margin-right:1%;" onclick="printDiv('printMe')"><img src="../../images/print.png" alt="Print"> </button>
+
+    	<div id='printMe' class="a4">
+
+    		<h4 style="text-align: center;font-weight: bold;margin-top: 3%" id="college"></h4>
+        <h4 style="text-align: center;font-weight: bold;font-size:16px">Statement of Marks</h4>
+    	
+    		<!--<p style="text-align: center;">M.B.B.S First Professional Examination of July 2019</p>--> 
+			<p style="text-align: center;font-weight:bold"><span id="course"></span> <span id="isLateralEntry"></span> <span id="semester"></span> Examination of <span id="batch"></span></p>
+           <br/>
+
+            <table style="margin-left: 3%;width: 96%" class="personal_info">
+                <tr>
+                    <td style="width: 11%;">ENROLLMENT No.</td>
+                    <td style="width: 2%;">:</td>
+                    <td style="width: 50%;"><div id="enrollNo"></div></td>
+                    <td style="width: 7%;">ROLL No.</td>
+                    <td style="width: 2%;">:</td>
+                    <td style="width: 22%;"><div id="rollNo"></div></td>
+                </tr>
+                <tr>
+                    <td style="width: 14%;">NAME OF CANDIDATE</td>
+                    <td style="width: 2%;">:</td>
+                    <td style="width: 27%;"><div id="name"></div></td>
+                    <td style="width: 11%;">FATHER'S NAME</td>
+                    <td style="width: 2%;">:</td>
+                    <td style="width: 22%;"><div id="fatherName"></div></td>
+                </tr>
+            </table> 
+            <br/>
+    
+            <div class="row">
+                <div class="col-xs-6 col-sm-6" style="padding-right:0px!important">
+                         <table id="table" class="table1 mark_head tableTop tableTops" style="width: 100%;/*margin-left: 3%*/;margin-top: 2px;height:280px;">
+
+		                          <thead>
+
+                                  <tr class="cols" style="height: 26px;"></tr>
+                                  <tr style="border:1px solid;height: 25px;">
+                                    <td>Max.</td>
+                                    <td>Min.</td>
+                                    <td>Obt.</td>                  
+                                  </tr>
+             
+		                          </thead>
+          
+                        </table>
+                </div>
+
+                <div class="col-xs-6 col-sm-6" style="padding-left:0px!important">
+              <table id="table1" class="table1 mark_head tableTop1 tableTops" style="width: 100%;/*margin-left: -2.9%;*/margin-top: 2px;height:280px;">
+
+		              <thead>
+
+                          <tr class="cols1" style="height: 26px;"></tr>
+                          <tr style="border:1px solid;height: 25px;">
+                            <td>Max.</td>
+                            <td>Min.</td>
+                            <td>Obt.</td>                  
+                          </tr>
+             
+		              </thead>
+          
+                </table>
+                </div>
+            </div>
+        
+          <div class="row">
+                <div class="col-xs-9 col-sm-9" style="padding-right:0px!important">  
+            
+            <table id="table2" class="table2" style="margin-left: auto;margin-top:5px;font-weight: bold;text-align: center;">
+                            <thead>   
+                               <!-- <tr style="font-size: 11px;text-align: center;"> 
+                                    <td style="border: 1px solid black;" colspan="3">Marks Obtained/Maximum Marks</td>                                    
+                                </tr>-->                       							
+                             </thead>
+                            <tbody>
+                                 
+                                <tr id="allSem" style="font-size: 11px;">
+                                    <td rowspan="2" style="border: 1px solid;white-space: nowrap;padding: 10px;">Total Marks Obtained</td>
+                                </tr>
+                                <tr id="maxMarks" style="font-size: 11px;"> </tr>
+                                <tr id="result" style="font-size: 11px;">
+                                    <td style="border: 1px solid;white-space: nowrap;padding: 10px;">Result</td>
+                                </tr>
+                               
+                            </tbody>                            
+
+                        </table>
+
+                     </div>
+         <div class="col-xs-2 col-sm-2" style="padding-left:0px!important">
+            <table id="table3" class="table3" style="margin-right: auto;margin-top:5px;font-weight: bold;text-align: center;/*margin-left: -19.9%*/">
+                            <thead>   
+                                              							
+                             </thead>
+                            <tbody>
+
+                              <tr id="grade" style="font-size: 11px;"></tr>
+                              <tr id="gradeMark" style="font-size: 11px;"></tr>
+                              
+                               
+                            </tbody>                            
+
+                        </table>
+
+              </div>
+               </div>
+            
+              
+    	
+            <table style="margin-top: 7%;width: 90%;margin-left: 5%;font-family: verdana;font-size: 12px">
+                        <tr>                          
+                            <td style="width: 21%"><strong>Checked By</strong></td>                             
+							<td style="width: 21%;padding-left: 10%;margin-top: -20px">                             
+                            <strong>Officer I/c Results</strong></td>
+                            <td style="width: 27%;padding-left: 10%;margin-top: -20px">                             
+                            <strong>Controller of Examinations</strong></td>
+                        </tr>
+                       
+                    </table><br/>
+                   <!--<div>
+                        <span style="font-size: 13px;margin-left: 5%;font-weight: bold">Result Declared Vide Notification No. Exam/EU/MBBS/2019/31 .....dated-27/08/19</span>
+
+                   <span style="font-size: 13px;float:right;margin-right: 10%;font-weight: bold">Date of Declaration</span>
+                   </div>-->
+
+                   <div>
+                        <span style="font-size: 10px;margin-left: 5%;font-weight: bold">Dated - <span id="resultDate"></span></span>
+
+                   </div>
+
+                    <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 2px;margin-bottom: 0px">
+
+                    <table style="margin-left: 3%">
+                        <span style="font-weight: bold;font-size: 11px;margin-left: 3%"><u>NOTES</u> :-   </span>
+                        <tr>
+                        <td style="font-weight: bold;font-size: 11px">1. The marks as entered in the University Marks Register shall be final.</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;font-size: 11px">
+                            2. Abbreviations:A=Absent, NA=Not Applicable, NSU=Not Signed Up, IA=Internal Assessment, MAX=Maximum Marks, MIN=Minimum Marks, OBT=Obtained Marks, PWG=Pass With Grace.
+
+                        </td>
+                    </tr>
+                    </table>
+                    <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 2px;margin-bottom: 3px">
+                    <p style="font-weight: bold;font-size: 12px;margin-left: 3%">SARFARAZGANJ, HARDOI ROAD, LUCKNOW- 226003(U.P.) Webstie : <span style="font-size: 12px">www.erauniversity.in</span></p>
+    	
+			    
+    		
+    	</div>
+    	
+  <script type="text/javascript">
+      function printDiv(divName) {
+
+          var printContents = document.getElementById(divName).innerHTML;
+          //alert(printContents);
+          var originalContents = document.body.innerHTML;
+          document.body.innerHTML = printContents;
+          window.print();
+          document.body.innerHTML = originalContents;
+      }
+       </script>
+       <script type="text/javascript">
+           shortcut.add("ctrl+p", function () {
+               //alert();
+               var printContents = document.getElementById("printMe").innerHTML;
+               var originalContents = document.body.innerHTML;
+               document.body.innerHTML = printContents;
+               window.print();
+               return false;
+               document.body.innerHTML = originalContents;
+           });
+       </script>
+
+    </body> 
+</html>

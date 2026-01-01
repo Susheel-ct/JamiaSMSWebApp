@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Detain Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmDeviceStudentMapping">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12  title mainh">
+                    SEARCH STUDENT FOR DETAINING
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Enrollment No / Name <span style="color: red">*</span> </strong>
+                            <input type="text" class="form-control inputFeild" id="txtStudentDetails" placeholder="Search Student Enrollment No or Name" required="" onchange="getAutoCompleteList()" />
+                        </div>
+                        <div class="col-md-9">
+                            <div class="btnss btn1">
+                                <div class="searchbtn1" onclick="getStudentDetails()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <form id="frmDeviceStudentMapping1">
+            <div id="divInfo" style="display:none;">
+                <input type="hidden" id="hdnStudentId" />
+                <div class="row">
+                        <div class="col-md-12 title mainh">
+                            DETAIN STUDENT
+                        </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                            <div class="fieldsec">
+                                <div class="row">
+                                    <div class="col-md-12" style="margin-top:1rem">
+                                        <div class="col-md-1" style="padding-top: 2%;font-size: 15px;"><strong>FROM</strong></div>
+                                        <div class="col-md-3">
+                                            <strong>Batch</strong>
+                                            <input type="text" class="form-control inputFeild" id="session" disabled="disabled" required="" />
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <strong>Name</strong>
+                                            <input type="text" class="form-control inputFeild" id="txtStudentName" disabled="disabled" required="" />
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <strong>Code</strong>
+                                            <input type="text" class="form-control inputFeild" id="txtStudentCode" disabled="disabled" required="" />
+                                        </div>
+
+                                        <div class="col-md-3">
+                                            <strong>Course</strong>
+                                            <input type="text" class="form-control inputFeild" id="course" disabled="disabled" required="" />
+                                            <input type="hidden" class="form-control inputFeild" id="courseId" disabled="disabled" required="" />
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12" style="margin-top:1rem">
+                                        <div class="col-md-1" style="padding-top: 2%;font-size: 15px;"><strong>TO</strong></div>
+                                        <div class="col-md-3">
+                                            <strong>Batch</strong>
+                                            <select id="sessionSearch" class="form-control inputFeild">
+                                                <option value="">- Batch -</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-3 btnss btn1">
+                                            <div><button type="button" onclick="saveDeviceStudentMapping()" class="btn btnadd1 " id="btnSave">Detain</button></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+
+        <div class="row">
+                <div class=" col-md-12 title mainh">
+                    DETAINED STUDENT DETAILS
+                </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-1 paddingTop1rem">
+                            <span style="font-family:Verdana;font-size:1.3rem; float:left;">Search By-</span>
+                        </div>
+                        <div class="col-md-3">
+                            <select id="ddlSession" onchange="getDeviceStudentMappingList();" class="col-md-12 inputFeild" required="required">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <select id="courseSearch" onchange="getDeviceStudentMappingList();" class="col-md-12 inputFeild" required="required">
+                                <option value="">Select</option>
+                            </select>
+                        </div>
+                    </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just" style="justify-content:right;">
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="col-md-12">
+                    <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                        <table id="dtDeviceStudentMappingList" class="table table-striped">
+                            <thead>
+                                <tr class="abc">
+                                    <td class="td_Srno">SNo.</td>
+                                    <td class="td_mainbatch">Main Batch</td>
+                                    <td class="td_StudentName">Name</td>
+                                    <td class="td_StudentCode">Code</td>
+                                    <td class="td_StudentEnrollmentNo">Enrollment No</td>
+                                    <td class="td_entryDate">Entry date</td>
+                                    <td class="td_currentBatch">Current Batch</td>
+                                    <td class="td_Action">Action</td>
+                                </tr>
+
+                            </thead>
+                            <tbody id="dtDeviceStudentMappingListBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/detainStudent.js"></script>
+
+</body>
+</html>

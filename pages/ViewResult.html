@@ -1,0 +1,112 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>View Result</title>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/img/apple-icon.png">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link href="../assets/css/custom.css" rel="stylesheet" />
+    <script>
+        $(function () {
+            $("#includedContent").load("top.html");
+        });
+    </script>
+    <style>
+        .sidebar {
+            top: 0px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="wrapper ">
+        <div id="header"></div>
+        <div class="main-panel" style="background-color:#f8f9fa;">
+            <div id="includedContent" style="display:none;"></div>
+            <div class="content" style="margin-top:2rem;">
+                <div class="">
+                    <div class="row">
+                        <div class="col">
+                            <h3 class="page-title">View Result</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="messageText"></div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title" style="font-weight: 500 !important;">Student Result</h4>
+                            </div>
+                            <div class="card-body">
+                                <form  id="frmStudentMarksReport" name="frmFeedbackForm">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <!-- ............Session............ -->
+                                                <div class="col-md-3">
+                                                    <div class="mb-3">
+                                                        <label class="mb-2">Session*</label>
+                                                        <select id="ddlSession" class="col-md-12 form-control"></select>
+                                                    </div>
+                                                </div>
+                                                <!-- ............Course............ -->
+                                                <div class="col-md-3">
+                                                    <div class="mb-3">
+                                                        <label class="mb-2">Course*</label>
+                                                        <select id="ddlCourse" class="col-md-12 form-control"></select>
+                                                    </div>
+                                                </div>
+                                                <!-- ............Semester............ -->
+                                                <div class="col-md-3">
+                                                    <div class="mb-3">
+                                                        <label class="mb-2">Semester*</label>
+                                                        <select id="ddlSemester" class="col-md-12 form-control"></select>
+                                                    </div>
+                                                </div>
+                                                <!-- ............Exam Type............ -->
+                                                <div class="col-md-3">
+                                                    <div class="mb-3">
+                                                        <label class="mb-2">Exam Type*</label>
+                                                        <select style="height:32px;font-size:13px" id="examType" class="col-md-12 form-control">
+                                                            <option value="">--Select--</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <!-- ............Search Button............ -->
+                                                <div class="col-md-2">
+                                                    <div class="mb-3">
+                                                        <label class="mb-2">&nbsp;</label>
+                                                        <div class="text-end">
+                                                            <button type="submit" class="btn btn-primary" onclick="getOnlineResult()" id="btnSearch" style="background-color: #1b5a90 !important;"><i class="fe fe-search"></i> Seach</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/ViewResult.js"></script>
+</body>
+</html>
+
+

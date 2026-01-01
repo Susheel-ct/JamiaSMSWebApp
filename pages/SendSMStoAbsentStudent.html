@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>Send SMS to Absent Student</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <div id='printMe'>
+            <form id="frmStudentAttendanceSheet">
+                <input type="hidden" id="hdnId" />
+                <div class="row">
+                    <div class="col-md-12 title mainh">
+                        SEND SMS TO ABSENT STUDENT
+                    </div>
+                </div>
+            </form>
+
+            <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive" >
+                            <table id="dtAttendenceList" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_timeId">TimeTable Id</td>
+                                        <td class="td_session">Session</td>
+                                        <td class="td_course">Course</td>
+                                        <td class="td_groupName">Group Name</td>
+                                        <td class="td_SubjectName">Subject Name</td>
+                                        <td class="td_Subjecttype">Subject Sub Type</td>
+                                        <td class="td_location">Location</td>
+                                        <td class="td_inTime">Intime</td>
+                                        <td class="td_action">Generate SMS</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+        <!-- MODAL POPUP FOR STUDENT PERSONAL INFORMATION -->
+        <div id="modalStudentInfo" class="modal" style="max-width: 65%; position: relative;left:5rem;background-color:whitesmoke">
+            <p id="heading" style="font-size:2.1rem!important; text-align:center; font-weight: bold;text-decoration: underline;
+          margin-bottom: 2.1rem;"> ABSENT STUDENT LIST </p>
+            <div class="table-responsive">
+                <div class="col-md-12" style="margin-top: 1.1rem;font-weight:bold;font-size:1.5rem">
+                    <!--Date Bind Here-->
+                    <div class="col-md-2" style="width:11%">Date-</div>
+                    <div class="col-md-2">
+                        <span id="attendaneDate" style="margin-left:5px;"></span>
+                    </div>
+                    <!--Course Name Bind Here-->
+                    <div class="col-md-2"></div>
+                    <div class="col-md-2" style="width: 19%;margin-left: 18px;">Course Name-</div>
+                    <div class="col-md-4">
+                        <span id="td_CourseName" style="margin-left:-85px;"></span>
+                    </div>
+                    <br />
+                    <!--Subject Name Bind Here -->
+                    <div class="col-md-1" style="width:11%; margin-top:1rem;">Subject-</div>
+                    <div class="col-md-4" style=" margin-top:1rem;">
+                        <span id="td_Subleacture"></span>
+                    </div>
+                    <!--Group Name Bind Here-->
+                    <div class="col-md-2"></div>
+                    <div class="col-md-1" style="width: 19%;margin-left:-171px;margin-top:1rem;">Group Name-</div>
+                    <div class="col-md-4" style="margin-top:1rem;">
+                        <span id="td_groupName" style="margin-left:-85px;"></span>
+                    </div>
+                    <!--Intime Bind Here-->
+                    <div class="col-md-1" style="width:11%; margin-top:1rem;">In Time-</div>
+                    <div class="col-md-4" style=" margin-top:1rem;">
+                        <span id="intime"></span>
+                    </div>
+                </div>
+                <br />
+                <!--Absent Student List Bind Here-->
+                <div class="col-md-12" style="margin-top: 1.1rem;">
+                    <div class="table-responsive" margin-top:4px;">
+                        <table id="dtAbsentAttendenceList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_sno">S.No</td>
+                                    <td class="td_timetableId" style="display:none">Timetable Id</td>
+                                    <td class="td_SubjectId" style="display:none">SubjectId</td>
+                                    <td class="td_groupId" style="display:none">GroupId</td>
+                                    <td class="td_semId" style="display:none">SemesterId</td>
+                                    <td class="td_punchingId">Punching Id</td>
+                                    <td class="td_stdName">Student Name</td>
+                                    <td class="td_stdMobNo"> Mobile No</td>
+                                    <td class="td_AttStatus">Attendance Status</td>
+                                    <td class="td_selectAll">
+                                        Select All
+                                        <input name="radio" value="Select All" type="checkbox" id='checkall' />
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!--For Button-->
+                <div class="col-md-12" style="margin-top: 1.1rem;font-weight:bold;font-size:1.5rem">
+                    <button type="button" class="btn btn-warning" style="width: 16vh;margin-top:3rem;width:12%;" id="btnSendrequest"
+                            onclick="sendMessage()">
+                        Send SMS
+                    </button>
+                </div>
+            </div>
+            <a href="javascript" style="float: right; margin-top: 4%;" rel="modal:close" class="btn btn-danger btn-xs">Close</a>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/SendSMStoAbsentStudent.js"></script>
+</body>
+</html>
+<!--FOR PRINT BUTTON-->
+<script type="text/javascript">
+    function printDiv(divName) {
+        var printContents = document.getElementById(divName).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+</script>
+<!--// Check or Uncheck All checkboxes//-->
+<script type='text/javascript'>
+    $(document).ready(function () {
+        $("#checkall").change(function () {
+            var checked = $(this).is(':checked');
+            if (checked) {
+                $(".checkbox").each(function () {
+                    $(this).prop("checked", true);
+                });
+            } else {
+                $(".checkbox").each(function () {
+                    $(this).prop("checked", false);
+                });
+            }
+        });
+
+    });
+</script>
+<script>
+    $("#checkAll").click(function () {
+        $('input:checkbox').not(this).prop('checked', this.checked);
+    });
+</script>
+

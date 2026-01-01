@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Master Dashboard</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <style>
+        @media (min-width: 992px) {
+            .divLeft {
+                width: 13.00%;
+            }
+        }
+        .divMain {
+            width: 100%;
+            display: flex;
+        }
+
+        .divLeft {
+            width: 13.0%;
+        }
+
+        .divRight {
+            width: 85.50%;
+        }
+
+        .header {
+            padding: 5px 10px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+            border-left: 4px solid #4f78f8;
+            background: #e0e0e0;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+
+        .studentSearch {
+            align-items: center;
+            color: #1c49b2;
+            display: grid;
+            grid-gap: 10px;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+
+        .lblStudentMonitoring {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .txtStudewntSerach {
+            /*margin-top: 20px;
+            position: relative;*/
+            display: flex;
+            width: 400px;
+            height: 48px;
+            padding: 0px 20px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .txtSearchIcon {
+            width: 15px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+
+        .blank {
+            display: flex;
+            height: 90px;
+            padding: 0px 10px 0px 15px;
+            justify-content: space-between;
+            align-items: center;
+            align-self: stretch;
+        }
+
+        .divBatch {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2px;
+        }
+
+        .divCourse {
+            display: flex;
+
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2px;
+        }
+
+        .divSemester {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2px;
+        }
+
+        .txtSpan {
+            font-size: 14px;
+            font-weight: 400;
+        }
+
+        .txtStudewntSerach .form-control-feedback {
+            position: relative;
+            z-index: 2;
+            display: block;
+            width: 2.375rem;
+            height: 2.375rem;
+            line-height: 2.375rem;
+            text-align: center;
+            pointer-events: none;
+            color: #333;
+            right: 35px;
+        }
+
+        .btnClear {
+            display: flex;
+            padding: 17px 20px;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            align-self: stretch;
+            border-radius: 6px;
+        }
+
+        tbody .spnname {
+            color: #a075e2;
+            /* font-family: Arial;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;*/
+        }
+
+        .tabody {
+            background: var(--blavk, #251A02);
+            color: #fff;
+            font-family: Arial;
+            font-size: 14px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: normal;
+        }
+
+        #horz-list ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+            text-align: center;
+        }
+
+            #horz-list ul li {
+                display: inline;
+                padding: 0.2em 1.1em;
+            }
+
+        #hz-List ul {
+            margin: 0;
+            padding: 0;
+            list-style-type: none;
+            text-align: center;
+        }
+
+            #hz-List ul li {
+                display: inline;
+                padding: 0.2em 1.1em;
+            }
+    </style>
+    <style>
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 33%;
+            margin-top: 5%;
+        }
+
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <style>
+        body{
+            font-size:
+        }
+        /* For 1366 Resolution */
+        @media only screen and (min-width: 1030px) and (max-width: 1480px) {
+            .studentSearch {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .divRight {
+                font-size: 11px
+            }
+
+            .form-control {
+                display: block;
+                width: 100%;
+                height: 34px;
+                padding: 2px 2px;
+                font-size: 14px;
+                line-height: 1.42857143;
+                color: #555;
+                background-color: #fff;
+                background-image: none;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+                box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075);
+                -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+                -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+                transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="divMain10">
+                    <div class="divRight1">
+                        <div class="row">
+                            <div class="header">
+                                <div class="studentSearch">
+                                    <div class="dashh lblStudentMonitoring">
+                                        Student Monitoring
+                                    </div>
+                                    <div class="dashh txtStudewntSerach" style="margin-top:10px;">
+                                        <span></span>
+                                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." style="height:43px;"/>
+                                        <i class="fa fa-search"></i>
+                                    </div>
+                                    <div class="blank"></div>
+                                    <!--..... Batch List .....-->
+                                    <div class="dashh divBatch">
+                                        <span class="txtSpan">Batch</span>
+                                        <select id="ddlBatch" class="form-control">
+
+                                            <option value="">--Select--</option>
+                                        </select>
+                                    </div>
+                                    <!--..... Course List .....-->
+                                    <div class="dashh divCourse">
+                                        <span class="txtSpan">Course</span>
+                                        <select id="ddlCourse" class="form-control" onchange="getSemList();">
+                                            <option value="">--Select--</option>
+                                        </select>
+                                    </div>
+                                    <!--..... Semester List .....-->
+                                    <div class="dashh divSemester">
+                                        <span class="txtSpan">Semester</span>
+                                        <select id="ddlSemester" class="form-control" onchange="getStudentDeatils()">
+                                        </select>
+                                    </div>
+                                    <!--..... Search and Clear Button .....-->
+                                    <div class="dashh btnss1" style=" margin-top: 22px;">
+                                        <div class="searchbtn" onclick="getStudentDeatils()" id="btnSearch">
+                                            <i class="fa fa-search"></i> Search
+                                        </div>
+                                        <div class="clearbtn" onclick="clearData()" id="btnClear">
+                                            <i class="fa fa-refresh"></i> Clear
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!--..... Data Table Bind Here .....-->
+                        <div class="row" id="bindLoader">
+                            <div class="divMain table-responsive">
+                                <table class="table stulist" id="dtStudentlist">
+                                    <thead style=" position: sticky;">
+                                        <tr>
+                                            <td class="td_sno">S.No.</td>
+                                            <td class="td_Enroll">Enrollment No.</td>
+                                            <td class="td_name">Name</td>
+                                            <td class="td_age">Age & Gender</td>
+                                            <td class="td_Contact">Contact Details</td>
+                                            <td class="td_Batch">Batch</td>
+                                            <td class="td_Subject" id="td_MainSubject"></td>
+                                            <td class="td_Gross">Gross</td>
+                                            <td class="td_Care">Care</td>
+                                            <td class="td_supple">Supple.</td>
+                                            <td class="td_Atte">Attendance</td>
+                                            <td class="td_ExtraAtte" style="display:none">Extra Class Attendance</td>
+                                            <td class="td_Complain">Complaints/Enquiries</td>
+                                            <td class="td_Suspen">Suspen.</td>
+                                            <td class="td_Action">Action</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="tabody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--..... Modal Popup for Student Personal Information .....-->
+        <div id="modalStudentInfo" class="modal" style="max-width:40%;position:relative;left:5rem;background-color:whitesmoke">
+            <a href="javascript" style="float:right;font-weight: 900 !important;font-size: 1.5rem !important;color: black !important;" rel="modal:close">X</a>
+            <p id="heading" style="font-size:2.1rem!important; text-align:center; font-weight: bold;text-decoration: underline;
+          margin-bottom:1rem;">Student Supply Report</p>
+            <div class="table-responsive" style="height: 370px;margin-bottom: 2rem;">
+                <table id="dtSuppleList" class="table table-striped">
+                    <thead>
+                        <tr>
+                            <td class="td_sno">S.no</td>
+                            <td class="td_session">Session</td>
+                            <td class="td_semester">Semester</td>
+                            <td class="td_subject">Subject</td>
+                            <td class="td_formFillingDate">Form Filling Date</td>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/MasterDashboard.js"></script>
+</body>
+</html>

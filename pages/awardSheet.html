@@ -1,0 +1,641 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Award Sheet</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <link href="../stylesheet/IAMarks.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .table-row-height {
+            height: 30px;
+        }
+        .pageSize {
+            width: 8.27in;
+            height: 11.69in
+        }
+        img, select, tr {
+            cursor: pointer;
+        }
+        thead{
+            position: static !important
+        }
+        
+        .column {
+            float: left;
+            width: 50%;
+            padding: 5px;
+        }
+      
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        .tabl-pdn td {
+            padding: 10px;
+            text-align: left;
+        }
+        .aa td {
+            padding: 2px;
+            text-align: left;
+        }
+
+        .tabl-pdn th {
+            padding: 8px;
+            text-align: left;
+            text-decoration: solid;
+        }
+
+        .pagination {
+            margin-top: 3px;
+            margin-bottom: 2px;
+            margin-right: 10px;
+            margin-left: 30px;
+        }
+        /*.table, thead, tr, th {
+            font-size: 13px;
+        }*/
+        
+        .lblText {
+            font-family: sans-serif !important;
+            font-size: 15px !important;
+            font-weight: bold !important;
+            float: left;
+            /*margin-top: 8px !important*/
+        }
+       
+    </style>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            .pageSize {
+                width: 8.27in;
+               
+            }
+
+
+          
+        }
+
+        .div-content {
+            width: 210mm;
+            height: 297mm;
+            /*background-color: grey;*/
+            border: 1px solid;
+        }
+
+        .titleheading {
+            font-family: Verdana;
+            font-size: 1.6rem;
+            margin-top: 1rem;
+            font-weight: 600 !important;
+            margin-bottom: 2rem;
+        }
+          table.vivatop tr td {border: 1px solid white;}
+        span#bdrbtm {
+            border-bottom: 1px dashed;
+            display: inline-block;
+            padding-left: 4px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+          
+    </style>
+    <style>
+        .printable-table {
+            width: 8.27in;
+            /*page-break-inside: avoid;*/
+        }
+
+        .alignCenter {
+            text-align: center;
+        }
+        .mainDiv {
+            page-break-after: always;
+        }
+
+        @media print {
+            .mainDiv {
+               
+                page-break-after: always;
+            }
+        }
+        tr td {
+            padding: 2px;
+        }
+    </style>
+</head>
+<body style="background-color: #525659">
+    <!--Data Table Bind Here (For Award Sheet)-->
+    <button class="btn btn-primary" style=" float: right; margin-top: 0%; margin-right: 6%; color: White; font-weight: bold;" onclick="printDiv('printMe')"> Print  <img src="../images/print.png" alt="Print Report"></button>
+    <div class="printable-table" id='printMe' style="background-color: white;" >
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/InternalMarksApprovedReport.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var url_string = window.location.href;
+            var url = new URL(url_string);
+            var type = url.searchParams.get("type");
+            var examId = url.searchParams.get("examId");
+            var courseId = url.searchParams.get("courseId");
+            getIAStudentMarks(examId, courseId)
+            $(".setDefaultCursor").off("mouseover");
+        });
+        var getIAStudentMarks = function (examId, courseId) {
+            var getSubjects = {
+                userId: JSON.parse(localStorage.getItem('userDetails')).userId,
+                courseId: courseId,
+                examId: examId
+
+            };
+            $.ajax({
+                url: baseURL + "InternalMarksApproved/getAllInternalMarksApprovedReport",
+                method: "POST",
+                data: JSON.stringify(getSubjects),
+                contentType: "application/json; charset=utf-8",
+                headers: {
+                    accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                },
+                statusCode: {
+                    401: function (response) {
+                        window.internalMarksApprovedReport.href = "../index.html";
+                    }
+                },
+                beforeSend: function () {
+                    //$('#loader').show();
+                },
+                success: function (response) {
+                   if (response.responseValue != null) {
+                       if (response.status == 1) {
+                           var val = response.responseValue.internalMarksApprovedReport[0];
+                           //var table = response.responseValue.internalMarksApprovedReport.slice(start, end);
+                           var courseId = val.courseId;
+                           var rowsPerPage = 20;
+                           var totalRows = response.responseValue.internalMarksApprovedReport.length;
+                           // Calculate the number of pages needed
+                           var totalPages = Math.ceil(totalRows / rowsPerPage);
+                               // Loop through each page
+                           if (courseId == '15' || courseId == '64' || courseId == '65' || courseId == '66' || courseId == '67' || courseId == '68') {
+                               for (var page = 0; page < totalPages; page++) {
+                                   var abc = '';
+                                   /*var beforeData = `*/
+                                   abc += '<div class="row mainDiv" >';
+                                   abc += '<div class="col-md-12" style="margin-top:1rem;">  <div id="studentMarksUpdate">';
+                                   abc += '<div class="row">';
+
+                                   abc += '<div class="col-md-12">';
+                                   abc += '<div class="titleheading">';
+                                   abc += '  <center>';
+                                   abc += '  <span style="border-bottom: 2px solid black;">';
+                                   abc += ' ERA UNIVERSITY,Lucknow';
+                                   abc += ' </span>';
+                                   abc += ' </br>';
+                                   abc += ' <span>';
+                                   abc += 'AWARD SHEET (Internal Assesment/ End Semester Examination)*<br />';
+                                   abc += '(Theory/Practical/Viva/Project/Training) * <br />';
+                                   abc += '</span>';
+                                   abc += '</center>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+
+                                   abc += ' <div class="col-md-12"  id="detail1">';
+                                   abc += '<div class="col-md-12">';
+                                   abc += '<table style="border:none!important " class="vivatop">';
+                                   abc += '<tr style="font-weight: bold;">';
+                                   abc += '<td style="width:198px;">';
+                                   abc += 'Examination Day & Date:<span id="bdrbtm"class="spnExamDate">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td style="width:198px;">Time :<span class="txtInTime" id="bdrbtm" ></span></td>';
+                                   abc += '<td style="width:198px;">To:<span class="txtOutTime" id="bdrbtm" ></span></td>';
+                                   abc += '</tr>';
+                                   abc += '<tr style="font-weight: bold;">';
+                                   abc += '<td style="width:396px;">';
+                                   abc += 'Faculty Of:<span id="bdrbtm" class="spncollege">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td colspan="2" style="width:396px;">';
+                                   abc += 'Course:<span id="bdrbtm" class="spnCoursId"></span>';
+                                   abc += '</td>';
+                                   abc += '</tr>';
+                                   abc += '<tr style="font-weight: bold;">';
+                                   abc += '<td style="width:396px;">';
+                                   abc += 'Year/Semester:<span id="bdrbtm" class="spnSemId">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td colspan="2" style="width:396px;">';
+                                   abc += 'Subject:<span id="bdrbtm" class="spnSubId" ></span>';
+                                   abc += '</td>';
+
+                                 
+                                   abc += '<tr  style="font-weight: bold;">';
+                                   abc += '<td colspan="2" style="width:594px;">';
+                                   abc += 'Tittle of The Paper<span id="bdrbtm" class="spntittle">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td style="width:198px;">';
+                                   abc += 'Maximum Marks:<span id="bdrbtm" class="makMaksNo">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+
+                                   abc += '</tr>';
+                                   abc += '</table>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+
+                                   /* Table-1 (Marks Table)*/
+
+                                   abc += '<div class="table-content" style="text-align:center"><table id="subjectUpdate' + page + '" style="width:100%"> <thead id="tblhead2"><tr><th class="td_Srno" rowspan="4" style="text-align: center;">S.No</th><th class="td_rollNumber" rowspan="4" style="text-align: center;">Roll No</th><th class="td_enrollmentNo" rowspan="4" style="text-align: center;">Enrollment No</th><th  style="text-align: center;"><span class="paperTypename"></span></th><th class="td_remark" rowspan="4"style="text-align: center;">Remark</th></tr ><tr class="1"><td style="text-align: center;font-weight:600;"><span>{Max Marks -<span class="maxMarks"></span>}</span></td></tr><tr><td style="text-align: center;font-weight:600;"><span>{Min Marks -<span class="minMarks"></span>}</span></td></tr><tr><td style="text-align: center;font-weight:600;"> <span>In Figure.</span></td></tr></thead > <tbody style="font-size:14px!important;font-weight:600;"></tbody></table></div>';
+
+                                   /* Table-2 */
+                                   abc += ' </div> <div class="col-md-12"> <div class="col-md-12" style="margin-top: 20px;"><div class="columna"> <div class="tabl-pdn"> <div class="table-responsive">';
+                                   abc += '<table style="width:100%"><thead><tr><th>Number of Candidates</th><th>Enrolled</th> <th>Present</th><th>Absent</th> <th>Detained</th><th>Reported For UFM</th><th>Remarks</th>';
+                                   abc += '</tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td> </tr> </tbody> </table> </div></div>';
+                                   abc += '</div></div></div><div class="col-md-12"><div class="col-md-12"><p style="font-size:13px; margin-left:5px;margin-top:5px;font-weight:600;">';
+                                   /* NOTE*/
+                                   abc += 'NOTE : (1) The exminer must write "Absent/Detained/UFM" in the marks cell of the Candidates of these catagories and encircle their Roll.No preferbly in Red Ink.';
+                                   abc += '<b>(2)  Strike off Which is not applicable</b>';
+                                   abc += '</p>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   /* Table-3 */
+                                   abc += '<div class="col-md-12">';
+                                   abc += '<div class="col-md-12" id="teacherSign">';
+                                   abc += '<div class="column">';
+                                   abc += '<div class="tabl-pdn">';
+                                   abc += '<div class="table-responsive">';
+                                   abc += '<table style="width:100%">';
+                                   abc += '<thead>';
+                                   abc += '<tr>';
+                                   abc += '<th>Name of Internal Examiner</th>';
+                                   abc += '<th>Signature & Date</th>';
+
+                                   abc += '</tr>';
+                                   abc += '</thead>';
+                                   abc += '<tbody>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr >';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += ' </tr>';
+                                   abc += '</tbody>';
+                                   abc += '</table>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '<div class="column">';
+                                   abc += '<div class="tabl-pdn">';
+                                   abc += '<div class="table-responsive">';
+                                   abc += '<table style="width:100%">';
+                                   abc += '<thead>';
+                                   abc += '<tr>';
+                                   abc += ' <th>Name of External Examiner</th>';
+                                   abc += '<th>Signature & Date</th>';
+                                   abc += '</tr>';
+                                   abc += '</thead>';
+                                   abc += '<tbody>';
+                                   abc += ' <tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '</tbody>';
+                                   abc += '</table>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+
+                                   var a = 1 + parseInt(page);
+                                   abc += '<div class="col-md-12"><div class="col-md-6"><label style="font-family:Verdana;font-weight: bold;float:left;margin-top:1rem ; position:relative;">Total Number Of Pages:<span id="totalNoPage' + page + '"></span></label></div><div class="col-md-6"><label style="font-family:Verdana;font-weight: bold;float:right;margin-top:1rem;position:relative;">Page No:<span id="pageFooter' + page + '"></span></label>                                                </div></div></div></div></div>';
+
+
+                                   $('.printable-table').append(abc);
+                                   $('#totalNoPage' + page + '').html(totalPages);
+                                   $('#pageFooter' + page + '').html(a);
+                                   // Append the new page to the body
+
+                                   // Calculate the starting index for the current page
+                                   var startIndex = page * rowsPerPage;
+
+                                   // Calculate the ending index for the current page
+                                   var endIndex = Math.min(startIndex + rowsPerPage, totalRows);
+                                
+                                   // Populate rows for the current page
+                                   for (var i = startIndex; i < endIndex; i++) {
+                                       var row = response.responseValue.internalMarksApprovedReport[i];
+                                       var rowNumber = i - (page * rowsPerPage) + 1;
+                                       $('#subjectUpdate' + page + ' tbody').append('<tr><td style="text-align: center;">' + rowNumber + '</td><td style="text-align: center;">' + row.rollNumber + '</td><td style="text-align: center;">' + row.enrollmentNo + '</td><td style="text-align: center;">' + row.obtainedMark + '</td><td style="text-align: center;">' + '' + '</td></tr>');
+                                   }
+                                   /*$('.printable-table').append(afterData)*/
+                               }
+                           }
+                           else {
+                               for (var page = 0; page < totalPages; page++) {
+                                   var abc = '';
+                                   /*var beforeData = `*/
+                                   abc += '<div class="row mainDiv" >';
+                                   abc += '<div class="col-md-12" style="margin-top:1rem;">  <div id="studentMarksUpdate">';
+                                   abc += '<div class="row">';
+
+                                   abc += '<div class="col-md-12">';
+                                   abc += '<div class="titleheading">';
+                                   abc += '  <center>';
+                                   abc += '  <span style="border-bottom: 2px solid black;">';
+                                   abc += ' ERA UNIVERSITY,Lucknow';
+                                   abc += ' </span>';
+                                   abc += ' </br>';
+                                   abc += ' <span>';
+                                   abc += 'AWARD SHEET (Internal Assesment/ End Semester Examination)*<br />';
+                                   abc += '(Theory/Practical/Viva/Project/Training) * <br />';
+                                   abc += '</span>';
+                                   abc += '</center>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+
+                                   abc += ' <div class="col-md-12"  id="detail1">';
+                                   abc += '<div class="col-md-12">';
+                                   abc += '<table style="border:none!important " class="vivatop">';
+                                   abc += '<tr style="font-weight: bold;">';
+                                   abc += '<td style="width:198px;">';
+                                   abc += 'Examination Day & Date:<span id="bdrbtm"class="spnExamDate">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td style="width:198px;">Time :<span class="txtInTime" id="bdrbtm" ></span></td>';
+                                   abc += '<td style="width:198px;">To:<span class="txtOutTime" id="bdrbtm" ></span></td>';
+                                   abc += '</tr>';
+                                   abc += '<tr style="font-weight: bold;">';
+                                   abc += '<td style="width:396px;">';
+                                   abc += 'Faculty Of:<span id="bdrbtm" class="spncollege">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td colspan="2" style="width:396px;">';
+                                   abc += 'Course:<span id="bdrbtm" class="spnCoursId"></span>';
+                                   abc += '</td>';
+                                   abc += '</tr>';
+                                   abc += '<tr style="font-weight: bold;">';
+                                   abc += '<td style="width:396px;">';
+                                   abc += 'Year/Semester:<span id="bdrbtm" class="spnSemId">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td colspan="2" style="width:396px;">';
+                                   abc += 'Subject:<span id="bdrbtm" class="spnSubId" ></span>';
+                                   abc += '</td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr  style="font-weight: bold;">';
+                                   abc += ' <td style="width:396px;">';
+                                   abc += 'Subject Code:<span id="bdrbtm" class="spnSubCId">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td colspan="2" style="width:396px;">';
+                                   abc += 'Paper No:<span id="bdrbtm" class="spnpaperNo" style="width:270px;"></span>';
+                                   abc += '</td>';
+                                   abc += '</tr >';
+                                   abc += '<tr  style="font-weight: bold;">';
+                                   abc += '<td colspan="2" style="width:594px;">';
+                                   abc += 'Tittle of The Paper<span id="bdrbtm" class="spntittle">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+                                   abc += '<td style="width:198px;">';
+                                   abc += 'Maximum Marks:<span id="bdrbtm" class="makMaksNo">';
+                                   abc += '</span>';
+                                   abc += '</td>';
+
+                                   abc += '</tr>';
+                                   abc += '</table>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+
+                                   /* Table-1 (Marks Table)*/
+
+                                   abc += '<div class="table-content" style="text-align:center"><table id="subjectUpdate' + page + '" style="width:100%"> <thead id="tblhead1" style="text-align:center"><tr><th class="td_Srno alignCenter" rowspan="2">S.No</th><th class="td_rollNumber alignCenter" rowspan="2">Roll No</th><th class="td_enrollmentNo alignCenter" rowspan="2">Enrollment No</th><th class="td_name alignCenter" rowspan="2">Candidate\'s Full Name</th ><th class="marks" colspan="2" style="text-align: center;">Marks Awarded</th><th class="td_rollNumber alignCenter" rowspan="2" style="text-align:center;">IsEligible</th></tr > <tr><th class="marksNo alignCenter">Figure</th> <th class="marksWords alignCenter">Words</th></tr></thead > <tbody style="font-size:14px!important"></tbody></table></div>';
+
+                                   /* Table-2 */
+                                   abc += ' </div> <div class="col-md-12"> <div class="col-md-12" style="margin-top: 20px;"><div class="columna"> <div class="tabl-pdn"> <div class="table-responsive">';
+                                   abc += '<table style="width:100%"><thead><tr><th>Number of Candidates</th><th>Enrolled</th> <th>Present</th><th>Absent</th> <th>Detained</th><th>Reported For UFM</th><th>Remarks</th>';
+                                   abc += '</tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td> </tr> </tbody> </table> </div></div>';
+                                   abc += '</div></div></div><div class="col-md-12"><div class="col-md-12"><p style="font-size:13px; margin-left:5px;margin-top:5px;font-weight:600;">';
+                                   /* NOTE*/
+                                   abc += 'NOTE : (1) The exminer must write "Absent/Detained/UFM" in the marks cell of the Candidates of these catagories and encircle their Roll.No preferbly in Red Ink.';
+                                   abc += '<b>(2)  Strike off Which is not applicable</b>';
+                                   abc += '</p>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   /* Table-3 */
+                                   abc += '<div class="col-md-12">';
+                                   abc += '<div class="col-md-12" id="teacherSign">';
+                                   abc += '<div class="column">';
+                                   abc += '<div class="tabl-pdn">';
+                                   abc += '<div class="table-responsive">';
+                                   abc += '<table style="width:100%">';
+                                   abc += '<thead>';
+                                   abc += '<tr>';
+                                   abc += '<th>Name of Internal Examiner</th>';
+                                   abc += '<th>Signature & Date</th>';
+
+                                   abc += '</tr>';
+                                   abc += '</thead>';
+                                   abc += '<tbody>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr >';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += ' </tr>';
+                                   abc += '</tbody>';
+                                   abc += '</table>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '<div class="column">';
+                                   abc += '<div class="tabl-pdn">';
+                                   abc += '<div class="table-responsive">';
+                                   abc += '<table style="width:100%">';
+                                   abc += '<thead>';
+                                   abc += '<tr>';
+                                   abc += ' <th>Name of External Examiner</th>';
+                                   abc += '<th>Signature & Date</th>';
+                                   abc += '</tr>';
+                                   abc += '</thead>';
+                                   abc += '<tbody>';
+                                   abc += ' <tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '<tr>';
+                                   abc += '<td></td>';
+                                   abc += '<td></td>';
+
+                                   abc += '</tr>';
+                                   abc += '</tbody>';
+                                   abc += '</table>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+                                   abc += '</div>';
+
+                                   var a = 1 + parseInt(page);
+                                   abc += '<div class="col-md-12"><div class="col-md-6"><label style="font-family:Verdana;font-weight: bold;float:left;margin-top:1rem ; position:relative;">Total Number Of Pages:<span id="totalNoPage' + page + '"></span></label></div><div class="col-md-6"><label style="font-family:Verdana;font-weight: bold;float:right;margin-top:1rem;position:relative;">Page No:<span id="pageFooter' + page + '"></span></label>                                                </div></div></div></div></div>';
+
+
+                                   $('.printable-table').append(abc);
+                                   $('#totalNoPage' + page + '').html(totalPages);
+                                   $('#pageFooter' + page + '').html(a);
+                                   // Append the new page to the body
+                                   /*  $('.printable-table').append(tableContent);*/
+
+                                   // Calculate the starting index for the current page
+                                   var startIndex = page * rowsPerPage;
+
+                                   // Calculate the ending index for the current page
+                                   var endIndex = Math.min(startIndex + rowsPerPage, totalRows);
+
+                                   // Populate rows for the current page
+                                   for (var i = startIndex; i < endIndex; i++) {
+                                       var row = response.responseValue.internalMarksApprovedReport[i];
+                                       var rowNumber = i - (page * rowsPerPage) + 1;
+                                       $('#subjectUpdate' + page + ' tbody').append('<tr><td style="text-align: center;">' + rowNumber + '</td><td style="text-align: center;">' + row.rollNumber + '</td><td style="text-align: center;">' + row.enrollmentNo + '</td><td style="text-align: center;">' + row.studentName + '</td><td style="text-align: center;">' + row.marksInNumber + '</td><td style="text-align: center;">' + row.marksInWord + '</td><td style="text-align: center;">' + row.isEligible + '</td></tr>');
+                                   }
+                                   /*$('.printable-table').append(afterData)*/
+                               }
+                           }
+                           $('.makMaksNo').html(val.maxMarks)
+                           $('.spnSubCId').html(val.subjectCode)
+                           $('.spnExamDate').html(val.dateOfExam)
+                           $('.maxMarks').html(val.maxMark)
+                           $('.minMarks').html(val.minMark)
+                           $('.paperTypename').html(val.subPaperType)
+                           $('.spncollege').html(val.collegeName)
+                           $('.spnCoursId').html(val.course)
+                           $('.spnSemId').html(val.semesterName)
+                           $('.spnSubId').html(val.subjectName)
+                           $('.txtInTime').html(val.examInTime)
+                           $('.txtOutTime').html(val.examOutTime)
+                        }
+                    }
+                }, complete: function () {
+                }, error: function (error) {
+                    console.log(error.responseJSON);
+                    alert(error.responseJSON);
+                }, failure: function (data) {
+                    console.log(data);
+                }
+            });
+
+        }
+    </script>
+    <script type="text/javascript">
+        function printDiv(divName) {
+            var printContents = document.getElementById(divName).innerHTML;
+            var originalContents = document.body.innerHTML;
+            var style = '<style>'
+            style += '.printable-table {width: 8.27in;}.alignCenter {text-align: center;}';
+            style += 'span#bdrbtm {border-bottom: 1px dashed;display: inline-block; padding-left: 4px; font-size: 14px; font-weight: 700;}';
+            style += '.titleheading {font-family: Verdana;font-size:1.0rem;margin-top: -1rem;font-weight: 600 !important;margin-bottom: 2rem;}';
+            style += '.lblText {font-family: sans-serif !important;font-size: 15px !important;font-weight: bold !important;float: left; }';
+            style += '.tabl-pdn th {padding: 8px;text-align: left;text-decoration: solid;}';
+            style += '.aa td {padding: 2px;text-align: left;}';
+            style += 'table, th, td {border: 1px solid black;border-collapse: collapse;}';
+            style += '.tabl-pdn td {padding: 10px;text-align: left;}';
+            style += '.column {float: left;width: 50%;padding: 5px;}';
+            style += 'table.vivatop tr td {border:none}';
+            style += '#teacherSign{display:flex;}'
+            style +='.mainDiv {page-break-after: always;}'
+            style +='tr td {padding: 2px;}'
+            style += '</style>';
+            var printWindow = window.open('', '_blank');
+            printWindow.document.open();
+           /* printWindow.document.write(style);*/
+            printWindow.document.write('<html><head><title>Print</title>' + style+' </head><body>' + printContents + '</body></html>');
+            printWindow.document.close();
+            printWindow.print();
+            //printWindow.close();
+            // Restore the original content to the main document
+            document.body.innerHTML = originalContents;
+        }
+    </script>
+</body>
+</html>

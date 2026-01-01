@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>View Result</title>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/img/apple-icon.png">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link href="../assets/css/custom.css" rel="stylesheet" />
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <script src="../javascript/script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        $(function () {
+            $("#includedContent").load("top.html");
+        });
+    </script>
+    <style>
+        .tbody {
+            color: #333333 !important;
+            font-size: 14px !important;
+        }
+
+        #snackbar {
+            height: 60px;
+            opacity: 0;
+            min-width: 250px;
+            background-color: #D10000;
+            color: #fff;
+            text-align: center;
+            border-radius: 2px;
+            padding: 16px;
+            position: fixed;
+            z-index: 999;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 15px;
+            font-family: Roboto, Arial;
+            box-shadow: 2px 2px 13px #bbbaba;
+            cursor: pointer;
+            transition: all 400ms ease;
+        }
+
+            #snackbar.show {
+                opacity: 1;
+                bottom: 30px;
+            }
+
+        .jconfirm-content {
+            display: none !important;
+        }
+
+        thead tr th {
+            text-transform: none !important;
+        }
+
+        .col-md-3 {
+            margin-bottom: 1rem !important;
+        }
+
+       
+        .table-container {
+            min-height: 480px;
+            max-height: 480px; /* jitna chahe utna height */
+            overflow-y: auto;
+            overflow-x: auto;
+            padding: 0;
+            padding-right: 10px;
+        }
+
+        /*.td_tittle {
+            white-space: normal;
+            word-wrap: break-word;
+            word-break: break-word;
+        }*/
+        /* Selected value (closed dropdown) */
+        .select2-container--default .select2-selection--single {
+            font-size: 10px;
+            height: 32px;
+        }
+
+        /* Dropdown options */
+        .select2-container--default .select2-results__option {
+            font-size: 16px;
+            padding: 6px 12px;
+        }
+
+        /* Search textbox */
+        .select2-container--default .select2-search--dropdown .select2-search__field {
+            font-size: 16px;
+            height: 36px;
+        }
+
+        /* Placeholder text */
+        .select2-container--default .select2-selection--single .select2-selection__placeholder {
+            font-size: 16px;
+        }
+
+        /* Selected text alignment fix */
+        .select2-container--default .select2-selection--single .select2-selection__rendered {
+            line-height: 30px;
+            font-size: 16px;
+        }
+
+        .select2-container {
+            margin: 0px 0 !important;
+            /* width: 330px !important;*/
+        }
+
+        .modern-textarea {
+            font-size: 16px;
+            border-radius: 8px;
+            padding: 6px 10px;
+            border: 1px solid #ced4da;
+            transition: all 0.2s ease-in-out;
+            resize: vertical;
+            height: 42px;
+            width: 100%;
+        }
+
+            .modern-textarea:focus {
+                border-color: #0d6efd;
+                box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.15);
+                background-color: #fff;
+            }
+
+        .subact span.select2.select2-container.select2-container--default {
+            width: 100% !important;
+        }
+        .text-end {
+            display: flex;
+            gap: 10px;
+        }
+        #dtStudentactivityList thead th {
+            position: sticky;
+            top: 0;
+            background: #1f5c8b;
+            z-index: 2;
+        }
+        #dtStudentactivityList th,
+        #dtStudentactivityList td {
+            white-space: nowrap; /* text ek line me rahe */
+            vertical-align: middle;
+        }
+
+        #dtStudentactivityList th {
+            min-width: 120px; /* header collapse na ho */
+            text-align: center;
+        }
+
+        /* Specific wide columns */
+            #dtStudentactivityList th.td_tittle,
+            #dtStudentactivityList td.td_tittle {
+                min-width: 220px;
+                max-width: 220px;
+                white-space: normal;
+                word-break: break-word;
+            }
+
+        #dtStudentactivityList .td_activity,
+        #dtStudentactivityList .td_subactivity {
+            min-width: 150px;
+        }
+
+        #dtStudentactivityList .td_action {
+            min-width: 120px;
+            justify-content: center;
+            display: table-cell;
+        }
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+            overflow-y: auto;
+            display: block; /* VERY IMPORTANT */
+        }
+
+        
+
+
+    </style>
+</head>
+<body>
+    <div class="wrapper ">
+        <div id="header"></div>
+        <div class="main-panel" style="background-color:#f8f9fa;">
+            <div id="includedContent"></div>
+            <div class="content" style="margin-top:8rem;">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="messageText"></div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title" style="font-weight: 500 !important;">E-Log Book Master</h4>
+                            </div>
+                            <div class="card-body">
+                                <!--<form id="frmStudentMarksReport" name="frmFeedbackForm">-->
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="row elogBook" id="inputFormRow0">
+                                            <!-- ....Get Activity.... -->
+                                            <div class="col-md-3 subact">
+                                                <div class="mb-3">
+                                                    <label>Activity</label>
+                                                    <select title="Course" class="col-md-12 form-control ddlactivity select2" id="ddlactivity0" onchange="getSubactivityList(id,a, b,e);">
+                                                        <option value="" selected>--Select--</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <!-- ....Get Sub Activity.... -->
+                                            <div class="col-md-3 subact" id="subactivityContainer0" style="display:none;">
+                                                <div class="mb-3">
+                                                    <label class="mb-2">Sub Activity</label>
+                                                    <select class="col-md-12 form-control ddlsubactivity select2" id="ddlsubactivity0">
+                                                        <option value="" disabled="disabled" selected>--Select--</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <!-- ....Get Faculty.... -->
+                                            <div class="col-md-3 subact">
+                                                <div class="mb-3">
+                                                    <label>Faculty</label>
+                                                    <select title="Faculty" class="col-md-12 form-control ddlFaculty select2" id="ddlFaculty">
+                                                        <option value="" selected>--Select--</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <!-- ....Date Bind Here-->
+                                            <div class="col-md-3 subact">
+                                                <div class="mb-3">
+                                                    <label id="date0">Date</label>
+                                                    <label id="PGapprovaldate0" style="display:none;">PG Committee approval</label>
+                                                    <input type="date" class="col-md-12 form-control" id="fromdate0" />
+                                                </div>
+                                            </div>
+                                            <!-- ....Supervisor.... -->
+                                            <div class="col-md-3 subact" id="divsupervisor0" style="display:none;">
+                                                <div class="mb-3">
+                                                    <label class="mb-2">Supervisor</label>
+                                                    <input id="supervisor0" class="col-md-12 form-control" placeholder="Type here....." />
+                                                </div>
+                                            </div>
+                                            <!-- ....Co-Supervisor.... -->
+                                            <div class="col-md-3 subact" id="divcoSupervisor0" style="display:none;">
+                                                <div class="mb-3">
+                                                    <label class="mb-2">Co-Supervisor</label>
+                                                    <input id="coSupervisor0" class="col-md-12 form-control" placeholder="Type here....." />
+                                                </div>
+                                            </div>
+                                            <!-- ....Title.... -->
+                                            <div class="col-md-3 subact">
+                                                <div class="mb-3">
+                                                    <label id="lbltitle0">Title/Description</label>
+                                                    <label id="lblthesistitle0" style="display:none">Title of Thesis</label>
+                                                    <!--<input  id="txtitle0" class="col-md-12 form-control" placeholder="type here....." />-->
+                                                    <textarea id="txtitle0" class="modern-textarea" placeholder="Title/Description Type here....." rows="3"></textarea>
+                                                </div>
+                                            </div>
+
+                                            <!-- .... Progress presentation Status.... -->
+                                            <div class="col-md-3 subact" id="divpresentationStatus0" style="display:none;">
+                                                <div class="mb-3">
+                                                    <label>Progress presentation Status</label>
+                                                    <select id="ddlpresentationStatus0" class="col-md-12 form-control">
+                                                        <option value="" disabled="disabled" selected>--Select--</option>
+                                                        <option value="1">Progress presentation - I</option>
+                                                        <option value="2">Progress presentation - II</option>
+                                                        <option value="3">Progress presentation - III</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <!-- .... Progress presentation Date.... -->
+                                            <div class="col-md-3 subact" id="divpresentationDate0" style="display:none;">
+                                                <div class="mb-3">
+                                                    <label>Progress presentation Date</label>
+                                                    <input type="date" class="col-md-12 form-control" id="presentationDate0" />
+                                                </div>
+
+                                            </div>
+                                            <!-- .... Attachment.... -->
+                                            <div class="col-md-3 subact">
+                                                <div class="mb-3">
+                                                    <label id="attachment0">Attachment</label>
+                                                    <label id="attachmentapproval0" style="display:none;">Ethics Committee approval</label>
+                                                    <input type="file" class="col-md-12 form-control" id="documentFile0" onchange="validateSize(0);" />
+                                                </div>
+
+                                            </div>
+                                            <!-- .... Hospital Name.... -->
+                                            <div class="col-md-3 subact" id="divhospitalName0" style="display:none;">
+                                                <div class="mb-3">
+                                                    <label>Hospital Name</label>
+                                                    <input type="text" class="col-md-12 form-control" id="hospitalName0" placeholder="Hospital Name" />
+                                                </div>
+
+                                            </div>
+                                            <div class="col-md-12" id="newRow" style="display:none;">
+                                                <div id="newRow"></div>
+                                                <button id="addRow" type="button" class="btn btn-info" style="line-height: 1.0em;">Add Row</button>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <div style="margin-top: 2rem;">
+                                                    <div class="text-end">
+                                                        <span id="hiddenid" style="display:none;"></span>
+                                                        <a class="btn btn-primary" id="submit" onclick="submitlogBookDetails();" style="background-color: #47b739 !important; padding: 6px 16px; font-size: 16px;"><i class="fa fa-check-square"></i> Submit</a>
+                                                        <a class="btn btn-primary" id="update" onclick="updatelogBookDetails();" style="background-color: #599cff !important; padding: 6px 16px; font-size: 16px; "><i class="fa fa-upload"></i> Update</a>
+                                                        <a class="btn btn-secondary" id="refresh" style="background-color: #8d9399 !important; padding: 6px 16px; font-size: 16px;"><i class="fa fa-refresh"></i>Refresh</a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!--</form>-->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="col-md-12">
+                                    <div class="table-responsive custom-scroll" style="height: 400px;">
+                                        <table id="dtStudentactivityList" class="table table-bordered">
+                                            <thead class="thead">
+                                                <tr>
+                                                    <th class="td_srno">S.no</th>
+                                                    <th class="td_activity">Activity</th>
+                                                    <th class="td_subactivity">Sub Activity</th>
+                                                    <th class="td_date">Date</th>
+                                                    <th class="td_tittle">Title/Description</th>
+                                                    <th class="td_pType" style="display:none">Patient Type</th>
+                                                    <th class="td_patientId" style="display:none">Patient Id</th>
+                                                    <th class="td_Faculty">Faculty</th>
+                                                    <th class="td_Supervisor">Supervisor</th>
+                                                    <th class="td_co-Supervisor">Co-Supervisor</th>
+                                                    <th class="td_facultyapproval">Faculty Approval </th>
+                                                    <th class="td_coordapproval">Coordinator Approval </th>
+                                                    <th class="td_hodapproval">HOD Approval </th>
+                                                    <th class="td_action" style="gap: 10px !important; align-items: center;">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="tbody"></tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/eLogBook.js"></script>
+    <script src="assets/js/core/jquery.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <script src="assets/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+    <script src="assets/js/paper-dashboard.min.js?v=2.0.0" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <!--For Add New Row-->
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.ddlactivity').select2({
+                placeholder: "Activity",
+                allowClear: true,
+                minimumResultsForSearch: 0
+
+            });
+            $('.ddlFaculty').select2({
+                placeholder: "Faculty",
+                allowClear: true,
+                minimumResultsForSearch: 0
+
+            });
+            $('.ddlsubactivity').select2({
+                placeholder: "Sub-Activity",
+                allowClear: true,
+                minimumResultsForSearch: 0
+
+            });
+        });
+
+
+        var index = 0;
+        var a = '#ddlactivity' + index + ''
+        var b = '#ddlsubactivity' + index + ''
+        var c = '#txtPatient' + index + ''
+        var d = '#ddlPatientTypeId' + index + ''
+        var e = '#subactivityContainer' + index + ''
+        // add row
+        $("#addRow").click(function () {
+            index++;
+            var a = '#ddlactivity' + index + ''
+            var b = '#ddlsubactivity' + index + ''
+            var c = '#txtPatient' + index + ''
+            var d = '#ddlPatientTypeId' + index + ''
+            var e = '#subactivityContainer' + index + ''
+            var html = '';
+            html += '<form id="frmEbookMaster" method="post" action="">'
+            html += '<div class="col-md-12 elogBook" id="inputFormRow' + index + '" style="border:1px solid #928770;height:170px;padding:20px 0px 0px 0px;border-radius: 5px;margin-bottom:10px;">';
+            html += ' <div class="col-md-12">';
+            //<!-- ....Get Activity.... -->
+            html += '<div class="col-md-3">';
+            html += '<span>Activity</span>';
+            html += '<select  title="Course" class="col-md-12 inputFeild ddlactivity" id="ddlactivity' + index + '"  required="required" ><option value="" disabled="disabled" selected>--Select--</option></select>';
+            html += '</div>';
+            //<!-- ....Get Sub Activity.... -->
+            html += '<div class="col-md-3 subact"  style="display:none;" id="subactivityContainer' + index + '">';
+            html += '<span>Sub Activity</span>';
+            html += '<select  class="col-md-12 inputFeild ddlsubactivity" id="ddlsubactivity' + index + '"><option value="" disabled="disabled" selected>--Select--</option></select>';
+            html += '</div>';
+            //<!--Date Bind Here-->
+            html += '<div class="col-md-3">';
+            html += '<span id="date' + index + '">Date</span>';
+            html += '<span id="PGapprovaldate' + index + '" style="display:none;">PG Committee approval</span>';
+            html += '<input type="date" class="col-md-12 inputFeild" id="fromdate' + index + '" />';
+            html += '</div>';
+            //<!-- ....Title.... -->
+            html += '<div class="col-md-3">';
+            html += '<span id="lbltitle' + index + '">Title/Description</span>';
+            html += '<span id="lblthesistitle' + index + '" style="display:none">Title of Thesis</span>';
+            html += '<input id="txtitle' + index + '" class="col-md-12 inputFeild" placeholder="type here....." />';
+            html += '</div>';
+            //<!-- ....Supervisor.... -->
+            html += ' <div class="col-md-3" style="display:none;" id="divsupervisor' + index + '">'
+            html += ' <span>Supervisor</span>'
+            html += ' <input id="supervisor' + index + '" class="col-md-12 inputFeild" placeholder="type here....." />'
+            html += ' </div>'
+            // <!-- ....Co-Supervisor.... -->
+            html += ' <div class="col-md-3" style="display:none;" id="divcoSupervisor' + index + '">'
+            html += ' <span>Co-Supervisor</span>'
+            html += ' <input id="coSupervisor' + index + '" class="col-md-12 inputFeild" placeholder="type here....." />'
+            html += ' </div>'
+            //<!-- .... Progress presentation Status.... -->
+            html += '<div class="col-md-3" id="divpresentationStatus' + index + '" style="display:none;">'
+            html += '<span>Progress presentation Status</span>'
+            html += '<select id="ddlpresentationStatus' + index + '" class="col-md-12 inputFeild"><option value="" disabled="disabled" selected>--Select--</option><option value="1">Progress presentation - I</option><option value="2">Progress presentation - II</option><option value="3">Progress presentation - III</option>'
+            html += '</select>'
+            html += '</div>'
+            // <!-- .... Progress presentation Date.... -->
+            html += '<div class="col-md-3" id="divpresentationDate' + index + '" style="display:none;">'
+            html += '<span>Progress presentation Date</span>'
+            html += '<input type="date" class="col-md-12 inputFeild" id="presentationDate' + index + '" />'
+            html += '</div>'
+            //<!-- .... Patient Type ID.... -->
+            html += '<div class="col-md-3" id="divpTypeId' + index + '">';
+            html += '<span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem" >Patient Type ID<span style="color:red">*</span></span><select id="ddlPatientTypeId' + index + '" class="col-md-12 inputFeild" ><option value="" disabled="disabled" selected>--Select--</option><option value="1">PId</option><option value="2">CrNo</option><option value="3">IPNo</option></select>';
+            html += '</div>';
+            //<!-- .... Patient ID.... -->
+            html += '<div class="col-md-3" id="divpId' + index + '">';
+            html += '<span id="lblPid' + index + '" >Patient ID</span>';
+            html += '<span id="lblPidTypeId' + index + '" style="display:none" ></span>';
+            html += '<input type="text" class="form-control inputFeild" id="txtPatient' + index + '"  onchange="getPatientList(\'' + c + '\',\'' + d + '\')"  autocomplete="off"/>';
+            html += '<span id="pIdMessage" style="font-family:Verdana;font-size:1rem; font-weight:bold;margin-top:-5%;color:red;display:none">Invalid Patient ID</span>';
+            html += '</div>';
+            //<!-- .... Attachment.... -->
+            html += '<div class="col-md-3">';
+            html += '<span id="attachment' + index + '">Attachment</span>';
+            html += '<span id="attachmentapproval' + index + '" style="display:none;">Ethics Committee approval</span>';
+            html += '<input type="file" class="col-md-12 inputFeild fuAttachment" id="documentFile' + index + '" onchange="validateSize(' + index + ');" />';
+            html += '</div>';
+            // <!-- .... Hospital Name.... -->
+            html += '<div class="col-md-3" id="divhospitalName' + index + '" style="display:none;">'
+            html += '<span>Hospital Name</span>'
+            html += '<input type="text" class="col-md-12 inputFeild" id="hospitalName' + index + '" />'
+            html += '</div>'
+            //<!-- .... For Remove Button.... -->
+            html += '<div class="input-group-append">';
+            html += '<button id="removeRow" type="button" class="btn btn-danger" style="line-height: 0.7;margin-top: 2.4rem;background-color: #ec4709;">Remove</button>';
+            html += '</div>';
+            html += '</div>';
+            html += '</div>';
+            html += '</form>';
+            var $html = $(html);
+            $('#newRow').append($html);
+            getactivityList('ddlactivity' + index + '');
+            $('#ddlactivity' + index + '').on('change', function () {
+                getSubactivityList(index, a, b, e);
+
+            })
+            // Attach change event handler to the dropdown
+            $html.find('#ddlPatientTypeId' + index).change(function () {
+                // Get the selected value of the dropdown
+                var selectedOption = $(this).find('option:selected');
+                // Get the text of the selected option
+                var selectedText = selectedOption.text();
+                if (selectedText != null) {
+                    $('#lblPidTypeId' + index).show();
+                    $('#lblPid' + index).hide();
+                    $('#lblPidTypeId' + index).text(selectedText);
+                }
+                else {
+                    $('#lblPid' + index).show();
+                    $('#lblPidTypeId' + index).hide();
+                }
+            });
+
+            $html.find('#ddlactivity' + index).change(function () {
+                var selectedvalue = $(this).find('option:selected');
+                var selectedText = selectedvalue.text();
+                if (selectedText == "Thesis") {
+                    $('#inputFormRow' + index).css({ "border": "1px solid #928770", "height": "230px", "padding": "20px 0px 0px 0px", "border-radius": "5px", "margin-bottom": "10px" });
+                    $('#divsupervisor' + index).show();
+                    $('#divcoSupervisor' + index).show();
+                    $('#lblthesistitle' + index).show();
+                    $('#lbltitle' + index).hide();
+                    $('#PGapprovaldate' + index).show();
+                    $('#date' + index).hide();
+                    $('#attachmentapproval' + index).show();
+                    $('#attachment' + index).hide();
+                    $('#divpTypeId' + index).hide();
+                    $('#divpId' + index).hide();
+                    $('#divpresentationStatus' + index).show();
+                    $('#divpresentationDate' + index).show();
+                }
+                else {
+                    $('#inputFormRow' + index).css({ "border": "1px solid #928770", "height": "170px", "padding": "20px 0px 0px 0px", "border-radius": "5px", "margin-bottom": "10px" });
+                    $('#divsupervisor' + index).hide();
+                    $('#divcoSupervisor' + index).hide();
+                    $('#lblthesistitle' + index).hide();
+                    $('#lbltitle' + index).show();
+                    $('#date' + index).show();
+                    $('#PGapprovaldate' + index).hide();
+                    $('#attachment' + index).show();
+                    $('#attachmentapproval' + index).hide();
+                    $('#divpTypeId' + index).show();
+                    $('#divpId' + index).show();
+                    $('#divpresentationDate' + index).hide();
+                    $('#divpresentationStatus' + index).hide();
+                }
+            });
+        });
+        // Attach change event handler to the dropdown
+
+        // remove row
+        $(document).on('click', '#removeRow', function () {
+            $(this).closest('#inputFormRow').remove();
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

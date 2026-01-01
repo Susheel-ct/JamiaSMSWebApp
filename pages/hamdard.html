@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>hamdard registration form</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="../stylesheet/jamiahamdard.css" rel="stylesheet" />
+    <!-- font-family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;300&family=Outfit:wght@200;300;400;500&display=swap"
+          rel="stylesheet">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .regfrm {
+            border: 1px solid #ddd;
+            padding: 13px;
+            background: #e4efea;
+        }
+       
+        @media print {
+            input [type="radio"]
+
+        {
+            -webkit-appearance: radio !important;
+            appearance: radio !important;
+        }
+
+        }
+    </style>
+</head>
+
+<body>
+  
+    <button id="btnPrint" style="float: right;margin-top:5%;margin-right:6%;" ><img src="../images/print.png" alt="Print"> </button>
+    <div class="main-table" style="padding: 10px; width: 100%; max-width: 900px; margin: auto;">
+        <!-- ..... form 1 header section..html code.. -->
+        <div id='printMe' class="a4 regfrm">
+            <table class="registratnform" style="width:100%;">
+                <tr>
+                    <td>
+                        <table class="" style="width:100%; ">
+                            <tr>
+                                <td colspan="2">
+                                    <div class="logohamdard">
+                                        <img src="../images/HIMSRLogo1.png" alt="logo" style="width: 120px;" />
+                                    </div>
+                                </td>
+                                <td colspan="2">
+                                    <div class="flx">
+                                        <div class="addreddinfo">
+                                            <h3>JAMIA HAMDARD </h3>
+                                            <h4> HAMDARD NAGAR, NEW DELHI-110062 </h4>
+                                            <h5>STUDENT'S ENROLMENT FORM </h5>
+                                            <h6>(To be filled in by the student in his / her own handwriting)</h6>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td rowspan="2" colspan="2" style="text-align: center; vertical-align: text-top;">
+                                    <div class="affixpicc" id="viewfilePhoto"></div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" style="padding-top: 2px;">
+                                    <div class="coursename">
+                                        Course Name    <span style="width: 550px; border-bottom: 1px dotted black; display: inline-block;" id="courseName"></span>
+                                    </div>
+                                    <div class="admissioncategory" style="margin-left: 35px;">
+                                        Admission category <span>
+                                            (General-1, NRI-2,
+                                            Sponsored-3, Foreign National-4)
+                                        </span>
+                                    </div>
+                                    <div class="Note">
+                                        Note: All the entries should be filled very carefully because the same will be used
+                                        for <br> <span style="margin-left: 35px;">
+                                            Degree/Certificate and no change in future will be
+                                            acceptable.
+                                        </span>
+                                    </div>
+                                </td>
+                                <td colspan="2"></td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <!-- ..... form 1 header section..html code.. -->
+
+                <tr>
+                    <td colspan="6" style="padding-top: 12px;">
+                        <div class="coursename">
+                            Enrolment No    <span style="width: 160px; border-bottom: 1px dotted black; display: inline-block;" id="enrollmentNo"></span>
+                        </div>
+                        <div>(To be filled in by the Office)</div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        <table>
+                            <tr>
+                                <td colspan="2" style="width: 3%; vertical-align: top;">
+                                    <p>1.</p>
+                                </td>
+                                <td rowspan="2">
+                                    <div class="dobhamdard">
+                                        <div class="detals">
+                                            Full Name: Mr / Miss / Mrs    <span style="width: 590px; border-bottom: 1px dashed black; display: inline-block;" id="fullName"></span>
+                                        </div>
+                                        <div class="instruction">(in capital letters & as per High School/Birth Certificate)</div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table>
+                            <tr>
+                                <td colspan="2" style="width: 3%; vertical-align: top;">
+                                    <p>2.</p>
+                                </td>
+                                <td rowspan="2">
+                                    <div class="dobhamdard">
+                                        <div class="detals">
+                                            Date of Birth (in Figures)    <span style="width: 249px; border-bottom: 1px dashed black; display: inline-block;" id="dobFigure"></span>
+                                        </div>
+                                        <div class="instruction">(as per High School/Birth Certificate)</div>
+                                    </div>
+                                </td>
+                                <td colspan="2" style="vertical-align: top;">
+                                    <div class="dobhamdard">
+                                        (in words)    <span style="width: 282px; border-bottom: 1px dashed black; display: inline-block;" id="dobword"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%;"></td>
+                                <td colspan="2">
+                                    <div>
+                                        <span style="width: 230px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                    </div>
+                                </td>
+                                <td style="width: 3%; vertical-align:top;">
+                                    <p>3.</p>
+                                </td>
+                                <td colspan="2" style="width: 48%; vertical-align:top">
+                                    <div style="display:flex;">
+                                        Sex (<label for="male">Male</label><input type="radio" id="male" name="sex"  style="margin-left:5px;"><label for="female">,Female</label><input type="radio" id="female" name="sex"  style="margin-left:5px;">)
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align:text-top">
+                                    <p>4.</p>
+                                </td>
+                                <td colspan="3" style="vertical-align:text-top">
+                                    <div>
+                                        Nationality    <span style="width: 240px; border-bottom: 1px dashed black; display: inline-block;" id="nationality"></span>
+                                    </div>
+                                </td>
+                                <td style="width: 3%; vertical-align:text-top">
+                                    <p>5.</p>
+                                </td>
+                                <td colspan="2" style="width: 48%; vertical-align:top">
+                                    <div class="Community">
+                                        Community (<label for="sc">SC</label><input type="radio" id="sc" name="community" value="1" style="margin-left:5px;"> <label for="st">,ST</label><input type="radio" id="st" name="community" value="2" style="margin-left:5px;"><label for="obc">,OBC</label><input type="radio" id="obc" name="community" value="3" style="margin-left:5px;"> <label for="general">,General</label><input type="radio" id="general" name="community" value="4" style="margin-left:5px;"> <label for="orther">,Orther</label><input type="radio" id="orther" name="community" value="5" style="margin-left:5px;"> )
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align:text-top">
+                                    <p>6.</p>
+                                </td>
+                                <td colspan="2" style="vertical-align:text-top">
+                                    <div>
+                                        Religion (<label for="hindu">H</label>
+                                        <input type="radio" id="hindu" name="religion" value="1" style="margin-left:5px;">
+                                        <label for="muslim">,M</label>
+                                        <input type="radio" id="muslim" name="religion" value="2" style="margin-left:5px;">
+                                        <label for="christian">,C</label>
+                                        <input type="radio" id="christian" name="religion" value="3" style="margin-left:5px;">
+                                        <label for="sikh">,S</label>
+                                        <input type="radio" id="sikh" name="religion" value="4" style="margin-left:5px;">
+                                        <label for="others">,J</label>
+                                        <input type="radio" id="others" name="religion" value="5" style="margin-left:5px;">
+                                        <label for="others">,Other</label>
+                                        <input type="radio" id="others1" name="religion" value="5" style="margin-left:5px;">)
+
+                                    </div>
+                                </td>
+                                <td style="width: 3%; vertical-align:text-top">
+                                    <p>7.</p>
+                                </td>
+                                <td colspan="2" style="width: 48%; vertical-align:text-top;">
+                                    <div>
+                                        State of Domicile    <span style="width: 225px; border-bottom: 1px dashed black; display: inline-block;" id="domicile"></span>
+                                    </div>
+                                </td>
+
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table>
+                            <tr>
+                                <td colspan="2" style="width: 3%; vertical-align: top;">
+                                    <p>8.</p>
+                                </td>
+                                <td rowspan="2">
+                                    <div class="dobhamdard">
+                                        <div class="detals">
+                                            Father's Full Name     <span style="width: 645px; border-bottom: 1px dashed black; display: inline-block;" id="fathersname"></span>
+                                        </div>
+                                        <div class="instruction">(as per High School/Birth Certificate)</div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table>
+                            <tr>
+                                <td colspan="2" style="width: 3%; vertical-align: top;">
+                                    <p>9.</p>
+                                </td>
+                                <td rowspan="2">
+                                    <div class="dobhamdard">
+                                        <div class="detals">
+                                            Mother's Name     <span style="width: 655px; border-bottom: 1px dashed black; display: inline-block;" id="motherName"></span>
+                                        </div>
+                                        <div class="instruction">(as per High School/Birth Certificate)</div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>10.</p>
+                                </td>
+                                <td colspan="6" style="vertical-align: top;">
+                                    <div>
+                                        Permanent Address     <span style="width: 650px; border-bottom: 1px dashed black; display: inline-block;" id="permanentAddress"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td colspan="6">
+                                    <div style="display:flex; justify-content:space-between;">
+                                        <div class="pincode" style="width:100%;">
+                                            District     <span style="width: 160px; border-bottom: 1px dashed black; display: inline-block;" id="district"></span>
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Pin Code     <span style="width: 135px; border-bottom: 1px dashed black; display: inline-block;" id="addresspincode"></span>
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Tel. No.     <span style="width: 135px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Mob.     <span style="width: 120px; border-bottom: 1px dashed black; display: inline-block;" id="addressmobile"></span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- <tr>
+                                <td>
+                                    <div class="pincode">
+                                        District<span style="width: 160px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+                                    </div>
+                                </td>
+                                <td colspan="2">
+                                    <div class="pincode">
+                                        Pin Code<span style="width: 70px; border-bottom: 1px dashed black; display: inline-block;" id="addresspincode"></span>
+                                    </div>
+                                </td>
+                                <td colspan="2">
+                                    <div class="pincode">
+                                        Tel. No.<span style="width: 70px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+                                    </div>
+                                </td>
+                                <td colspan="2">
+                                    <div class="pincode">
+                                        Mob.<span style="width: 70px; border-bottom: 1px dashed black; display: inline-block;" id="addressmobile"></span>
+                                    </div>
+                                </td>
+                            </tr>-->
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>11.</p>
+                                </td>
+                                <td colspan="6" style="vertical-align: top;">
+                                    <div>
+                                        Mailing Address     <span style="width: 565px; border-bottom: 1px dashed black; display: inline-block;" id="email"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td colspan="6">
+                                    <div style="display:flex; justify-content:space-between;">
+                                        <div class="pincode" style="width:100%;">
+                                            District   <span style="width: 145px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Pin Code   <span style="width: 135px; border-bottom: 1px dashed black; display: inline-block;" id="addresspincode"></span>
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Tel. No.   <span style="width: 135px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Mob.   <span style="width: 120px; border-bottom: 1px dashed black; display: inline-block;" id="addressmobile"></span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <!-- <tr>
+                                <td>
+                                    <div class="pincode">
+                                        District<span style="width: 140px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+                                    </div>
+                                </td>
+                                <td colspan="2">
+                                    <div class="pincode">
+                                        Pin Code<span style="width: 70px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+                                    </div>
+                                </td>
+                                <td colspan="2">
+                                    <div class="pincode">
+                                        Tel. No.<span style="width: 70px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+                                    </div>
+                                </td>
+                                <td colspan="2">
+                                    <div class="pincode">
+                                        Mob.<span style="width: 70px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+                                    </div>
+                                </td>
+                            </tr>-->
+
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>12.</p>
+                                </td>
+                                <td colspan="6" style="vertical-align: top;">
+                                    <div>
+                                        Examination passed prior to Admission in Jamia Hamdard   <span style="width: 350px; border-bottom: 1px dashed black; display: inline-block;" id="Spnexamination"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="5">
+                                    <div style="display:flex; gap:5px;">
+                                        <div class="pincode" style="width:auto;">
+                                            Institution     <span style="width: 340px; border-bottom: 1px dashed black; display: inline-block;" id="examInstitution"></span>
+                                        </div>
+                                        <div class="pincode" style="width: auto;">
+                                            Year     <span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;" id="exemYear"></span>
+                                        </div>
+                                        <div class="pincode" style="width: auto;">
+                                            Roll No .     <span style="width: 145px; border-bottom: 1px dashed black; display: inline-block;" id="exemRollNo"></span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="5">
+                                    <div style="display:flex; gap:5px;">
+                                        <div class="pincode" style="width:100%;">
+                                            Max. Marks   <span style="width: 160px; border-bottom: 1px dashed black; display: inline-block;" id="exemMaxMarks"></span>
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Marks Obtained   <span style="width: 160px; border-bottom: 1px dashed black; display: inline-block;" id="exemObtained"></span>
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Percentage   <span style="width: 160px; border-bottom: 1px dashed black; display: inline-block;" id="exemPercentage"></span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td rowspan="2" style="width: 3%; vertical-align: top;">
+                                    <p>13.</p>
+                                </td>
+                                <td colspan="5" style="vertical-align: top;">
+                                    <div class="pincode">
+                                        Have you ever been debarred from any examination or rusticated by any
+                                        University/Board or any other Educational Authority/Institution/Hostel?
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr><td><span class="yesno">No</span><span class="yesno">Yes / </span></td></tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr style="border-bottom: 1px solid;">
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 2%; vertical-align: top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="5">
+                                    <div class="pincode">
+                                        If Yes, when and why     <span style="width:640px; border-bottom: 1px dashed black; display: inline-block;" id="debbared"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>14.</p>
+                                </td>
+                                <td colspan="4" style="vertical-align: top;">
+                                    <div class="pincode">
+                                        Place of Birth (<label for="male">Rural</label><input type="radio" id="rural" name="birth" value="1" style="margin-left:5px;"><label for="urban">,Urban</label><input type="radio" id="urban" name="birth" value="2" style="margin-left:5px;">)
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>15.</p>
+                                </td>
+                                <td colspan="4" style="vertical-align: top;">
+                                    <div class="pincode">
+                                        Place of Education at 10+2 level  (<label for="male">Rural</label><input type="radio" id="educationrural" name="educationbirth" value="1" style="margin-left:5px;"><label for="urban">,Urban</label><input type="radio" id="educationurban" name="educationbirth" value="2" style="margin-left:5px;">)
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>16.</p>
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <div class="pincode">
+                                        Medium of Instruction at 10+2 level:(
+                                        <label for="english">English</label><input type="radio" id="english" name="medium" value="1" style="margin-left:5px;">
+                                        <label for="hindi">,Hindi</label><input type="radio" id="hindi" name="medium" value="2" style="margin-left:5px;">
+                                        <label for="urdu">,Urdu</label><input type="radio" id="urdu" name="medium" value="3" style="margin-left:5px;">
+                                        <label for="orther">,Orther</label><input type="radio" id="orther" name="medium" value="5" style="margin-left:5px;"> )
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>17.</p>
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <div class="pincode">
+                                        Have you ever been Arrested/Prosecuted/Kept under detention/Bound
+                                        down?<span class="yesno">No</span> <span class="yesno">Yes /</span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="" style="vertical-align: top;">
+                                    <div class="pincode">
+                                        If Yes, when and why   <span style="width: 640px; border-bottom: 1px dashed black; display: inline-block;" id="arrested"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <!-- <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="" style="vertical-align: top;">
+                                    <div class="pincode">
+                                        If Yes, when and why<span style="width: 580px; border-bottom: 1px dashed black; display: inline-block;" id="arrested"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>-->
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>18.</p>
+                                </td>
+                                <td colspan="6" style="vertical-align: top;">
+                                    <div>
+                                        Are you a sports person? Tick the level represented
+                                        ( <label for="University">University</label><input type="radio" id="university" name="sport" value="1" style="margin-left:5px;">
+                                        <label for="District">,District</label><input type="radio" id="district" name="sport" value="2" style="margin-left:5px;">
+                                        <label for="State">,State</label><input type="radio" id="state" name="sport" value="3" style="margin-left:5px;">
+                                        <label for="National">,National</label><input type="radio" id="national" name="sport" value="4" style="margin-left:5px;">
+                                        <label for="InterNational">,InterNational</label><input type="radio" id="interNational" name="sport" value="5" style="margin-left:5px;">)
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>19.</p>
+                                </td>
+                                <td colspan="6" style="vertical-align: top;">
+                                    <div>
+                                        <!--Father's Educational Qualifications (Illiterate-1, High School-2, Intermediate-3,Graduate-4, Postgraduate-5)-->
+                                        Father's Educational Qualifications (
+                                        <label for="Illiterate">Illiterate</label><input type="radio" id="fatilliterate" name="fatherEducation" value="1" style="margin-left:5px;">
+                                        <label for="HighSchool">,High School</label><input type="radio" id="fathighSchool" name="fatherEducation" value="2" style="margin-left:5px;">
+                                        <label for="Intermediate">,Intermediate</label><input type="radio" id="fatintermediate" name="fatherEducation" value="3" style="margin-left:5px;">
+                                        <label for="Graduate">,Graduate</label><input type="radio" id="fatgraduate" name="fatherEducation" value="4" style="margin-left:5px;">
+                                        <label for="Postgraduate">,Postgraduate</label><input type="radio" id="fatpostGraduate" name="fatherEducation" value="5" style="margin-left:5px;"> )
+                                    </div>
+                                    <br />
+                                    <div>
+                                        Employment/Profession ( <label for="Govt. Service">Govt. Service</label><input type="radio" id="fatGovtService" name="fatherProfession" value="1" style="margin-left:5px;">
+                                        <label for="Pvt. Service">,Pvt. Service</label><input type="radio" id="fatPvtService" name="fatherProfession" value="2" style="margin-left:5px;">
+                                        <label for="Business">,Business</label><input type="radio" id="fatBussiness" name="fatherProfession" value="3" style="margin-left:5px;">
+                                        <label for="Agriculture">,Agriculture</label><input type="radio" id="fatAgriculture" name="fatherProfession" value="4" style="margin-left:5px;">
+                                        <label for="Teaching">,Teaching</label><input type="radio" id="fatTeaching" name="fatherProfession" value="5" style="margin-left:5px;">
+                                        <label for="Orther">,Orther</label><input type="radio" id="fatOrther" name="fatherProfession" value="6" style="margin-left:5px;">)
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>20.</p>
+                                </td>
+                                <td colspan="6" style="vertical-align: top;">
+                                    <div>
+                                        Mother's Educational Qualifications (
+                                        <label for="Illiterate">Illiterate</label><input type="radio" id="motherilliterate" name="motherEducation" value="1" style="margin-left:5px;">
+                                        <label for="HighSchool">,High School</label><input type="radio" id="motherhighSchool" name="motherEducation" value="2" style="margin-left:5px;">
+                                        <label for="Intermediate">,Intermediate</label><input type="radio" id="motherintermediate" name="motherEducation" value="3" style="margin-left:5px;">
+                                        <label for="Graduate">,Graduate</label><input type="radio" id="mothergraduate" name="motherEducation" value="4" style="margin-left:5px;">
+                                        <label for="Postgraduate">,Postgraduate</label><input type="radio" id="motherpostGraduate" name="motherEducation" value="5" style="margin-left:5px;"> )
+                                    </div>
+                                    <br />
+                                    <div>
+                                        Employment/Profession ( <label for="Govt. Service">Govt. Service</label><input type="radio" id="motherGovtService" name="MotherProfession" value="1" style="margin-left:5px;">
+                                        <label for="Pvt. Service">,Pvt. Service</label><input type="radio" id="motherPvtService" name="MotherProfession" value="2" style="margin-left:5px;">
+                                        <label for="Business">,Business</label><input type="radio" id="motherBussiness" name="MotherProfession" value="3" style="margin-left:5px;">
+                                        <label for="Agriculture">,Agriculture</label><input type="radio" id="motherAgriculture" name="MotherProfession" value="4" style="margin-left:5px;">
+                                        <label for="Teaching">,Teaching</label><input type="radio" id="motherTeaching" name="MotherProfession" value="5" style="margin-left:5px;">
+                                        <label for="Orther">,Orther</label><input type="radio" id="motherOrther" name="MotherProfession" value="6" style="margin-left:5px;">)
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 3%; vertical-align: top;">
+                                        <p>21.</p>
+                                    </td>
+                                    <td colspan="5" style=" vertical-align: top;" ">
+                                        <div style="display:flex; gap:10px;">
+                                            <div class="pincode">
+                                                Total Monthly Income:  &nbsp; &nbsp;
+                                                1.  Mother Rs <span style="width: 185px; border-bottom: 1px dashed black; display: inline-block;" id="motherIncome"></span>
+
+                                            </div>
+                                            <div class="pincode">
+                                                2.  Father Rs <span style="width: 230px; border-bottom: 1px dashed black; display: inline-block;" id="fatherIncome"></span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>22.</p>
+                                </td>
+                                <td colspan="6" style="vertical-align: top;">
+                                    <div>
+                                        Total Members in Family    <span style="width: 610px; border-bottom: 1px dashed black; display: inline-block;" id="totalMember"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p>23.</p>
+                                </td>
+                                <td colspan="6" style="vertical-align: top;">
+                                    <div>
+                                        Who is to be informed in case of emergency: Name and Address.   <span style="border-bottom: 1px dashed black; display: inline-block;" id="emerName"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="5">
+                                    <div style="display:flex; gap:5px;">
+                                        <div class="pincode" style="width:100%;">
+                                            District  <span style="width:190px; border-bottom: 1px dashed black; display: inline-block;" id="emerDistrict"></span>
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Pin Code  <span style="width: 190px; border-bottom: 1px dashed black; display: inline-block;" id="emerpincode"></span>
+                                        </div>
+                                        <div class="pincode" style="width:100%;">
+                                            Tel. No.  <span style="width: 150px; border-bottom: 1px dashed black; display: inline-block;" id="emertelNo"></span>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <!--  <tr>
+                <td colspan="6" style="padding-top: 8px;">
+                    <table style="width: 100%;">
+                        <tr>
+                            <td style="width: 3%; vertical-align: top;">
+                                <p></p>
+                            </td>
+                            <td colspan="5">
+                                <div style="display:flex; gap:5px;">
+                                    <div class="pincode" style="width:100%;">
+                                        District<span style="width:190px; border-bottom: 1px dashed black; display: inline-block;" id="emerDistrict"></span>
+                                    </div>
+                                    <div class="pincode" style="width:100%;">
+                                        Pin Code<span style="width: 190px; border-bottom: 1px dashed black; display: inline-block;" id="emerpincode"></span>
+                                    </div>
+                                    <div class="pincode" style="width:100%;">
+                                        Tel. No.<span style="width: 150px; border-bottom: 1px dashed black; display: inline-block;" id="emertelNo"></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>-->
+                <!-- <tr>
+                    <td style="width: 3%; vertical-align: top;">
+                        <p></p>
+                    </td>
+                    <td>
+                        <div class="pincode">
+                            District<span style="width:auto; border-bottom: 1px dashed black; display: inline-block;" id="emerDistrict"></span>
+                        </div>
+                    </td>
+                    <td colspan="2">
+                        <div class="pincode">
+                            Pin Code<span style="width: 60px; border-bottom: 1px dashed black; display: inline-block;" id="emerpincode"></span>
+                        </div>
+                    </td>
+                    <td colspan="2">
+                        <div class="pincode">
+                            Tel. No.<span style="width: 60px; border-bottom: 1px dashed black; display: inline-block;" id="emertelNo"></span>
+                        </div>
+                    </td>
+                </tr>-->
+
+                <tr>
+                    <td colspan="6" style="padding-top: 40px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td colspan="3">
+                                    <div class="pincode" style="font-weight: 700;">
+                                        Dated<span style="width: 60px; border-bottom: 1px dashed black; display: inline-block;" id=""></span>
+                                    </div>
+                                </td>
+                                <td colspan="3">
+                                    <div class="pincode" style="text-align: right; font-weight: 700;" id="viewfileSign">
+                                        Signature of the Student
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="6" style="padding-top: 10px; text-align: center;">
+                        <div class="Particulars">
+                            <h5>Particulars of Registration</h5>
+                            <h6>(To be filled in by the Office of the Faculty / Department)</h6>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+
+                            <tr>
+                                <td colspan="3">
+                                    <div>
+                                        Programme of Study<span style="width: 260px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                    </div>
+                                </td>
+                                <td colspan="3">
+                                    <div>
+                                        Date of Admission<span style="width: 260px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="6">
+                                    <div class="" style="padding-top: 5px;">
+                                        Certified that the entries given above have been verified from
+                                        the original documents submitted by the Student
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 30px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td colspan="3">
+                                    <div class="pincode" style="font-weight: 600;">
+                                        Head of the Department
+                                    </div>
+                                </td>
+                                <td colspan="3">
+                                    <div class="pincode" style="text-align: right; font-weight: 600;">
+                                        Dean of Faculty
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 30px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td colspan="3">
+                                    <div class="pincode" style="font-weight: 700;">
+                                        Dated<span style="width: 60px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                    </div>
+                                </td>
+                                <td colspan="3">
+                                    <div class="pincode" style="text-align: right; font-weight: 700;">
+                                        Rubber Stamp
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 10px; padding-bottom: 10px;">
+                        <table>
+                            <tr>
+                                <td style="width: 8%;vertical-align: text-top;">
+                                    <p>24.</p>
+                                </td>
+                                <td colspan="5" style="vertical-align: top;">Qualifications acquired during stay in Jamia Hamdard</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        <table class="table table-bordered" id="dtqualificationList">
+                            <thead>
+                                <tr>
+                                    <th class="td_srno">S.No.</th>
+                                    <td class="jamiaQualification">Qualification</td>
+                                    <td class="jamiaYear">Year</td>
+                                    <td class="jamiaRollNo">Roll No</td>
+                                    <td class="jamiaResult">Result</td>
+                                    <td class="jamiaSignature">Assistant's Signature</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 3%; vertical-align: text-top;">
+                                        <p>25.</p>
+                                    </td>
+                                    <td colspan="5" style="vertical-align: top;">
+                                        <div>
+                                            Date of leaving<span style="width: 650px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 3%; vertical-align: text-top;">
+                                        <p>26.</p>
+                                    </td>
+                                    <td colspan="">
+                                        <div>
+                                            Migration Certificate No.<span style="width: 120px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                        </div>
+                                    </td>
+                                    <td colspan="">
+                                        <div>
+                                            Date<span style="width: 120px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                        </div>
+                                    </td>
+                                    <td colspan="">
+                                        <div>
+                                            Issued for joining the<span style="width: 120px; border-bottom: 1px dashed black; display: inline-block;"></span>University
+                                            / Institution
+
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="6" style="padding-top: 10px; padding-bottom: 15px;">
+                                        <table style="width: 100%;">
+                                            <tbody>
+                                                <tr>
+                                                    <td style="width: 3%; vertical-align: top;">
+                                                        <p>27.</p>
+                                                    </td>
+                                                    <td colspan="5" style="vertical-align: top;">
+                                                        <div>
+                                                            Remarks<span style="width: 730px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr style="border-top: 1px solid;">
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td>
+                                    <div class="officeuseonly" style="text-align: center;">(FOR OFFICE USE ONLY)</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: text-top;">
+                                    <p>28.</p>
+                                </td>
+                                <td colspan="" style="vertical-align: text-top;">
+                                    <div>
+                                        Enrolment No<span style="width: 160px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                    </div>
+                                </td>
+                                <td colspan="" style="vertical-align: text-top;">
+                                    <div>
+                                        Date<span style="width: 160px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: text-top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="5" style="vertical-align: text-top;" ">
+                                    <div class="pincode">
+                                        <strong>Application checked in all respects.</strong>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 30px; padding-bottom: 10px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: text-top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="" style="vertical-align: text-top;">
+                                    <div class="pincode">
+                                        <strong>Dealing Assistant</strong>
+                                    </div>
+                                </td>
+                                <td colspan="" style="vertical-align: text-top;">
+                                    <div class="pincode">
+                                        <strong>Section Officer</strong>
+                                    </div>
+                                </td>
+                                <td colspan="" style="vertical-align: text-top;">
+                                    <div class="pincode">
+                                        <strong>Asstt. Registrar</strong>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr style="border-top: 1px solid;">
+                    <td colspan="6" style="padding-top: 10px; padding-bottom: 10px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: text-top;">
+                                    <p>29</p>
+                                </td>
+                                <td colspan="" style="vertical-align: top;">
+                                    <div class="pincode">
+                                        <strong>
+                                            For candidates taking admission again in Jamia Hamdard in a new Programme
+                                            after issue of Migration
+                                            Certificate.
+                                        </strong>
+                                    </div>
+                                </td>
+
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="padding-top: 8px;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: text-top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="" style="vertical-align: top;">
+                                    <div class="pincode">
+                                        <strong>Revived on</strong><span style="width: 160px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="line-height: 20;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: text-top;">
+                                    <p></p>
+                                </td>
+                                <td colspan="">
+                                    <div class="pincode">
+                                        <strong>Dealing Assistant</strong>
+                                    </div>
+                                </td>
+                                <td colspan="">
+                                    <div class="pincode" style="text-align: center;">
+                                        <strong>Section Officer</strong>
+                                    </div>
+                                </td>
+                                <td colspan="">
+                                    <div class="pincode" style="text-align: end;">
+                                        <strong>Asstt. Registrar</strong>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <!--(08-01-2024)-->
+        <script type="text/javascript">
+            $(document).ready(function () {
+                var url_string = window.location.href;
+                var url = new URL(url_string);
+                var id = url.searchParams.get("id");
+                showpersonalDetailJamia(id);
+                $(".setDefaultCursor").off("mouseover");
+            });
+        </script>
+        <script type="text/javascript">
+            function printDiv(divName) {
+                $("#btnPrint").hide();
+                var printContents = document.getElementById(divName).innerHTML;
+                //alert(printContents);
+                var originalContents = document.body.innerHTML;
+                document.body.innerHTML = printContents;
+                window.print();
+                document.body.innerHTML = originalContents;
+                $("#btnPrint").show();
+            }
+
+
+
+            document.getElementById("btnPrint").addEventListener("click", function () {
+                alert()
+                var printContent = document.getElementById('printMe').innerHTML;
+                //var printDiv = document.getElementById('divToPrint').innerHTML;
+                //var printHidden = document.getElementById('hiddenDivToPrint').innerHTML;
+                var allContent = document.body.innerHTML;
+                document.body.innerHTML = printContent ;
+                window.print();
+                document.body.innerHTML = allContent;
+            });
+        </script>
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/studentDetails1.js"></script>
+        <!-- ........end........ -->
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,247 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fee Receive</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+ 
+</head>
+<style>
+    .inpt-wid {
+        width: 100%;
+    }
+</style>
+<body>
+    <div id="header"></div>
+    <main id="page-content-wrapper" role="main">
+        <form id="frmFeeReceive">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9 title">
+                        Fee Receive
+                        <div class="title-border"></div>
+                    </div>
+                </div>
+            </div><!---End of row-->
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-2">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Student Code / Name <span style="color: red">*</span> </span>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="inpt-wid">
+                            <input type="text" class="col-md-12 inputFeild" id="txtStudentCodeName" placeholder="Search Student Code No or Name" required="" onchange="getAutoCompleteList()" />
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <button type="button" onclick="getStudentDetails()" class="btn btn-success btn-sm" id="btnSearch">Search</button>
+
+                    </div>
+                </div>
+                </div>
+        </form>
+        <form id="frmFeeReceive1">
+            <div id="divInfo" style="display:none;">
+                <div class="row">
+                    <div class="col-md-12" style="margin-top: 1.5rem">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Name</span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtName" readonly="readonly" />
+                        </div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Student Code</span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtStudentCode" readonly="readonly" />
+                        </div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course</span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtCourse" readonly="readonly" />
+                        </div>
+                        <div class="col-md-1"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="margin-top: -1rem;">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Fee Receive Type</span>
+                            <select id="ddlFeeReceiveType" class="col-md-12 inputFeild" onchange="getTotalFeeAmount()" required="required"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Session</span>
+                            <select id="ddlSession" class="col-md-12 inputFeild" onchange="getTotalFeeAmount()" required="required"></select>
+                        </div>
+                        <div id="divFeeType" style="display:none;">
+                            <div class="col-md-3">
+                                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Fee Type</span>
+                                <select id="ddlFeeType" class="col-md-12 inputFeild" onchange="getPaidAmount()" required="required"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-1"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="margin-top: -1rem;">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Total Fee Amount In : (<label id="lblTotalFeeAmount" style="color:red;"></label>)</span>
+                            <input type="text" class="col-md-12 inputFeild" value="0" id="txtTotalFeeAmount" readonly="readonly" />
+                        </div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Discount</span>
+                            <input type="number" value="0" onchange="getBalanceAmount()" class="col-md-12 inputFeild" id="txtDiscount" />
+                        </div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Paid Amount</span>
+                            <input type="number" value="0" onchange="getBalanceAmount()" class="col-md-12 inputFeild" id="txtPaidAmount" />
+                        </div>
+
+                        <div class="col-md-1"></div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="margin-top: -1rem;">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Balance Amount</span>
+                            <input type="number" value="0" class="col-md-12 inputFeild" id="txtBalanceAmount" readonly="readonly" />
+                        </div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Payment Date</span>
+                            <input type="date" class="col-md-12 inputFeild" id="txtPaymentDate" />
+                        </div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Payment Mode</span>
+                            <select id="ddlPaymentMode" class="col-md-12 inputFeild" onchange="showHideDiv()" required="required">
+                                <option value="0">Cash</option>
+                                <option value="1">Cheque</option>
+                                <option value="2">NEFT</option>
+                                <option value="3">RTGS</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div id="divPaymentMode" style="display:none">
+                    <div class="row">
+                        <div class="col-md-12" style="margin-top: -1rem;">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-3">
+                                <span id="chequeNo" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Cheque No</span>
+                                <input type="number" class="col-md-12 inputFeild" id="txtChequeNo" required="required" />
+                            </div>
+                            <div class="col-md-3">
+                                <span id="chequeName" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Cheque Name</span>
+                                <input type="text" class="col-md-12 inputFeild" id="txtChequeName" required="required" />
+                            </div>
+                            <div class="col-md-3">
+                                <span id="chequeDate" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Cheque Date</span>
+                                <input type="date" class="col-md-12 inputFeild" id="txtChequeDate" required="required" />
+                            </div>
+                            <div class="col-md-1"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="margin-top: -1rem;">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-3">
+                                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Bank Name</span>
+                                <input type="text" class="col-md-12 inputFeild" id="txtBankName" required="required" />
+                            </div>
+                            <div class="col-md-3">
+                                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Branch Name</span>
+                                <input type="text" class="col-md-12 inputFeild" id="txtBranchName" required="required" />
+                            </div>
+                            <div class="col-md-4"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="margin-top: -1rem;">
+                        <div class="col-md-5"></div>
+                        <div class="col-md-3">
+                            <button type="button" onclick="submitFee()" class="btn btn-success btn-sm" id="btnReceiveFee" style="margin-top: 2rem;">Submit</button>
+                            <button type="button" onclick="clearAllControls(clearControls())" class="btn btn-warning btn-sm" style="margin-top: 2rem;">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12" style="top: 1rem;">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9">
+                        <hr style="margin-top: 0.5rem;" />
+                        <div class="table-responsive" style="margin-top: 2px;">
+                            <table id="dtFeeReceiveList" class="table table-bordered table-striped table-hover">
+                                <thead>
+                                    <tr class="info">
+                                        <td class="td_Sno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Name" onclick="sortData(1)">Name<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_EnrollmentNo" onclick="sortData(2)">Enrollment No<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Code" onclick="sortData(3)">Code<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Session" onclick="sortData(4)">Session<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_PaymentDate" onclick="sortData(5)">Payment Date<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_ReceiveType" onclick="sortData(6)">Receive Type<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_TotalAmount" onclick="sortData(7)">Total Amount<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Discount" onclick="sortData(8)">Discount<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Ledger" onclick="sortData(9)">Ledger<i class="fa fa-fw fa-sort"></i></td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+            </div>
+
+            <div id="modalStuentFeeList" class="modal" style="max-width: 113rem; position: relative; left: 5rem;">
+                <p style="font-weight: bold; text-align: center; font-size: medium;">STUDENT FEE DETAILS</p>
+                <div class="table-responsive">
+                    <table id="dtStudentFeeList" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="info">
+                                <td class="td_InstallmentNo">Installment No</td>
+                                <td class="td_DueDate">Due Date</td>
+                                <td class="td_PaymentDate">Payment Date</td>
+                                <td class="td_FeeAmount">Fee Amount</td>
+                                <td class="td_PenaltyAmount">Penalty Amount</td>
+                                <td class="td_Discount">Discount</td>
+                                <td class="td_PaidAmount">Paid Amount</td>
+                                <td class="td_ReceiptNo">Receipt No</td>
+                                <td class="td_PaymentMode">Payment Mode</td>
+                                <!--<td class="td_PaymentStatus">Payment Status</td>-->
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <a href="#" rel="modal:close" class="btn btn-danger btn-xs" style="margin-top:-2rem;">Close</a>
+            </div>
+        </form>
+    </main>
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/FeeReceive.js"></script>
+
+</body>
+</html>

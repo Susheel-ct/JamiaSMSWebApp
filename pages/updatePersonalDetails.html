@@ -1,0 +1,1253 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../javascript/updatePersonalDetails.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <form id="frmStudentMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-6 title mainh">
+                    PERSONAL DETAILS
+                </div>
+                <div class="col-md-6">
+                    <div class="styud title">
+                        <h3>Student ID : <span id="stuId"></span></h3>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec stufield">
+                        <div class="col-md-3">
+                            <strong>First Name<span style="color: red">*</span></strong>
+                            <input type="text" class="col-md-12 inputFeild" required placeholder="first name" id="fname" style="text-transform: uppercase;" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Middle Name</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="middle name" id="mname" style="text-transform: uppercase;" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Last Name</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="last name" id="lname" style="text-transform: uppercase;" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Date of Birth</strong>
+                            <input type="date" class="col-md-12 inputFeild" id="dob" onchange="checkDate()" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Gender<span style="color: red">*</span></strong>
+                            <select required id="ddlGender" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Marital Status</strong>
+                            <select required id="ddlMaritalStatus" class="col-md-12 inputFeild" onchange="toggleSpouseNameField();">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Married">Married</option>
+                                <option value="UnMarried">UnMarried</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 w12" id="spouseContainer">
+                            <strong>Name of Spouse</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Name of Spouse" id="spouseName" />
+                        </div>
+
+                        <div id="divSemester">
+                            <div class="col-md-3 w12">
+                                <strong>Domicile</strong>
+                                <input type="text" class="col-md-12 inputFeild" placeholder="city name" id="domicile" />
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 w12">
+                            <strong>Father Name</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="father name" id="fatherName" />
+                        </div>
+
+                        <div class="col-md-3 w12">
+                            <strong>Mother Name</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="mother name" id="motherName" />
+                        </div>
+
+                        <div class="col-md-3 w12">
+                            <strong>Mother's Income</strong>
+                            <input type="number" class="col-md-12 inputFeild" id="motherIncome" placeholder="Per annum" />
+                        </div>
+
+                        <div class="col-md-3 w12">
+                            <strong>Father's Income</strong>
+                            <input type="number" class="col-md-12 inputFeild" id="fatherIncome" placeholder="Per annum" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Total Members in Family</strong>
+                            <input type="number" class="col-md-12 inputFeild" id="familyMembers" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Birth State</strong>
+                            <select id="birthState" class="col-md-12 inputFeild" onchange="getCityList()"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Birth City</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="city name" id="birthCity" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Place of Birth</strong>
+                            <select id="ddAreaBirth" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Rural">Rural</option>
+                                <option value="Urban">Urban</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Nationality</strong>
+                            <select id="nationality" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Preferred Language</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="preLanguage" placeholder="language" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Religion</strong>
+                            <select id="ddlReligion" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Islam">Islam</option>
+                                <option value="Hinduism">Hinduism</option>
+                                <option value="Christianity">Christianity</option>
+                                <option value="Sikhism">Sikhism</option>
+                                <option value="Jainism">Jainism</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Category</strong>
+                            <select id="ddlCategory" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Blood Group</strong>
+                            <select id="bloodGroup" class="col-md-12 inputFeild">
+                                <option value="">- Select -</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Eye Colour</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="eye colour" id="eyeColor" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Identification mark</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="identity mark" id="identityMark" />
+                        </div>
+                        <!--..... 06-01-2025 ......-->
+                        <div class="col-md-3">
+                            <span>Medical Conditions/Allergies</span>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Medical Conditions/Allergies" id="medicalCondition" />
+                        </div>
+                        <div class="col-md-3">
+                            <span>Dietary Restrictions</span>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Dietary Restrictions" id="dietaryRestrictions" />
+                        </div>
+                        <div class="col-md-3">
+                            <span>Socio-economic Background</span>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Socio-economic Background" id="socioEconomicBackground" />
+                        </div>
+                        <!--..... 06-01-2025 ......-->
+
+                        <div class="col-md-3">
+                            <strong>Hobbies</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Hobbies" id="hobbies" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Talent's</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Talent's" id="talents" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Aadhar Number</strong>
+                            <!--<input type="number" class="col-md-12 inputFeild" placeholder="adhar number" id="adharNumber" />-->
+                            <input type="number" class="col-md-12 inputFeild" placeholder="adhar number" id="adharNumber" min="0" onKeyPress="if(this.value.length==12) return false;" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Punching Id</strong>
+                            <input type="number" class="col-md-12 inputFeild" placeholder="Punching Id" id="txtPunchingId" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Abc Id</strong>
+                            <input type="number" class="col-md-12 inputFeild" id="abcId" placeholder="Abc Id" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>College<span style="color: red">*</span></strong>
+                            <select required id="ddlCollege" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Batch<span style="color: red">*</span></strong>
+                            <select required id="ddlBatch" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Session<span style="color: red">*</span> </strong>
+                            <select required id="session" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Course<span style="color: red">*</span></strong>
+                            <select required id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList();getcourseType();"></select>
+                        </div>
+
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color: red">*</span> </strong>
+                                <select required id="ddlSemester" class="col-md-12 inputFeild"></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Admission Date</strong>
+                            <input type="date" class="col-md-12 inputFeild" placeholder="last name" id="admissionDate" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Session Start Date</strong>
+                            <input type="date" class="col-md-12 inputFeild" placeholder="last name" id="sessStartDate" />
+                        </div>
+
+
+                        <div class="col-md-3 hos-in">
+                            <div class="hos"> <strong>Is Hostel</strong><span><input class="col-md-12" type="checkbox" id="isHostel" /></span></div>
+                            <div class="hos"><strong>Is Lateral Entry</strong><span><input class="col-md-12" type="checkbox" id="islateralErtry" /></span></div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Place of Education at 10+2 level</strong>
+                            <select id="ddlEducationArea" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Rural">Rural</option>
+                                <option value="Urban">Urban</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Medium of Instruction at 10+2 level</strong>
+                            <select id="ddlEducationMedium" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="English">English</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Urdu">Urdu</option>
+                                <option value="Orther">Orther</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Are you a Sport person? Choose the level represented</strong>
+                            <select id="ddlsport" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="University">University</option>
+                                <option value="District">District</option>
+                                <option value="State">State</option>
+                                <option value="National">National</option>
+                                <option value="InterNational">InterNational</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-md-12 title mainh">  CONTACT DETAILS </div>
+
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Mobile Number</strong>
+                            <!--<input type="number" class="col-md-12 inputFeild" id="mobileNo" placeholder="0123456789" />-->
+                            <input type="tel" class="col-md-12 inputField" id="mobileNo" placeholder="0123456789" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" required />
+
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Alternate Mobile No</strong>
+                            <!--<input type="number" class="col-md-12 inputFeild" id="alterMobileNo" placeholder="9876543210" />-->
+                            <input type="tel" class="col-md-12 inputField" id="alterMobileNo" placeholder="0123456789" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" required />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>E-mail</strong>
+                            <input type="email" class="col-md-12 inputFeild" placeholder="abcd@email.com" id="email" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7 title mainh">  Emergency Contact Detail </div>
+
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Name</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Name" id="emergName" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Address</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Address" id="emerAddress" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>District</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="District" id="emerDistrict" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Pin Code</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Pin Code" id="emerzipCode" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Telephone No</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Telephone No" id="emermobileNumber" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-7 title mainh">  PARENTAL DETAILS</div>
+
+                <div class="col-md-12">
+                    <div class="fieldsec">
+
+                        <div class="col-md-3">
+                            <strong>Father's Educational Qualifications</strong>
+                            <select id="ddFtaherEduQualification" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Illiterate">Illiterate</option>
+                                <option value="High School">High School</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Graduate">Graduate</option>
+                                <option value="Post Graduate">Post Graduate</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Father's Emploment/Profession</strong>
+                            <select id="ddlFatherEmployement" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Govt. Service">Govt. Service</option>
+                                <option value="Pvt.Service">Pvt.Service</option>
+                                <option value="Bussiness">Bussiness</option>
+                                <option value="Agriculture">Agriculture</option>
+                                <option value="Teaching">Teaching</option>
+                                <option value="Orther">Orther</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Mother's Educational Qualifications</strong>
+                            <select id="ddMotherEduQualification" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Illiterate">Illiterate</option>
+                                <option value="High School">High School</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Graduate">Graduate</option>
+                                <option value="Post Graduate">Post Graduate</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Mother's Emploment/Profession</strong>
+                            <select id="ddlMotherEmploment" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                                <option value="Govt. Service">Govt. Service</option>
+                                <option value="Pvt.Service">Pvt.Service</option>
+                                <option value="Bussiness">Bussiness</option>
+                                <option value="Agriculture">Agriculture</option>
+                                <option value="Teaching">Teaching</option>
+                                <option value="Orther">Orther</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+                <!--.......Jamia Hamdard (03-06-2024)........-->
+
+                <div class="col-md-12 title mainh"> Qualification acquired during stay in Jamia Hamdard</div>
+                <div class="col-md-12">
+                    <div class="table-responsive" style="max-height:50rem;">
+                        <table id="dtqualificationList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="jamiaQualification">Qualification</td>
+                                    <td class="jamiaYear">Year</td>
+                                    <td class="jamiaRollNo">Roll No</td>
+                                    <td class="jamiaResult">Result</td>
+                                    <td class="jamiaSignature">Assistant's Signature</td>
+                                    <td class="jamiaAction">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12" style="margin-top: 10px">
+                    <form id="frmqualificationInfo">
+                        <div class="fieldsec">
+                            <div class="col-md-2">
+                                <strong>Qualification</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtjamiaqualification" placeholder="Qualification" />
+                            </div>
+                            <div class="col-md-1">
+                                <strong>Year</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtjamiayear" maxlength="5" placeholder="2001" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Roll No</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtjamiaRollNo" placeholder="Roll No" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Result</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtjamiaResult" placeholder="Result" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Signature</strong>
+                                <input type="file" class="col-md-12 inputFeild" id="jamiafileSign" />
+                            </div>
+                            <div class="col-md-1 btn1">
+                                <button type="button" class="btn btnadd1" onclick="addqualification()">ADD</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="dtqualification" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_jamiaQualification">Qualification</td>
+                                        <td class="td_jamiaYear">Year</td>
+                                        <td class="td_jamiaRollNo">Roll No</td>
+                                        <td class="td_jamiaResult">Result</td>
+                                        <td class="td_jamiaSignature">Assistant's Signature</td>
+                                        <td class="td_jamiaAction">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="col-md-12 title mainh"> CORRESPONDENCE ADDRESS </div>
+
+                <div id="correspondenceAddress">
+                    <div class="col-md-12">
+                        <div class="fieldsec">
+                            <div class="col-md-3">
+                                <strong>Address</strong>
+                                <input type="text" class="col-md-12 inputFeild" placeholder="address" id="coresAddress" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Zip Code</strong>
+                                <input type="text" class="col-md-12 inputFeild" placeholder="zip code" id="zipCode" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Country</strong>
+                                <select id="coresCountry" class="col-md-12 inputFeild" onchange="getCorrespondenceStateList()"></select>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>State</strong>
+                                <select id="coresState" class="col-md-12 inputFeild" onchange="getCorrespondenceCityList()"></select>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>City</strong>
+                                <select id="coresCity" class="col-md-12 inputFeild"></select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-md-12 title mainh">
+                    PERMANENT ADDRESS   &nbsp;&nbsp;&nbsp;  <span style="font-size:12px !important;color:black"><input type="checkbox" id="checkbox">&nbsp;Same as correspondence address</span>	&nbsp;&nbsp;&nbsp;  <span style="font-size:12px !important;color:black"><input type="checkbox" id="checkbox1">&nbsp;Same as permanent address</span>
+                </div>
+
+                <div id="permanentAddress">
+                    <div class="col-md-12">
+                        <div class="fieldsec">
+                            <div class="col-md-3">
+                                <strong>Address</strong>
+                                <input type="text" class="col-md-12 inputFeild" placeholder="address" id="permaAddress" />
+                            </div>
+                            <div class="col-md-1">
+                                <strong>Zip Code</strong>
+                                <input type="text" class="col-md-12 inputFeild" placeholder="zip code" id="permazipCode" />
+                            </div>
+
+                            <div class="col-md-2">
+                                <strong>Country</strong>
+                                <select id="permaCountry" class="col-md-12 inputFeild" onchange="getPermanentStateList()"></select>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>State</strong>
+                                <select id="permaState" class="col-md-12 inputFeild" onchange="getPermanentCityList()"></select>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>City</strong>
+                                <select id="permaCity" class="col-md-12 inputFeild"></select>
+                            </div>
+
+                            <div class="col-md-2">
+                                <strong>Tehsil</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="permatehsil" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--  Examination passed prior to Admission in Jamia Hamdard (start Here)-->
+                <div class="col-md-12 title mainh">
+                    Examination passed prior to Admission in Jamia Hamdard
+                    <input type="radio" id="option1" name="option" value="show" onchange="toggleTable(this)">
+                    <label for="option1">Yes</label>
+                    <input type="radio" id="option2" name="option" value="hide" onchange="toggleTable(this)">
+                    <label for="option2">No</label><br>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="fieldsec" id="myExamination">
+                        <div class="col-md-3">
+                            <strong>Institution</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Institution" id="examInstitution" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Year</strong>
+                            <input type="number" class="col-md-12 inputFeild" placeholder="Year" id="exemYear" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Roll No</strong>
+                            <input type="text" class="col-md-12 inputFeild" placeholder="Roll No" id="exemRollNo" />
+                        </div>
+                        <div class="col-md-1">
+                            <strong>Max marks</strong>
+                            <input type="number" class="col-md-12 inputFeild" placeholder="Telephone No" id="exemMaxMarks" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Obtained Mark</strong>
+                            <input type="number" class="col-md-12 inputFeild" placeholder="Obtained Mark" id="exemObtained" />
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Percentage</strong>
+                            <input type="number" class="col-md-12 inputFeild" placeholder="Percentage" id="exemPercentage" />
+                        </div>
+                    </div>
+                </div>
+
+                <!--  Examination passed prior to Admission in Jamia Hamdard (end Here)-->
+                <div class="col-md-12"> <hr></div>
+
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-1">
+                            <strong>Photo</strong>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="file" class="col-md-12 inputFeild" id="filePhoto" onchange="validatePhoto()" />
+                            <p class="showp" id="viewfilePhoto"></p>
+                        </div>
+                        <div class="col-md-1">
+                            <strong>Signature</strong>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="file" class="col-md-12 inputFeild" id="fileSign" onchange="validateSign()" />
+                            <p class="showp" id="viewfileSign"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 title mainh"> EDUCATIONAL DETAILS </div>
+
+                <div class="col-md-12">
+                    <div class="table-responsive" style="max-height:50rem;">
+                        <table id="dtEducationalInfo" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_Degree">Previous Exam</td>
+                                    <td class="td_Board">Board</td>
+                                    <td class="td_Subject">Subject</td>
+                                    <td class="td_PassingYear">Year</td>
+                                    <td class="td_TotalPercentage">Total Percentage</td>
+                                    <td class="td_MinMarks">Min Marks</td>
+                                    <td class="td_MaxMarks">Max Marks</td>
+                                    <td class="td_Action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12" style="margin-bottom:10px;">
+                    <form id="frmEducationalInfo">
+                        <div class="fieldsec">
+                            <div class="col-md-2">
+                                <label for="forDegree">Previous Exam <span style="color: red">*</span></label>
+                                <input type="text" class="col-md-12 inputFeild" id="txtDegree" placeholder="Previous Exam" />
+                            </div>
+                            <div class="col-md-2">
+                                <label for="forBoard">Board <span style="color: red">*</span></label>
+                                <input type="text" class="col-md-12 inputFeild" id="txtBoard" placeholder="Board Name" />
+                            </div>
+                            <div class="col-md-2">
+                                <label for="forSubject">Subject<span style="color: red">*</span></label>
+                                <input type="text" class="col-md-12 inputFeild" id="txtSubject" placeholder="Subject" />
+                            </div>
+                            <div class="col-md-1">
+                                <label for="forPassingYear">Year<span style="color: red">*</span></label>
+                                <input type="number" class="col-md-12 inputFeild" id="txtPassingYear" placeholder="Year" />
+                            </div>
+                            <div class="col-md-1">
+                                <label for="forTotalPer">% <span style="color: red">*</span></label>
+                                <input type="text" class="col-md-12 inputFeild" id="txtTotPer" maxlength="5" placeholder="%" />
+                            </div>
+                            <div class="col-md-1">
+                                <label for="forMinMarks">Min.Marks <span style="color: red">*</span></label>
+                                <input type="number" class="col-md-12 inputFeild" id="txtMinMarks" maxlength="5" placeholder="Min Marks" />
+                            </div>
+                            <div class="col-md-1">
+                                <label for="forMaxMarks">Max.Marks <span style="color: red">*</span></label>
+                                <input type="number" class="col-md-12 inputFeild" id="txtMaxMarks" maxlength="5" placeholder="Max Marks" />
+                            </div>
+                            <div class="col-md-1 btnss btn1">
+                                <!--<label for="forAddButton">&nbsp;</label>-->
+                                <button type="button" class="btn btnadd1" onclick="addEducationalInfo()">Add</button>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="dtEducationalInfo1" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_Degree1">Previous Exam</td>
+                                        <td class="td_Board1">Board</td>
+                                        <td class="td_Subject1">Subject</td>
+                                        <td class="td_passingYear">Year</td>
+                                        <td class="td_TotalPercentage1">Total Percentage</td>
+                                        <td class="td_MinMarks1">Min Marks</td>
+                                        <td class="td_MaxMarks1">Max Marks</td>
+                                        <td class="td_Action1">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </form>
+                </div>
+
+                <!--.......Details of Subjects offered in the Qualification Examination (Start Here (15-01-2024))........-->
+                <div class="col-md-12 title mainh">
+                    <div class="ug">Details of Subjects offered in the Qualification Examination</div>
+                    <div class="pg" style="display:none;"> Details of M.D/M.S/Diploma passed ,is any :</div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="table-responsive" style="max-height:50rem;">
+                        <table id="dtPreEducationInfoList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_preexamination">Examination</td>
+                                    <td class="td_presubject">Subject</td>
+                                    <td class="td_premaxMarks">Max Marks</td>
+                                    <td class="td_preObtMarks">Obt Marks</td>
+                                    <td class="td_pretotPer">%</td>
+                                    <td class="td_preaction">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <form id="frmPreviousEducationInfo">
+                        <div class="fieldsec">
+                            <div class="col-md-2">
+                                <strong>Examination <span style="color: red">*</span></strong>
+                                <select id="txtexamination" class="col-md-12 inputFeild">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="High School">High School</option>
+                                    <option value="Inter">Inter</option>
+                                    <option value="Inter">M.D./M.S</option>
+                                    <option value="Diploma">Diploma</option>
+                                    <option value="Others">Others</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2 divinstitution" style="display:none;">
+                                <strong>Name of Institution</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtinstitutionPre" placeholder="Subject Name" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Subject</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtsubjectsPre" placeholder="Subject Name" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Maximum Marks</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtMaxMarksPre" maxlength="5" placeholder="Min Marks" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Obtained Marks</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtObtainedMarksPre" placeholder="Minimum Marks" />
+                            </div>
+
+                            <div class="col-md-2">
+                                <strong>% </strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtTotPerPre" maxlength="5" placeholder="Percentage" />
+                            </div>
+                            <div class="col-md-2 divadmission" style="display:none;">
+                                <strong>Year of Admission</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="txtadmissionPre" maxlength="5" placeholder="Percentage" />
+                            </div>
+                            <div class="col-md-2 divpassing" style="display:none;">
+                                <strong>Year of passing</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="txtpassingPre" maxlength="5" placeholder="Percentage" />
+                            </div>
+                            <div class="col-md-1 btnss btn1">
+                                <!--<label for="forBtnAdd">&nbsp;</label>-->
+                                <button type="button" class="btn btn-sm btnadd1" onclick="addPreviousEducationInfo()">ADD</button>
+                            </div>
+                        </div>
+
+                        <div class="" style="margin-top: 1rem">
+                            <div class="table-responsive">
+                                <table id="dtPreviousEducationInfoList" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <td class="td_examinationpre">Examination</td>
+                                            <td class="td_institutionpre">Institution Name</td>
+                                            <td class="td_subjectpre">Subject</td>
+                                            <td class="td_maxMarkspre">Max Marks</td>
+                                            <td class="td_ObtMarkspre">Obt Marks</td>
+                                            <td class="td_totPerpre">%</td>
+                                            <td class="td_admissionyearpre">Admission Year</td>
+                                            <td class="td_passingYearpre">Passing Year</td>
+                                            <td class="td_action">Action</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!--.......Details of MBBS EXAMINATION (Start Here (15-01-2024))........-->
+                <div class="col-md-12 title mainh"> Details of MBBS Examination :</div>
+                <div class="col-md-12">
+                    <div class="table-responsive" style="max-height:50rem;">
+                        <table id="dtMbbsInfoList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="mbbsins">Name of <br />institution</td>
+                                    <td class="mbbsuni">Affiliating <br />University</td>
+                                    <td class="mbbsjoining">Date of Joining <br />MBBS course</td>
+                                    <td class="mbbspassing">Date of Passing <br />MBBS course</td>
+                                    <td class="mbbsexam"> Professional <br />Examination</td>
+                                    <td class="mbbsmaxMark">Maximum</td>
+                                    <td class="mbbsObtMark">Obtained</td>
+                                    <td class="mbbsPer">Aggregate%</td>
+                                    <td class="mbbspassYear">Month & Year <br />of Passing</td>
+                                    <td class="mbbsact">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <form id="frmMBBSEducationInfo">
+                        <div class="fieldsec">
+                            <div class="col-md-2">
+                                <strong>Name of Institution</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="mbbinstitutionname" placeholder="Name of Institution" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Affialiating University</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="affialitingUniversity" placeholder="Affialiating University" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Date of Joining MBBS course</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="jngDate" placeholder="Eg:25-01-2023" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Date of Passing MBBS course </strong>
+                                <input type="text" class="col-md-12 inputFeild" id="psgDate" placeholder="Eg:25-01-2023" />
+                            </div>
+
+                            <div class="col-md-2">
+                                <strong>Professional Examination <span style="color: red">*</span></strong>
+                                <select required id="mbbsexamination" class="col-md-12 inputFeild">
+                                    <option value="" disabled selected>Select</option>
+                                    <option value="M.B.B.S 1st Professioanl">M.B.B.S 1st Professioanl</option>
+                                    <option value="M.B.B.S 2nd Professioanl">M.B.B.S 2nd Professioanl</option>
+                                    <option value="M.B.B.S 3rd Professioanl(Part-I)">M.B.B.S 3rd Professioanl(Part-I)</option>
+                                    <option value="M.B.B.S 1st Professioanl(Part-II)">M.B.B.S 1st Professioanl(Part-II)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Maximum Marks</strong>
+                                <input required type="number" class="col-md-12 inputFeild" id="mbbMaxMarks" placeholder="Max Marks" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Obtained Marks</strong>
+                                <input required type="number" class="col-md-12 inputFeild" id="mbbObtainedMarks" placeholder="Minimum Marks" />
+                            </div>
+                            <div class="col-md-1">
+                                <strong>% </strong>
+                                <input required type="text" class="col-md-12 inputFeild" id="mbbsTotPer" placeholder="Percentage" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Month & Year of Passing</strong>
+                                <input required type="number" class="col-md-12 inputFeild" id="mbbsyearofpassing" placeholder="Eg : 2019" />
+                            </div>
+                            <div class="col-md-1 btnss btn1">
+                                <!--<label for="forBtnAdd">&nbsp;</label>-->
+                                <button type="button" class="btn btn-sm btnadd1" onclick="addMBBSEducationInfo()">ADD</button>
+                            </div>
+                        </div>
+
+                        <div class="" style="margin-top: 1rem">
+                            <div class="table-responsive">
+                                <table id="dtmbbsEducationInfoList" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <td class="mbbs_examination">Examination</td>
+                                            <td class="mbbs_maxMarks">Max Marks</td>
+                                            <td class="mbbs_ObtMarks">Obt Marks</td>
+                                            <td class="mbbs_totPer">%</td>
+                                            <td class="mbbs_year">Year of Passing</td>
+                                            <td class="td_action">Action</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!--.......Details of MBBS EXAMINATION Examination (End Here (15-01-2024))........-->
+
+                <div class="col-md-12 title mainh"> GUARDIAN DETAILS</div>
+
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table id="dtGuardianInfo" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_relation">Relation</td>
+                                    <td class="td_name">Name</td>
+                                    <td class="td_occupation">Occupation</td>
+                                    <td class="td_yearOfExperience">Year of Experience </td>
+                                    <td class="td_mobile">Mobile</td>
+                                    <td class="td_email">E-mail</td>
+                                    <td class="td_income">Income</td>
+                                    <td class="td_localguardian">Is local Guardian</td>
+                                    <td class="td_photo">Photo</td>
+                                    <td class="td_sign">Sign</td>
+                                    <td class="td_relAction">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12" style="margin-top: 1rem;">
+                    <form id="frmRelationInfo">
+                        <div class="fieldsec">
+                            <div class="col-md-2">
+                                <strong>Relation <span style="color: red">*</span></strong>
+                                <select required id="relation" class="col-md-12 inputFeild">
+                                    <option value="">- Select -</option>
+                                    <option value="Spouse">Spouse</option>
+                                    <option value="Father">Father</option>
+                                    <option value="Mother">Mother</option>
+                                    <option value="Brother">Brother</option>
+                                    <option value="Sister">Sister</option>
+                                    <option value="Uncle">Uncle</option>
+                                    <option value="Aunt">Aunt</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Name <span style="color: red">*</span></strong>
+                                <input required type="text" class="col-md-12 inputFeild" id="relationName" placeholder="name" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Occupation</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="relationOccupation" placeholder="Occupation" />
+                            </div>
+                            <!--..... 06-01-2025 ......-->
+                            <div class="col-md-2">
+                                <strong >Year of Experience</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="yearOfExperience" placeholder="Year of Experience" min="0" />
+                            </div>
+                            <!--..... 06-01-2025 ......-->
+                            <div class="col-md-2">
+                                <strong>Income</strong>
+                                <input type="number" class="col-md-12 inputFeild" id="income" placeholder="Per annum" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Mobile </strong>
+                                <input type="number" class="col-md-12 inputFeild" id="relationMobile" placeholder="0123456789" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>E-mail</strong>
+                                <input type="email" class="col-md-12 inputFeild" id="relationEmail" placeholder="email@email.com" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>Is Local guardian</strong>
+                                <span><input class="col-md-12" id="localguardian" type="checkbox" style=" height: 20px;margin-top: 6px;margin-left: -100px;" /></span>
+                            </div>
+                            <div class="col-md-2 btnss btn1">
+                                <!--<label for="forBtnAdd">&nbsp;</label>-->
+                                <button type="button" class="btn btnadd1" onclick="addRelationInfo()">Add</button>
+                            </div>
+                            <div class="col-md-1" style="display:none">
+                                <span>Photo</span>
+                                photo
+                            </div>
+                            <div class="col-md-1" style="display:none">
+                                <strong>Sign</strong>
+                                sign
+                            </div>
+
+                        </div>
+
+                        <div class="" style="margin-top: 1rem">
+                            <div class="table-responsive">
+                                <table id="dtRelationInfoList" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <td class="td_relation">Relation</td>
+                                            <td class="td_name">Name</td>
+                                            <td class="td_occupation">Occupation</td>
+                                            <td class="td_yearOfExperience">Year of Experience </td> <!--06-01-2025-->
+                                            <td class="td_mobile">Mobile</td>
+                                            <td class="td_email">E-mail</td>
+                                            <td class="td_income">Income</td>
+                                            <td class="td_localguardian" style="display:none;">Is local Guardian</td>
+                                            <td class="td_isLocal">Is local Guardian</td>
+                                            <td class="td_photo">Photo</td>
+                                            <td class="td_sign">Sign</td>
+                                            <td class="td_relAction">Action</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <form id="frmMCIInfo">
+                    <div class="col-md-12 title mainh">Details of compulsory rotatory internship   </div>
+                    <div class="col-md-12" style="margin-top: 2rem;">
+                        <div class="table-responsive">
+                            <table id="dtMCIListAll" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_ins">Institution</td>
+                                        <td class="td_from">From</td>
+                                        <td class="td_to">To</td>
+                                        <td class="td_mci">Recognised by M.C.I or not</td>
+                                        <td class="td_action">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12" style="margin-bottom: 10px;">
+                        <div class="fieldsec">
+                            <div class="col-md-3">
+                                <strong>Institution</strong>
+                                <input required type="text" class="col-md-12 inputFeild" id="institution" placeholder="Institution Name" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>From</strong>
+                                <input required type="date" class="col-md-12 inputFeild" id="from" />
+                            </div>
+                            <div class="col-md-2">
+                                <strong>To</strong>
+                                <input required type="date" class="col-md-12 inputFeild" id="to" />
+                            </div>
+                            <div class="col-md-4">
+                                <strong>Whether hospital is recognised by M.C.I for internship</strong>
+                                <input required type="text" class="col-md-12 inputFeild" id="recognised" placeholder="" />
+                            </div>
+                            <div class="col-md-1 btnss btn1">
+                                <!--<label for="forBtnAdd">&nbsp;</label>-->
+                                <button type="button" class="btn btn-sm btnadd1" onclick="addMCIInfo()">ADD</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPULSORY ROTATORY INTERNSHIP -->
+                    <div class="col-md-12" style="margin-top: 1rem">
+                        <div class="table-responsive">
+                            <table id="dtMCIList" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_ins">Institution</td>
+                                        <td class="td_from">From</td>
+                                        <td class="td_to">To</td>
+                                        <td class="td_mci">Recognised by M.C.I or not</td>
+                                        <td class="td_action">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </form>
+
+                <div class="col-md-12 title mainh">Prizes and PERMANENT registration Details</div>
+
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-6">
+                            <strong>Details of any prizes or distinctions during MBBS Course </strong>
+                            <textarea type="text" class="col-md-12 inputFeild" id="prize" placeholder="type.." style="height:100px;"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="col-md-12">
+                                <strong>Name of Medical Council</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="council" placeholder="type.." />
+                            </div>
+                            <div class="col-md-12">
+                                <strong>Permanent Registration No.</strong>
+                                <input type="text" class="col-md-12 inputFeild" id="prn" placeholder="type.." />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 title mainh">Other Details/NEET Marks</div>
+
+                <div class="col-md-12">
+                    <div class="fieldsec stufield1">
+                        <div class="col-md-6">
+                            <strong>Present employment (if any)</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="presentEmp" placeholder="type.." />
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Have you ever taken a medication for any chronic,psychiatric/non psychiatric medical problem?</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="medication" placeholder="type.." />
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Have you ever done anything potentially life-threatening?</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="lifeThreatening" placeholder="type.." />
+                        </div>
+                        <div class="col-md-6">
+                            <strong>Do you take alcohol or other drugs ?</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="alcohol" placeholder="type.." />
+                        </div>
+                        <div class="col-md-12">
+                            <strong>Have you ever been debarred from any examination or rusticated by any university/Board or any orther educational Authority/Institution/Hostel?</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtbedabrt" placeholder="type.." />
+
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Have you ever been Arrested/Posecuted/Kept under detention/Bound down ?</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtArrested" placeholder="type.." />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>NEET Roll No./Testing ID</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="neetRollNo" placeholder="type.." />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Category</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="neetCategory" placeholder="type.." />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>NEET Marks (Score out of 1500 for PG/Score out of 750 for UG)</strong>
+                            <input type="number" class="col-md-12 inputFeild" id="neetMarks" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>All India NEET-PG 2017 Ranking</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="neetRanking" placeholder="type.." />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Result</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="neetResult" placeholder="type.." />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>NEET Percentage</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="neetPercentage" placeholder="type.." />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>State Rank of which state:</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="neetstateRanking" placeholder="type.." />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 title mainh"> DOCUMENT DETAILS</div>
+
+                <div class="col-md-12" style="margin-top:1rem;">
+                    <div class="table-responsive">
+                        <table id="dtAttachmentInfo" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_DocumentName">Document Name</td>
+                                    <td class="td_Attachment">Attachment</td>
+                                    <td class="td_Action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12" style="margin-top:1rem;">
+                    <div class="table-responsive">
+                        <table id="dtAttachmentList" class="table table-striped">
+                            <thead>
+                                <tr id="trAttachment">
+                                    <td class="td_DocumentTypeId" style="display: none"></td>
+                                    <td class="td_DocumentType">Document Name</td>
+                                    <td class="td_Attachment">Attachment</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="btnss btn2" style="justify-content:center;">
+                        <div class="savebtn1" onclick="saveAttachmentFinally()" id=""><i class="fa fa-check-circle-o"></i>Update</div>
+                        <div class="resetbtn1" onclick="resetStudent()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div style="display:none" id="btnSave">Update</div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $("#checkbox").on("click", function () {
+                if (this.checked) {
+                    $('#permanentAddress').hide();
+                    $("#permaAddress").val($("#coresAddress").val());
+                    $('#permaCountry option[value="' + $("#coresCountry").val() + '"]').attr("selected", "selected");
+                    $('#permaState').append($('<option value="' + $("#coresState").val() + '">' + $("#coresState option:selected").text() + '</option>').attr("selected", "selected"));
+                    $('#permaCity').append($('<option value="' + $("#coresCity").val() + '">' + $("#coresCity option:selected").text() + '</option>').attr("selected", "selected"));
+                    $("#permazipCode").val($("#zipCode").val());
+                } else {
+                    $('#permanentAddress').show();
+                }
+            });
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            //alert();
+            $("#checkbox1").on("click", function () {
+                if (this.checked) {
+                    $("#coresAddress").val($("#permaAddress").val());
+                    $('#coresCountry option[value="' + $("#permaCountry").val() + '"]').attr("selected", "selected");
+                    $('#coresState').append($('<option value="' + $("#permaState").val() + '">' + $("#permaState option:selected").text() + '</option>').attr("selected", "selected"));
+                    $('#coresCity').append($('<option value="' + $("#permaCity").val() + '">' + $("#permaCity option:selected").text() + '</option>').attr("selected", "selected"));
+                    $("#zipCode").val($("#permazipCode").val());
+                } else {
+                    $('#correspondenceAddress').show();
+                }
+            });
+
+        });
+    </script>
+    <script>
+        window.onload = function () {
+            //considering there aren't any hashes in the urls already
+            if (!window.location.hash) {
+                //alert();
+                //setting window location
+                window.location = window.location + '#loaded';
+                //using reload() method to reload web page
+                window.location.reload();
+            }
+        }
+    </script>
+    <script>
+        function checkDate() {
+            var dob = document.getElementById('dob').value;
+            var selectedDate = new Date(dob);
+            var today = new Date();
+
+            if (selectedDate > today) {
+                alert("Future date not allowed!");
+                document.getElementById('dob').value = ''; // Clear the input field if a future date is selected
+            }
+        }
+    </script>
+    <script>
+        // Function to show or hide the spouse name input field based on marital status
+        function toggleSpouseNameField() {
+            var maritalStatus = document.getElementById('ddlMaritalStatus').value;
+
+
+
+            if (maritalStatus === 'UnMarried') {
+                document.getElementById('spouseContainer').style.display = 'none';
+            } else {
+                document.getElementById('spouseContainer').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

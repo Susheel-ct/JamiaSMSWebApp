@@ -1,0 +1,22 @@
+﻿body {
+}
+.table thead tr td {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.table tbody {
+    font-size: 1.2rem;
+}
+
+.table tbody {
+    font-size: 1.2rem;
+}
+
+.table thead td {
+    cursor: pointer;
+}
+.table-responsive {
+	margin-bottom: 40px;
+}
+

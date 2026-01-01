@@ -1,0 +1,62 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Admission Test Admit Card</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        #excelTable tr td {
+            font-size: 0.8rem !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <div class="mid">
+        <form id="excelForm" enctype="multipart/form-data">
+            <div class="row">
+                <div class="col-md-12"><div class="col-md-12 title mainh">Import Excel For Admission Test</div></div>
+                <div class="col-md-12" style="margin-top:20px;">
+                    <div class="col-md-12">
+                        <div class="browsebtn"><input type="file" name="excelFile" id="excelFile" accept=".xlsx, .xls"></div>
+                        <div class="importv"><button type="submit">Import</button></div>
+                    </div>
+                    </div>
+                </div>
+            </div> 
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-10 title table-responsive ">
+                        <table id="excelTable" class="table table-striped">
+                            <thead>
+                                <!-- Table headers will be dynamically populated -->
+                            </thead>
+                            <tbody>
+                                <!-- Table body rows will be dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="savee" type="submit" onclick="submitStudentData();">Save</button>
+                    </div>
+                </div>
+            </div> 
+        </form>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/ToImportExcelForAdmissionTest.js"></script>
+    <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+</body>
+</html>

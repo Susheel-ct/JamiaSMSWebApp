@@ -1,0 +1,787 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Submission Approval Report</title>
+    <!-- Bootstrap 4.1.1 CSS -->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/datatables/1.13.4/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="../assets/css/bootstrap-multiselect.css">
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .dashboard-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+        }
+
+            .dashboard-card:hover {
+                transform: translateY(-2px);
+            }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background-color: #d1edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-info {
+            background-color: #d9edf7;
+            color: #14257a;
+        }
+
+        .action-btn {
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            margin: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-view {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-approve {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-contact {
+            background-color: #d9edf7;
+        }
+
+        .btn-reject {
+            background: #dc3545;
+            color: white;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .filter-section {
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .fee-detail-card, .payment-detail-card {
+            border-left: 4px solid #007bff;
+            margin-bottom: 15px;
+        }
+
+        .payment-detail-card {
+            border-left-color: #28a745;
+        }
+
+        .document-preview {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+    </style>
+
+    <style>
+        /* ================================
+        Bootstrap 5 → Bootstrap 3 Polyfill
+        ================================ */
+        .modal-title {
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+        /* Background utilities */
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+
+        .bg-dark {
+            background-color: #212529 !important;
+        }
+
+        .bg-white {
+            background-color: #fff !important;
+        }
+
+        /* Text colors */
+        .text-muted {
+            color: #6c757d !important;
+        }
+
+        .text-primary {
+            color: #0d6efd !important;
+        }
+
+        .text-secondary {
+            color: #6c757d !important;
+        }
+
+        .text-success {
+            color: #198754 !important;
+        }
+
+        .text-danger {
+            color: #dc3545 !important;
+        }
+
+        .text-warning {
+            color: #ffc107 !important;
+        }
+
+        .text-info {
+            color: #0dcaf0 !important;
+        }
+
+        .text-light {
+            color: #f8f9fa !important;
+        }
+
+        .text-dark {
+            color: #212529 !important;
+        }
+
+        /* Margin End/Start (Bootstrap 5 uses logical props, 3 doesn’t) */
+        .me-1 {
+            margin-right: .25rem !important;
+        }
+
+        .me-2 {
+            margin-right: .5rem !important;
+        }
+
+        .me-3 {
+            margin-right: 1rem !important;
+        }
+
+        .me-4 {
+            margin-right: 1.5rem !important;
+        }
+
+        .me-5 {
+            margin-right: 3rem !important;
+        }
+
+        .ms-1 {
+            margin-left: .25rem !important;
+        }
+
+        .ms-2 {
+            margin-left: .5rem !important;
+        }
+
+        .ms-3 {
+            margin-left: 1rem !important;
+        }
+
+        .ms-4 {
+            margin-left: 1.5rem !important;
+        }
+
+        .ms-5 {
+            margin-left: 3rem !important;
+        }
+
+        /* Flex utilities */
+        .d-flex {
+            display: flex !important;
+        }
+
+        .d-inline-flex {
+            display: inline-flex !important;
+        }
+
+        .justify-content-between {
+            justify-content: space-between !important;
+        }
+
+        .justify-content-center {
+            justify-content: center !important;
+        }
+
+        .align-items-center {
+            align-items: center !important;
+        }
+
+        .gap-2 > * + * {
+            margin-left: .5rem !important;
+        }
+        /* simulate gap */
+
+        /* Spacing (Bootstrap 3 had no spacing utilities) */
+        .p-4 {
+            padding: 1.5rem !important;
+        }
+
+
+
+        /* Forms */
+        .form-select {
+            display: block;
+            width: 100%;
+            padding: .375rem 2.25rem .375rem .75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #212529;
+            background: #fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='none' stroke='%236c757d' stroke-linecap='round' stroke-linejoin='round' d='M2 5l6 6 6-6'/></svg>") no-repeat right .75rem center/16px 12px;
+            border: 1px solid #ced4da;
+            border-radius: .375rem;
+            appearance: none;
+        }
+
+        /* Buttons (override btn-light for Bootstrap 3) */
+        .btn-light {
+            color: #000;
+            background-color: #f8f9fa;
+            border-color: #f8f9fa;
+        }
+
+            .btn-light:hover {
+                background-color: #e2e6ea;
+                border-color: #dae0e5;
+            }
+
+        /* Table */
+        .table-hover tbody tr:hover {
+            background-color: rgba(0,0,0,.075);
+        }
+
+        .table-primary {
+            background-color: #cfe2ff;
+        }
+
+        /* Pagination spacing (Bootstrap 5 style) */
+        .pagination {
+            margin: 0;
+        }
+
+        /* Badge fixes */
+        .badge {
+            font-size: .75em;
+            padding: .35em .65em;
+            border-radius: .25rem;
+        }
+
+        /* Modal XL (Bootstrap 3 only has sm/lg) */
+        .modal-xl {
+            width: 90%;
+            max-width: 1140px;
+        }
+        /* ================================
+        Bootstrap 5 Polyfill for ModalBody
+        ================================ */
+
+        /* ----- Cards (Bootstrap 5 → Bootstrap 3 panels) ----- */
+        .card {
+            border: 1px solid rgba(0,0,0,.125);
+            border-radius: .25rem;
+            background-color: #fff;
+            margin-bottom: 1rem;
+            box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+        }
+
+        .card-header {
+            padding: .5rem 1rem;
+            border-bottom: 1px solid rgba(0,0,0,.125);
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 1rem;
+        }
+
+        .card-title {
+            margin-top: 0;
+            margin-bottom: .5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Dashboard-style card tweak */
+        .dashboard-card {
+            border-left: 4px solid #0d6efd;
+        }
+
+        /* ----- Badge contextual backgrounds (Bootstrap 5) ----- */
+        .badge.bg-primary {
+            --bs-bg-opacity: 1;
+            background-color: #0d6efd, var(--bs-bg-opacity) !important;
+            color: #fff !important;
+        }
+
+        .badge.bg-success {
+            background-color: #198754 !important;
+            color: #fff !important;
+        }
+
+        .badge.bg-danger {
+            background-color: #dc3545 !important;
+            color: #fff !important;
+        }
+
+        .badge.bg-warning {
+            background-color: #ffc107 !important;
+            color: #212529 !important;
+        }
+
+        .badge.bg-info {
+            background-color: #0dcaf0 !important;
+            color: #212529 !important;
+        }
+
+        .badge.bg-secondary {
+            background-color: #6c757d !important;
+            color: #fff !important;
+        }
+
+        /* ----- Font Weight ----- */
+        .fw-bold {
+            font-weight: 700 !important;
+        }
+
+        /* ----- Flexbox helpers ----- */
+        .flex-grow-1 {
+            flex: 1 1 auto !important;
+        }
+
+        .align-items-start {
+            align-items: flex-start !important;
+        }
+
+        /* ----- Rounded ----- */
+        .rounded {
+            border-radius: .25rem !important;
+        }
+
+        .rounded-circle {
+            border-radius: 50% !important;
+        }
+
+        /* ----- Spacing helpers (already some above, add missing ones) ----- */
+        .mb-0 {
+            margin-bottom: 0 !important;
+        }
+
+        .mb-1 {
+            margin-bottom: .25rem !important;
+        }
+
+        .mb-2 {
+            margin-bottom: .5rem !important;
+        }
+
+        .mb-3 {
+            margin-bottom: 1rem !important;
+        }
+
+        .mb-4 {
+            margin-bottom: 1.5rem !important;
+        }
+
+        .mt-0 {
+            margin-top: 0 !important;
+        }
+
+        .mt-1 {
+            margin-top: .25rem !important;
+        }
+
+        .mt-2 {
+            margin-top: .5rem !important;
+        }
+
+        .mt-3 {
+            margin-top: 1rem !important;
+        }
+
+        .mt-4 {
+            margin-top: 1.5rem !important;
+        }
+
+        /* ----- Padding small helpers ----- */
+        .p-2 {
+            padding: .5rem !important;
+        }
+
+        .p-3 {
+            padding: 1rem !important;
+        }
+
+        /* ----- Utility for small muted text ----- */
+        .text-muted {
+            color: #6c757d !important;
+        }
+    </style>
+    <style>
+        .custom-alert {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            min-width: 250px;
+            padding: 15px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+            .custom-alert.show {
+                opacity: 1;
+            }
+
+            .custom-alert.success {
+                background: #28a745;
+                color: white;
+            }
+
+            .custom-alert.error {
+                background: #dc3545;
+                color: white;
+            }
+
+            .custom-alert.warning {
+                background: #ffc107;
+                color: black;
+            }
+
+            .custom-alert.info {
+                background: #17a2b8;
+                color: white;
+            }
+    </style>
+
+</head>
+<body class="bg-light">
+    <div id="header"></div>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+    <div class="mid">
+        <div class="container-fluid p-4">
+            <!-- Page Header -->
+            <div class="row mb-4">
+                <div class="col">
+                    <h1 class="h4 text-primary">
+                        <i class="fas fa-clipboard-check me-2"></i>
+                        Fee Submission Report
+                    </h1>
+                    <p class="text-muted" style="display:none">Review and approve student fee submissions</p>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="row mb-4" id="dashboardStats" style="display:none">
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stats-card">
+                        <div class="stats-number" id="totalSubmissions">0</div>
+                        <div>Total Submissions</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stats-card" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); color: #333;">
+                        <div class="stats-number" id="pendingCount">0</div>
+                        <div>Pending Approval</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stats-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333;">
+                        <div class="stats-number" id="approvedCount">0</div>
+                        <div>Approved</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-3">
+                    <div class="stats-card" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%); color: #333;">
+                        <div class="stats-number" id="rejectedCount">0</div>
+                        <div>Rejected</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters Section -->
+            <div class="filter-section">
+                <div class="row align-items-end">
+                    <div class="fieldsec">
+                        <div class="col-lg-2 col-md-4 mb-3">
+                            <label>Batch</label>
+                            <select class="form-control" id="ddlBatch1" multiple="multiple">
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4 mb-3">
+                            <label>Session</label>
+                            <select class="form-control" id="ddlSession" multiple="multiple">
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4 mb-3">
+                            <label>Course</label>
+                            <select class="form-control" id="ddlCourse" multiple="multiple">
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4 mb-3">
+                            <label>Status</label>
+                            <select class="form-control" id="statusFilter" multiple="multiple">
+                                <option value="">All Status</option>
+                                <option value="0">Pending</option>
+                                <option value="1">Approved</option>
+                                <option value="2">Rejected</option>
+                                <option value="3">Contact Finance</option>
+                            </select>
+                        </div>
+                        <div class="col-lg-2 col-md-4 mb-3">
+                            <label>From Date</label>
+                            <input type="date" class="form-control" id="dateFromFilter" pattern="\d{4}-\d{2}-\d{2}">
+                        </div>
+                        <div class="col-lg-2 col-md-4 mb-3">
+                            <label>To Date</label>
+                            <input type="date" class="form-control" id="dateToFilter" pattern="\d{4}-\d{2}-\d{2}">
+                        </div>
+                        <div class="col-lg-3 col-md-6 mb-3">
+                            <label>Search</label>
+                            <input type="text" class="form-control" id="searchFilter" placeholder="Student name, Enrollment No., receipt...">
+                        </div>
+                        <div class="col-lg-8 col-md-2 mb-3 d-flex align-items-end btn1">
+                            <div>
+
+                                <button class="btn w-100 searchbtn1" id="applyFilters">
+                                    <i class="fas fa-search"></i> Search
+                                </button>
+                                <button class="btn btn-secondary" id="refreshData">
+                                    <i class="fas fa-refresh me-1"></i> Refresh
+                                </button>
+                            </div>
+                            <div>
+                                <button id="btnExportExcel" class="btn btn-success me-2">
+                                    <i class="fas fa-file-excel"></i> Export Excel
+                                </button>
+                                <button id="btnExportPDF" class="btn btn-danger me-2">
+                                    <i class="fas fa-file-pdf"></i> Export PDF
+                                </button>
+                                <button id="btnPrint" class="btn btn-primary ">
+                                    <i class="fas fa-print"></i> Print
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bulk Actions -->
+            <div class="row mb-3" style="display:none">
+                <div class="col">
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-success" id="bulkApprove" disabled>
+                            <i class="fas fa-check me-1"></i> Bulk Approve
+                        </button>
+                        <button class="btn btn-danger" id="bulkReject" disabled>
+                            <i class="fas fa-times me-1"></i> Bulk Reject
+                        </button>
+                       
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold text-primary mb-0">Fee Submission Report</h5>
+                <div>
+                   
+                </div>
+            </div>
+
+            <!-- Submissions Table -->
+            <div class="table-container table-responsive">
+                <table id="submissionsTable" class="table table-striped table-hover">
+                    <thead class="table-primary">
+                        <tr>
+                            <th style="display:none"><input type="checkbox" id="selectAll"></th>
+                            <th>Receipt #</th>
+                            <th>Student Details</th>
+                            <th>Session</th>
+                            <th>Fee Types</th>
+                            <th>Amount</th>
+                            <th>Submission Date</th>
+                            <th>Status</th>
+                            <th>Days Pending</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsTableBody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+
+                <!-- Pagination -->
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div class="text-muted" id="paginationInfo">
+                        Showing 0-0 of 0 entries
+                    </div>
+                    <nav>
+                        <ul class="pagination mb-0" id="paginationControls">
+                            <!-- Pagination buttons will be generated here -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail View Modal -->
+    <div class="modal fade" id="detailModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-xl" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-file-alt mr-2"></i>Fee Submission Details
+                    </h5>
+                    <!-- Bootstrap 4 uses "close" not "btn-close" -->
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="detailModalBody">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-success" id="approveFromDetail">
+                        <i class="fas fa-check mr-1"></i>Approve
+                    </button>
+                    <button type="button" class="btn btn-danger" id="rejectFromDetail">
+                        <i class="fas fa-times mr-1"></i>Reject
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Approval/Rejection Modal -->
+    <div class="modal fade" id="actionModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="actionModalTitle">Confirm Action</h5>
+                    <!-- Bootstrap 4 close button -->
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="actionRemarks">Remarks</label>
+                        <textarea class="form-control" id="actionRemarks" rows="3" placeholder="Enter your remarks..."></textarea>
+                    </div>
+                    <div class="alert alert-info">
+                        <small id="actionConfirmText"></small>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn" id="confirmActionBtn">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="../javascript/script.js"></script>
+    <!-- Excel Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- PDF Export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="../javascript/FeeSubmissionApprovalReport.js"></script>
+
+
+</body>
+</html>

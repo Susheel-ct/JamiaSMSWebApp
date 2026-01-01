@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Subject Code Master</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmSubCodeMst">
+            <input type="hidden" id="hdnId" value="0" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Subject Code Master
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <input type="hidden" id="ddlId" />
+                    <div class="fieldsec">
+                        <div class="col-md-4">
+                            <select id="ddlBatch" class="col-md-12 inputFeild" onchange="getSubjectCodeList()"><option value="">Batch*</option></select>
+                        </div>
+                        <div class="col-md-4">
+                            <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList();getSubjectCodeList()"></select>
+                        </div>
+                        <div id="divSemester">
+                            <div class="col-md-4">
+                                <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList();getSubjectCodeList()"><option value="">Semester*</option></select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <select id="ddlSubjectss" class="col-md-12 inputFeild" onchange="getSubjectCodeList()"><option value="">Subject*</option></select>
+                        </div>
+                        <div class="col-md-4">
+
+                            <select id="subPaperType" class="col-md-12 inputFeild">
+                                <option value="">Sub Paper Type*</option>
+                                <option value="1">combined</option>
+                                <option value="0">individual</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <input type="text" class="col-md-12 inputFeild" title="Enter Subject Code" id="txtSubjectCode" required="required" placeholder=" Enter Subject Code" />
+                        </div>
+                    </div>
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="submitSubject()" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none;" onclick="updateSubject()" id="btnupdate" class="savebtn1"><i class="fa fa-check-circle-o"></i>Update</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl">List of SubjectCode</div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name..">
+                        <div class="input-group-btn">
+                            <button class="btn btn-default">
+                                <i class="glyphicon2 glyphicon-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:43vh;">
+                    <table id="dtSubjectCodeList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">SNo </td>
+                                <td class="td_batch">Batch</td>
+                                <td class="td_course">Course</td>
+                                <td class="td_semester">Semester</td>
+                                <td class="td_subject">Subject</td>
+                                <td class="td_subjectSubType">Subject Sub Type</td>
+                                <td class="td_subjectCode">Subject Code</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/SubjectCodeMaster.js"></script>
+</body>
+</html>

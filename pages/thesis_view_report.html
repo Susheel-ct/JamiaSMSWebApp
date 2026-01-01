@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>View Thesis Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .padding-0 {
+            padding-right: 0 !important;
+            padding-left: 0 !important;
+        }
+
+        table tbody td {
+            font-family: Calibri !important;
+            font-size: 16px !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="mid">
+        <form id="frmViewThesisReport" runat="server">
+            <!--heading-->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh">
+                        VIEW THESIS
+                    </div>
+                </div>
+    
+               
+                    <div class="col-md-12">
+                        <div class="fieldsec-in">
+                            <div class="fieldsec">
+                                    
+                                            <div class="col-md-4">
+                                                <strong>Select Duration</strong>
+                                                <select style=" id="ddlDuration" class="col-md-12 form-control" onchange="filter()">
+                                                    <option value="0">All</option>
+                                                    <option value="3">3 months</option>
+                                                    <option value="6">6 months</option>
+                                                    <option value="12">12 months</option>
+                                                    <option value="18">18 months</option>
+                                                    <option value="24">24 months</option>
+                                                </select>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <strong>Select Batch</strong>
+                                                <select  id="ddlBatch" class="col-md-12 form-control" onchange="filter()"><option value="">All</option></select>
+                                            </div>
+                                            <div class="col-md-4 dropdown">
+                                                <strong>Select Thesis</strong>
+                                                <select id="ddlThesis" class="col-md-12 form-control" onchange="filter()"><option value="">All</option></select>
+                                            </div>
+                                     
+                            </div>
+                        </div>
+                    </div>
+     
+            </div>
+        </form>
+
+        <div class="col-md-12">
+            <div class="exp-in"">
+                <div><button type="button" onclick="batchWiseThesis()" class="btn btn-primary excelbtn">Batch Wise Thesis <i class="fa fa-file-pdf-o" aria-hidden="false"></i></button></div>
+                <div> <button type="button" onclick="printAll()" class="btn btn-primary  disallowbtn">Print <i class="fa fa-print" aria-hidden="true"></i></button></div>
+            </div>
+        </div>
+
+
+        <div class="row" style="margin-top:2rem;">
+            <div class="col-md-12">
+               
+                <!--------MODAL POPUP FOR BATCH WISE THESIS-------->
+                <div id="modalBatchWiseThesis" class="modal" style="max-width: 113rem; position: relative; left: 5rem;">
+                    <p style="font-weight: bold; text-align: center; font-size: medium;">Thesis Progress Report</p>
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <div class="col-md-12" style="text-align: center;font-size:small;"><label><b>Batch: </b></label><label class="lblBatch"></label></div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="dtThesisReport" class="table table-bordered table-striped table-hover">
+                            <thead>
+                                <tr class="">
+                                    <td class="td_Sno" onclick="sortData(0)">SNo</td>
+                                    <td class="td_Student" onclick="sortData(1)">Student</td>
+                                    <td class="td_Batch" onclick="sortData(2)">Batch</td>
+                                    <td class="td_GuideName" onclick="sortData(3)">Guide Name</td>
+                                    <td class="td_CoGuideName" onclick="sortData(4)">Co-Guide Name</td>
+                                    <td class="td_ThesisTopic" onclick="sortData(5)">Thesis Topic</td>
+                                    <td class="td_Duration" onclick="sortData(6)">Duration(Months)</td>
+                                    <td class="td_StartDate" onclick="sortData(7)">Thesis Start Date</td>
+                                    <td class="td_Completion" onclick="sortData(8)">Thesis Completion Date</td>
+                                    <td class="td_TotalSample" onclick="sortData(9)">Total Sample</td>
+                                    <td class="td_SampleType" onclick="sortData(10)">Sample Type</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <a href="#" rel="modal:close" class="btn btn-danger btn-xs" style="margin-top:-2rem;">Close</a>
+                    <button type="button" onclick="printReport()" class="btn btn-primary btn-sm" style="margin-top: -1rem;  float: right; font-size: 12px;">Print<i class="fa fa-print" aria-hidden="true"></i></button>
+                    <!-----------START PRINT ALLL------------------->
+                    <div class="table-responsive" id="printAreaForAll" style="margin-top:50px;display:none">
+                        <div class="row">
+                            <div class="col-md-12"> <img style="margin-bottom:10px;margin-left:38%" src="../images/Eralogonew.png" /></div>
+                        </div>
+                        <!---title-->
+                        <div class="row mt-3">
+                            <div class="col-md-12">
+                                <div class="col-md-12" style="text-align: center;font-size:small;margin-top:5px"><label><b>Thesis Progress Report</b></label></div>
+                            </div>
+                        </div>
+                        <div class="table-responsive" style="height: 50rem; margin-top:2px;width:100%">
+                            <table id="viewPrintThesis" class="table table-striped">
+                                <thead>
+                                    <tr class="">
+                                        <td class="td_Sno" onclick="sortData(0)">SNo</td>
+                                        <td class="td_Student" onclick="sortData(1)">Student</td>
+                                        <td class="td_Batch" onclick="sortData(2)">Batch</td>
+                                        <td class="td_GuideName" onclick="sortData(3)">Guide Name</td>
+                                        <td class="td_CoGuideName" onclick="sortData(4)">Co-Guide Name</td>
+                                        <td class="td_ThesisTopic" onclick="sortData(5)">Thesis Topic</td>
+                                        <td class="td_Duration" onclick="sortData(6)">Duration(Months)</td>
+                                        <td class="td_StartDate" onclick="sortData(7)">Thesis Start Date</td>
+                                        <td class="td_Completion" onclick="sortData(8)">Thesis Completion Date</td>
+                                        <td class="td_TotalSample" onclick="sortData(9)">Total Sample</td>
+                                        <td class="td_SampleType" onclick="sortData(10)">Sample Type</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-------------END PRINT ALLL----------------------->
+            <div id="thesisViewReport">
+                <div class="row1">
+                    <div class="col-md-12" style="margin-top:5rem">
+                        <div class="col-md-12">
+                            <div class="row" style="margin-bottom: 10px"> 
+                                <div class="col-md-6"></div>
+                                <div class="col-md-6">
+                                    <div class="input-group">
+                                        <input type="text" id="txtsearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search here" title="Type in a Student Name/Guide Name/Batch" />
+                                        <div class="input-group-btn">
+                                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
+                                <div class="table-responsive" style="height: 50rem; margin-top:20px;width:100%">
+                                    <table id="viewThesis" class="table table-striped">
+                                        <thead>
+                                            <tr class="">
+                                                <td class="td_sno" onclick="sortData(0)">SNo</td>
+                                                <td class="td_student" onclick="sortData(1)">Student</td>
+                                                <td class="td_batch" onclick="sortData(2)">Batch</td>
+                                                <td class="td_guideName" onclick="sortData(3)">Guide Name</td>
+                                                <td class="td_coGuideName" onclick="sortData(4)">Co-Guide Name</td>
+                                                <td class="td_thesisTopic" onclick="sortData(5)">Thesis Topic</td>
+                                                <td class="td_duration" onclick="sortData(6)">Duration<br />(Months)</td>
+                                                <td class="td_startDate" onclick="sortData(7)">Thesis Start Date</td>
+                                                <td class="td_completion" onclick="sortData(8)">Thesis Completion Date</td>
+                                                <td class="td_totalSample" onclick="sortData(9)">Total Sample</td>
+                                                <td class="td_totalAchivedSample" onclick="sortData(10)">Total Achieved Sample</td>
+                                                <td class="td_sampleType" onclick="sortData(11)">Sample Type</td>
+                                                <td class="td_action" style="width:5%;">Action</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                </div>
+            </div>
+            <!--------MODAL POPUP FOR THESIS PROGRESS REPORT-------->
+            <div id="modalThesisProgressReport" class="modal" style="max-width: 113rem; position: relative; left: 5rem;">
+                <p style="font-weight: bold; text-align: center; font-size: medium;">Thesis Progress Report</p>
+                <div class="row mt-3">
+                    <div class="col-md-12">
+                        <div class="col-md-12" style="text-align: center;font-size:small;"><label><b>Thesis: </b></label><label class="thesisTitle"></label></div>
+                    </div>
+                </div>
+                <div class="row" style="margin-top:2rem;margin-bottom:2rem;">
+                    <!--student name-->
+                    <div class="col-md-1"></div>
+                    <div class="col-md-1"><b>Student:</b></div>
+                    <div class="col-md-3 lblStudent"></div>
+                    <!--department name-->
+                    <div class="col-md-1"><b>Department:</b></div>
+                    <div class="col-md-2 lblDepartment"></div>
+                    <!--duration-->
+                    <div class="col-md-1"><b>Duration:</b></div>
+                    <div class="col-md-2 lblDuration"></div>
+                    <div class="col-md-1"></div>
+                </div>
+                <div class="table-responsive">
+                    <table id="dtThesisReport1" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="thesisReport">
+                                <td class="td_sno">SNo.</td>
+                                <td class="td_totalSample">Total Sample</td>
+                                <td class="td_achievedSample">Achieved Sample</td>
+                                <td class="td_patientID">Patient Id</td>
+                                <td class="td_sampleCollectionDate">Sample Collection Date</td>
+                                <td class="td_sampleAnalysis">Sample Analysis</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <a href="#" rel="modal:close" class="btn btn-danger btn-xs" style="margin-top:-2rem;">Close</a>
+                <button type="button" onclick="printReport()" class="btn btn-primary btn-sm" style="margin-top: -1rem;  float: right; font-size: 12px;">Print<i class="fa fa-print" aria-hidden="true"></i></button>
+                <!-----DIV FOR PRINT THESIS PROGRESS REPORT OF A STUDENT----->
+                <div class="table-responsive" id="printArea" style="margin-top:50px;display:none">
+                    <div class="row">
+                        <div class="col-md-12"> <img style="margin-bottom:10px;margin-left:38%" src="../images/Eralogonew.png" /></div>
+                    </div>
+                    <!---title-->
+                    <div class="row mt-3">
+                        <div class="col-md-12">
+                            <div class="col-md-12" style="text-align: center;font-size:small;margin-top:5px"><label><b>Thesis: </b></label><label class="thesisTitle"></label></div>
+                        </div>
+                    </div>
+                    <!---student details-->
+                    <div class="row" style="margin-top:5px">
+                        <div class="col-md-12">
+                            <div class="col-md-6" style="text-align: center;font-size:small;"><label><b>Student:</b></label> <label class="lblStudent"></label></div>
+                            <div class="col-md-6" style="text-align: center;font-size:small;"><label><b>Session:</b></label> <label class="lblDepartment"></label></div>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="margin-top:5px">
+                        <table id="dtThesisReport" class="table table-bordered">
+                            <thead>
+                                <tr class="thesisReport">
+                                    <td class="td_sno">SNo.</td>
+                                    <td class="td_totalSample">Total Sample</td>
+                                    <td class="td_achievedSample">Achieved Sample</td>
+                                    <td class="td_patientID">Patient Id</td>
+                                    <td class="td_sampleCollectionDate">Sample Collection Date</td>
+                                    <td class="td_sampleAnalysis">Sample Analysis</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <!---------END THESIS PROGRESS REPORT OF A STUDENT--->
+            </div>
+        </div>
+
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/thesis_view_report.js"></script>
+
+
+</body>
+    </html>

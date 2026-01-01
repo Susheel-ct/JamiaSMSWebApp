@@ -1,0 +1,65 @@
+﻿<!--Header Start-->
+<link href="../stylesheet/common.css" rel="stylesheet" />
+<div class="container-fluid">
+    <div id="mySidenav" class="sidenav">
+        <div class="panel-group" id="accordion">
+            <div class="panel" style="background:none;">
+                <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+                <!-- Dashboard -->
+                <a href="dashboard.html" class="font-bold">Dashboard</a>
+                <a href="StudentViewProfile.html" class="font-bold">View Profile</a>
+                <a href="StudentViewMarks.html" class="font-bold">View Marks</a>
+                <a href="ViewTimeTable.html" class="font-bold">View Schedule</a>
+
+                <!--<a class="accordion-toggle font-bold" data-toggle="collapse" data-parent="#accordion" href="#report">Report</a>
+    <div id="report" class="panel-collapse collapse">
+        <a href="StudentDetails.html">Student Details</a>
+    </div>-->
+                <!-- Examination -->
+                <!--<a class="accordion-toggle font-bold" data-toggle="collapse" data-parent="#accordion" href="#examination">Examination</a>
+    <div id="examination" class="panel-collapse collapse">
+        <a href="ExaminationForm.html">Examination Form</a>
+    </div>-->
+                <!-- Feedback -->
+                <a class="accordion-toggle font-bold" data-toggle="collapse" data-parent="#accordion" href="#feedback">Feedback</a>
+                <div id="feedback" class="panel-collapse collapse">
+                    <a href="FeedbackForm.html">Feedback Form</a>
+                    <a href="SignsSymptoms.html">Signs symptoms Form</a>
+                </div>
+                <!-- ViewRawLog -->
+                <a class="accordion-toggle font-bold" data-toggle="collapse" data-parent="#accordion" href="#Report">Report</a>
+                <div id="Report" class="panel-collapse collapse">
+                    <a href="ViewRawLog.html">View Self Attendance </a>
+                </div>
+                <!-- Change Password -->
+                <a href="StudentChangePassword.html" class="font-bold">Change Password</a>
+                <a href="../index.html" class="font-bold">Logout</a>
+            </div>
+        </div>
+    </div>
+    <div class="row noPadding  navbar-fixed-top" style="background:#D9EDF7; padding:0 1rem 0 1.5rem;">
+        <div class="col-md-2 col-sm-2 dashboardHead" style="margin-top: 0.85rem;border-bottom: 1px solid #e1e1e1;">
+            <div class="col-md-2 col-sm-2 noPaddingLeft">
+                <span id="spanToggle" onclick="showHideNav()" style="font-size: 3rem;cursor:pointer">☰</span>
+            </div>
+            <div class="col-md-2 col-sm-2 noPadding">
+                <img src="../images/eraLogo.png" style="width: 100%;margin-top: -0.6rem;" />
+            </div>
+            <div class="col-md-8 col-sm-8 noPadding pull-center">
+                <span class="mainHead1" style="font-size:1.4rem">ERA UNIVERSITY</span><br>
+                <span class="boldtext"><b>S.M.S Portal</b></span>
+            </div>
+        </div>
+        <div class="col-md-10 col-sm-10 dashboardHead" style="border-bottom: 1px solid #e1e1e1;border-left: 1px solid #e1e1e1;height:5.2rem; ">
+            <h2 class="mainSubHead pull-left" style="margin-top: 1.5rem;"><b>Student Management System</b></h2>
+            <h2 class="boldtext pull-right dropdown" onclick="userOptions()" style="top:-1.2rem;">
+                <img src="../images/user.svg" /style="width:3rem">&nbsp;<b>Admin</b><img src="../images/profileArrow.svg" />
+                <div id="userDropdown" class="dropdown-content">
+                    <a href="../index.html">Logout</a>
+                </div>
+            </h2>
+        </div>
+    </div>
+    <div style="height:47px;"></div>
+</div>
+

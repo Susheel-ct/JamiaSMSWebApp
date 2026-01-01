@@ -1,0 +1,118 @@
+﻿.a4 {
+    width: 210mm;
+    height: auto;
+    background-color: white;
+    border: 1px solid;
+    margin-left: 20%;
+    margin-top: 2%;
+    margin-bottom: 2%;
+    font-family: verdana;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+}
+
+.page {
+    
+    padding: 5mm;
+}
+
+h3, h4, h5 {
+    margin: 5px 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+h4 {
+    font-size: 16px;
+    text-decoration: underline;
+   
+}
+.topheading {
+    margin-top: 4rem !important;
+    margin-bottom: 2rem !important;
+}
+
+h5 {
+    font-size: 13px;
+}
+
+th, td {
+    padding: 4px;
+    text-align: left;
+}
+
+.address-list li {
+    margin-left: 20px;
+    margin-bottom: 3px;
+}
+
+.section-title {
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 15px;
+   font-size: 16px;
+}
+
+.noborder td {
+    border: none;
+}
+#viewfilePhoto {
+    border: 1px solid black;
+    width: 145px;
+    height: 145px;
+    margin: auto;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* margin-top: 40px; */
+}
+.marginTop1Rem {
+    margin-top: 1rem !important;
+}
+.marginTop2Rem {
+    margin-top: 2rem !important;
+}
+.marginBottom2Rem {
+    margin-bottom: 2rem !important;
+}
+.marginBottom3Rem {
+    margin-bottom: 3rem !important;
+}
+.marginBottom6Rem {
+    margin-bottom: 6rem !important;
+}
+.underLine {
+    display: inline-block;
+    border-bottom: 1px solid #cccdd1;
+    font-weight: 400 !important;
+    color: black;
+}
+
+h1{
+    float: left;
+    color: #5170f8 !important;
+    font-size: 15px !important;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    font-weight: 600 !important;
+}
+.remark_Notes {
+    color: #cccdd1;
+}
+td.thead {
+    width: 50%;
+}
+td.tbody {
+    width: 50%
+}
+

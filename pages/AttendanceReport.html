@@ -1,0 +1,226 @@
+﻿<html>
+<head>
+    <meta charset="utf-8">
+    <title>Attendance Report</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet">
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet">
+    <link href="../stylesheet/style.css" rel="stylesheet">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style type="text/css">
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact;
+            }
+
+            #printMe {
+                display: block;
+            }
+
+            a[href]:after {
+                content: none !important;
+            }
+
+            #section-to-print {
+                position: absolute;
+                left: 10px;
+                top: 0px;
+            }
+
+            .print_area {
+                width: 99%;
+                border: 1px solid;
+                margin-left: 0;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            .bg_pattern {
+                background: url('../images/eraLogo.png') repeat
+            }
+
+            .watermark {
+                margin-top: 10%;
+            }
+        }
+
+        #padding td {
+            padding: 3px
+        }
+        .print-cnt {
+            margin: 50px auto !important;
+        }
+    </style>
+</head>
+<body class="bg">
+    <div class="print-cnt">
+        <div class="printbtn"><div onclick="printReport()"><img src="../images/print.png" alt="Print"> </div></div>
+        <div id="printarea" class="printarea">
+            <div class="printlogo" style="text-align:center">
+                <img src="../images/Eralogonew.png" id="logo" />
+            </div>
+
+            <div class="printheading" style="text-align:center">
+                Attendance Report <span class="spnExtraClass" style="display:none;">-(Extra Class)</span>
+            </div>
+
+            <!--Daily Attendance Report-->
+            <div id="divDailyAttendance" style="width: 100%;display:none;">
+                <div class="table-responsive detailstbl" >
+                    <table id="dtDailyAttendanceReportList1" class="table table-striped table-hover setDefaultCursor" style="width: 100%;">
+                        <tr>
+                            <td colspan="1" style="font-weight: bold;border: none;">Session : </td>
+                            <td colspan="1" class="td_Session textAlign" style="border:none;">-</td>
+                            <td colspan="1" style="font-weight:bold;border:none;">Course : </td>
+                            <td colspan="2" class="td_Course textAlign" style="border:none;">-</td>
+                          
+                        </tr>
+                        <tr>
+                            <td colspan="1" style="font-weight:bold;border:none;">Group Name : </td>
+                            <td colspan="1" class="td_groupName textAlign" style="border:none;">-</td>
+                            <td colspan="1" style="font-weight: bold; border: none;">Subject Name:</td>
+                            <td colspan="2" id="td_SubjectName" style="border: none;"></td>
+
+                        </tr>
+                        <tr>
+                           <td colspan="1" style="font-weight:bold;border:none;">Teacher Name:</td>
+                           <td colspan="4" style="border:none;"><span id="spn_Teacher" style="color:red"></span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="table-responsive">
+                    <table id="dtDailyAttendanceReportList" style="width: 100%;" class="table table-bordered table-striped table-hover setDefaultCursor">
+                        <thead>
+                            <tr>
+                                <td class="td_Srno" style="cursor: default;">Sno</td>
+                                <td class="td_PuchingId" style="cursor: default;">Puching Id</td>
+                                <td class="td_Name" style="cursor: default;">Name</td>
+                                <td class="td_EnrollmentNo" style="cursor: default;">Student Id</td>
+                                <td class="td_Date" style="cursor: default;">Date</td>
+                                <td class="td_InTime" style="cursor: default;">InTime</td>
+                                <td class="td_OutTime" style="cursor: default;">OutTime</td>
+                                <!--<td class="td_Subject" style="cursor: default;">Subject</td>-->
+                                <td class="td_Status" style="cursor: default;">Status</td>
+                            </tr>
+                        </thead>
+                        <tbody style="font-size: 12px !important;"></tbody>
+                    </table>
+                </div>
+            </div>
+            <!--Daily Attendance Report-->
+            <!--Subject Wise Student Attendance-->
+            <div id="divSubjectWiseStudentAttendance" style="width: 100%;display:none;">
+                <div style="margin-top:1.5rem!important;">
+                    <table id="dtSubjectWiseStudentAttendanceReportList1" style="margin-left:6%;width:90%;margin-bottom:-0.1rem;border-top:none;" class="table table-striped table-hover setDefaultCursor">
+                        <tr style="font-size:11px;border-top:none;">
+                            <th>Subject</th>
+                            <td class="td_Subject textAlign">-</td>
+                            <th>Semester</th>
+                            <td class="td_Semester textAlign">-</td>
+                            <th>Course</th>
+                            <td class="td_Course textAlign">-</td>
+                            <th>Date</th>
+                            <td class="td_Date textAlign">-</td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="table-responsive" style="padding:15px!important;">
+                    <table id="dtSubjectWiseStudentAttendanceReportList" style="width: 100%;" class="table table-bordered table-striped table-hover setDefaultCursor">
+                        <thead>
+                            <tr>
+                                <td style="border-bottom: none!important;"></td>
+                                <td style="border-bottom: none!important;"></td>
+                                <td style="border-bottom: none!important;"></td>
+                                <td style="border-bottom: none!important;"></td>
+                                <td colspan="3" style="border-bottom: none!important;text-align:center;">Calculation</td>
+                                <td style="border-bottom: none!important;"></td>
+                                <td style="border-bottom: none!important;"></td>
+                            </tr>
+                            <tr>
+                                <td class="td_Srno" style="border-top: none!important;">SNo</td>
+                                <td class="td_EnrollmentNo" style="border-top: none!important;">Enrollment No.</td>
+                                <td class="td_PuchingId" style="border-top: none!important;">Puching Id</td>
+                                <td class="td_Name" style="border-top: none!important;">Name</td>
+                                <td class="td_TotalClass">Total Class</td>
+                                <td class="td_TotalPresent">Total Present</td>
+                                <td class="td_TotalAbsent">Total Absent</td>
+                                <td class="td_Percentage" style="border-top: none!important;">Percentage</td>
+                                <td class="td_Remark" style="border-top: none!important;">Remark</td>
+                            </tr>
+                        </thead>
+                        <tbody style="font-size:12px!important;"></tbody>
+                    </table>
+                </div>
+            </div>
+            <!--Subject Wise Student Attendance-->
+        </div>
+    </div>
+
+
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/DailyAttendanceReport.js"></script>
+    <script src="../javascript/SubjectWiseStudentAttendance.js"></script>
+    <script type="text/javascript">
+        var printReport = function () {
+            var divToPrint = document.getElementById('printarea');
+            var style = "<style>";
+            style = style + "#dtDailyAttendanceReportList {width: 100%;font: 0.7rem calibri;}";
+            style = style + "thead { font-weight:bold;}";
+            style = style + "#dtDailyAttendanceReportList,tr ,td{border: solid 1px #ddd; border-collapse: collapse;";
+            style = style + "padding: 1px 3px;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var url_string = window.location.href;
+            var url = new URL(url_string);
+            var type = url.searchParams.get("type");
+            if (type == 'subjectWiseStudentAttendance') {
+                var courseId = url.searchParams.get("cID");
+                var semesterID = url.searchParams.get("smID");
+                var subjectID = url.searchParams.get("sbID");
+                var fromDate = url.searchParams.get("fromDate");
+                var toDate = url.searchParams.get("toDate");
+                subjectWiseStudentAttendanceReport(courseId, semesterID, subjectID, fromDate, toDate);
+            }
+            else {
+                var timeTableId = url.searchParams.get("id");
+                dailyAttendanceReport(timeTableId);
+            }
+            $(".setDefaultCursor").off("mouseover");
+        });
+        shortcut.add("ctrl+p", function () {
+            //alert();
+            var printContents = document.getElementById("printMe").innerHTML;
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            return false;
+            document.body.innerHTML = originalContents;
+        });
+    </script>
+    <style>
+        .setDefaultCursor > tbody > tr > td, .setDefaultCursor > tbody > tr > th {
+            border-top: none;
+        }
+
+        #dtDailyAttendanceReportList > thead > tr > td {
+            border-top: none;
+            font-size: 12px;
+        }
+
+        .textAlign {
+            padding-left: 2rem;
+        }
+    </style>
+</body>
+</html>

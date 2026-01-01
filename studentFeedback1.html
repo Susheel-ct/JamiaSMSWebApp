@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Management System</title>
+    <link href="assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="stylesheet/style.css" rel="stylesheet" />
+    <link href="stylesheet/login.css" rel="stylesheet" />
+    <style>
+        .loginBg {
+  -webkit-filter: blur(5px); /* Safari 6.0 - 9.0 */
+  filter: blur(5px);
+}
+    </style>
+</head>
+    
+<body>
+<div class="loginBg">
+
+    </div>
+    <form id="frmFeedbackForm">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title" style="color:#87e2cdf7">
+                    Feedback
+                    <div class="title-border" style="background:#87e2cdf7"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 3rem;">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2"><span style="font-family:Verdana;font-size: 2.4rem; font-weight:bold; float:left;margin-top:1rem;color:hsl(180, 100%, 50%);box-shadow: 10px 10px 10px 0px;">Roll Number</span></div>
+                <div class="col-md-2">
+                   
+                    <input type="number" placeholder="type here .." style="height: 3.5rem;margin-top: 1rem;box-shadow: 5px 6px 5px 0px;cursor:pointer" class="col-md-12 inputFeild rollnumber" required="required" onkeyup="validRoll(this.value)" id="rollnumber" />
+                </div>
+                <div class="col-md-2">
+                    <select id="txtTeacherCode" onchange="rollnumberBox(this.value)" style="height: 3.5rem;margin-top: 1rem;box-shadow: 10px 10px 10px 0px;" class="col-md-12 inputFeild" required="required"><option>- Teacher -</option></select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-info btn-sm" style="margin-top: 1.2rem;box-shadow: 10px 10px 10px 0px darkslategrey;" onclick="getFeedbackQuestion()" id="btnSearch">Search</button>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+    </form>
+    <form id="frmTeacherList" style="display:none;">
+    <div class="row">
+        <div class="col-md-12" style="top: 4rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <hr style="margin-top: 0.5rem;" />
+
+                <div class="row">
+            <div class="col-md-12" style="top: 1rem;">
+                <img style="margin-left: 40%;height: 70px;width: 90px;" src="images/eraLogo.png" alt="Era University"/>
+                </div>
+            </div>
+                <div style="margin-top: 2rem;" class="tableBody"></div>
+                <!--<div class="table-responsive" style="margin-top: 2px; height:35rem;">
+                    <table id="dtFeedbackQuestion" class="table table-bordered table-hover">
+                        <thead>
+                            <tr style="color:#06352a;background-color:#f8f9fb;font-family:verdana">
+                                <td class="td_Id" style="display:none"></td>
+                                <td class="td_Sno" style="width:5rem;">SNo</td>
+                                <td class="td_Question">Question</td>
+                                <td class="td_Rating" style="width:15rem">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;5</td>
+                            </tr>
+                        </thead>
+                        <tbody style="background:#808080;"></tbody>
+                    </table>
+                </div>-->
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12" style="top:5rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-2"><span style="font-family:Verdana;font-size: 1.6rem; font-weight:bold; float:right;color: hsl(67, 8%, 78%);">Additional Feedback</span></div>
+            <div class="col-md-5">
+                <!--<input type="text" class="col-md-12 inputFeild" id="txtTeacherode" placeholder="Teacher Name" required="" onchange="getAutoCompleteList()" /><br />-->
+                
+                <textarea placeholder="start typing ..." rows="2" class="col-md-12" id="txtremark"></textarea>
+            </div>
+            
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+
+         <div class="row">
+        <div class="col-md-12" style="top:5rem;">
+            <div class="col-md-6"></div>
+             <div class="col-md-2" style="margin-top:5px;">
+                <button type="button" class="btn btn-success btn-sm" style="background-color:#163e16" onclick="submitFeedbackForm()" id="Button1">Submit</button>
+                <button type="button" class="btn btn-warning btn-sm" style="background-color:#755d3b" onclick="clearAllControls(clearControls())" id="Button2">Reset</button>
+            </div>
+            </div>
+             </div>
+    </form>
+   
+   <marquee style="width:85%;color:red;font-weight:bold;text-align:center;margin-top: 8%;font-size:20px"  width="400" height="200" behavior="alternate" >Your Feedback is purely confidential, it will not be shared with anybody</marquee>
+      
+       
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="assets/js/jquery.min.js"></script>
+    <script src="javascript/studentFeedback.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,207 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/img/apple-icon.png">
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!-- <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />-->
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>
+        Student Thesis Progress Report
+    </title>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
+
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+    <link rel="stylesheet" href="stylefile.css" type="text/css" media="print">
+    <script src="../javascript/script.js"></script>
+    <style>
+        .a4 {
+            width: 305mm;
+            height: 400mm;
+            background-color: white;
+            border: 1px solid;
+            margin-left: 14%;
+            margin-top: 2%;
+            margin-bottom: 2%;
+            font-family: verdana;
+            margin-right: 17%;
+        }
+
+        td {
+            border: 1px solid black !important;
+        }
+
+        th {
+            border: 1px solid black !important;
+        }
+
+        label {
+            font-weight: 800 !important
+        }
+
+        @media print {
+            table {
+                border: solid #000 !important;
+                border-width: 1px 0 0 1px !important;
+            }
+
+            th, td {
+                border: solid #000 !important;
+                border-width: 0 1px 1px 0 !important;
+            }
+        }
+        .form-control {
+            border: 1px solid #21252991!important;
+        }
+    </style>
+</head>
+
+<body class="">
+    <div class="wrapper ">
+        <div id="header"></div>
+        <div class="main-panel">
+            <!-- Navbar -->
+            <div id="includedContent"></div>
+            <!-- End Navbar -->
+            <!--<button style="float: right;margin-top:5%;margin-right:1%;" onclick="printDiv('printMe')"><img src="../../images/print.png" alt="Print"> </button>-->
+            <div class="content a4" id="printMe">
+                <div>
+                    <div class="row">
+                        <div class="col-md-12" style="text-align: center;">
+                            <h2> <strong>Progress Report Form</strong></h2>
+                            <h5>Era`s Lucknow Medical College & Hospital,Lucknow</h5>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                          <div class="col-md-4"><label><strong>Title Of The Thesis protocol:</strong></label></div><div class="col-md-8">
+                            <!--<input id="txtTitle" type="text" class="form-control" />-->
+                            <textarea id="txtTitle" name="w3review" rows="4" class="form-control" readonly>
+
+                            </textarea>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-4"><label><strong>Student Name:</strong></label></div><div class="col-md-8">
+                              <input id="txtStudentName" type="text" class="form-control"  readonly/></div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-4"><label><strong>Chief Guide Name:</strong></label></div><div class="col-md-8"><input id="txtCguide" type="text" class="form-control" readonly /></div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-4"><label><strong>Co-Guide Name:</strong></label></div><div class="col-md-8"><input id="txtCoGuide" type="text" class="form-control" readonly /></div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-4"><label><strong>Ethical Approval Date:</strong></label></div><div class="col-md-8"> <input type="date" class="col-md-12 inputFeild form-control"  id="txtEthicalDate" required="required" /></div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-4"><label><strong>Progress Date:</strong></label></div><div class="col-md-8">
+                              <input type="date" class="col-md-12 inputFeild form-control" id="txtProgressDate" required="required" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <label><strong>Target schedule(Planned & Achived as per Time-Line Submitted)</strong></label>
+                        </div>
+                        <table id="dtThesisTimeSchedule" class="table table-bordered" style="border:1px solid black;">
+                            <thead>
+                                <tr>
+                                    <th class="td_Id" rowspan="2" style="text-align:center;">Id</th>
+                                    <th class="td_timeSchedule" rowspan="2" style="text-align:center;">Time Schedule</th>
+                                    <th colspan="2" style="text-align:center;">Period</th>
+                                </tr>
+                                <tr><th class="td_Planned" style="text-align:center;">Planned</th>
+                                <th class="td_Achieved" style="text-align:center;">Achieved</th></tr>
+                            </thead>
+                            <tbody>
+                                <!--<tr><td>Procurement Lab Ware,Kits</td><td></td><td></td></tr>
+                                <tr><td>Proforma Preparation & Logistics</td><td></td><td></td></tr>
+                                <tr><td>Patient`s (Numbers) Snrolment</td><td></td><td></td></tr>
+                                <tr><td>Total Sample Size</td><td></td><td></td></tr>
+                                <tr><td>Sample Collection</td><td></td><td></td></tr>
+                                <tr><td>Sample Analysis</td><td></td><td></td></tr>
+                                <tr><td>Data Analysis</td><td></td><td></td></tr>
+                                <tr><td>Result</td><td></td><td></td></tr>
+                                <tr><td>Research Paper Writing Status</td><td></td><td></td></tr>-->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!--<div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-4"><label><strong>Signature Of Student:</strong></label></div><div class="col-md-8"><span>-----------------------------------------------</span></div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-4"><label><strong>Signature & verified by Guide:</strong></label></div><div class="col-md-8"><span>-----------------------------------------------</span></div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-4"><label><strong>Signature by Incharge Medical Education:</strong></label></div><div class="col-md-8"><span>-----------------------------------------------</span></div>
+                        </div>
+                    </div>-->
+                   <div class="row" style="text-align:center">
+                       <div class="col-md-12">
+                           <div class="" style="margin-top:2rem">
+
+                               <img style="width: 15vh" onclick="insertThesisProgressDetails()" id="btnSearch" src="../images/submit_btn.png" />
+                               <img style="width: 15vh" onclick="ResetAll()" id="btnSearch" src="../images/reset_btn.png" />
+
+                               <!--<button onclick="finalConfirm()">Confirm Result</button>-->
+                           </div>
+                       </div>
+                   </div>
+                </div>
+
+                <div class="row" style="margin-top:40px">
+                    <div class="col-md-12 table-responsive" style=" width: 305mm; height: 90mm;">
+                        <table id="dtThesisDetails" class="table table-bordered" >
+                            <thead>
+                                <tr>
+                                    <th class="td_Sno" style="width:6%">Sno.</th>
+                                    <th class="td_title" style="width:60%">Thesis Title</th>
+                                    <th class="td_studentId" style="width:14%">Student Id</th>
+                                    <th class="td_submitDate" style="width:14%">Submit Date</th>
+                                    <th class="td_Action" style="width:6%">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    <!--   Core JS Files   -->
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/thesisProgressReport.js"></script>
+    <script src="../assets/js/core/jquery.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+    <script src="assets/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+    <script src="assets/js/paper-dashboard.min.js?v=2.0.0" type="text/javascript"></script>
+    <script>
+        $(function () {
+            $("#includedContent").load("top.html");
+        });
+    </script>
+
+</body>
+
+</html>

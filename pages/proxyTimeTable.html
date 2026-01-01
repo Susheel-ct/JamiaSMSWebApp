@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Proxcy Time Table </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+  
+    <style>
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmProxcyTimeTable">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Proxy Time Table
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!--..... Session List .....-->
+                        <div class="col-md-3">
+                            <strong>Session <span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild" onchange=""></select>
+                        </div>
+                        <!--..... Course List .....-->
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required="required" onchange="getSemList(); getgroupList();">
+                                <option value="">--Select--</option>
+                            </select>
+                        </div>
+                        <!--..... Semester List .....-->
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild"><option value="">--Select--</option></select>
+                            </div>
+                        </div>
+                        <!--..... Class Group List .....-->
+                        <div class="col-md-3">
+                            <strong>Class Group</strong>
+                            <select id="group" title="Group" onchange="" class="col-md-12  inputFeild" required><option value="">--Select--</option> </select>
+                        </div>
+                        <!--..... Date From .....-->
+                        <div class="col-md-3">
+                            <strong>Date From<span style="color:red">*</span></strong>
+                            <input type="date" id="dateFrom" class="col-md-12 inputFeild" required />
+                        </div>
+                        <!--..... Date To .....-->
+                        <div class="col-md-3">
+                            <strong>Date To<span style="color:red">*</span></strong>
+                            <input type="date" id="dateTo" class="col-md-12 inputFeild" required />
+                        </div>
+                        <!--..... Search Button .....-->
+                        <div class="col-md-3">
+                            <div class=" btnss">
+                                <div class="searchbtn1" id="submit" onclick="getalltimeTable();" style="margin-top: 15px;"><i class="fa fa-search"></i>Search</div>
+                                <div class="resetbtn1" onclick="clearControls()" id="btnReset" style="margin-top: 15px;"><i class="fa fa-refresh"></i> Reset</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+      
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:51vh;">
+
+                    <!--..... Data Table Bind Here .....-->
+                    <table id="dtTimeTable" class="table table-striped" style="margin-top:40px;display:none;">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.No.</td>
+                                <td class="td_date">Lecture Date</td>
+                                <td class="td_time">Lecture Time</td>
+                                <td class="td_subject">Subject</td>
+                                <td class="td_teacherName">Teacher Name</td>
+                                <td class="td_isproxcy">IsProxcy</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- Modal Popup for Add teacher -->
+    <div id="modalStudentInfo" class="modal custompopup" style="width:40% !important" tabindex="-1" role="dialog">
+        <p id="heading" class="printheading">Proxy Timetable</p>
+        <div class="fieldsec" style="margin-bottom: 2rem !important; ">
+            <!-- Teacher Selection -->
+            <div class="row mb-12">
+                <div class="col-md-3">
+                    <strong>Teacher<span style="color:red;">*</span></strong>
+                </div>
+                <div class="col-md-9">
+                    <select id="ddlTeacher" class="form-control" required>
+                    </select>
+                </div>
+            </div>
+            <!-- Remark Input -->
+            <div class="row mb-12" style="margin-top:2rem !important;">
+                <div class="col-md-3">
+                    <strong>Remark<span style="color:red;">*</span></strong>
+                </div>
+                <div class="col-md-9">
+                    <textarea id="txtRemark" class="form-control" placeholder="Type here...." maxlength="250" rows="3" required style="border:1px dashed #007d4440 !important; color: #817e7e !important;"></textarea>
+                </div>
+            </div>
+            <div class="row mb-12">
+                <div class=" btnss">
+                    <div class="savebtn1" id="submit" onclick="submitProxyTimetable();" style="margin-left:585px;"><i class="fa fa-check-circle-o"></i>Submit</div>
+
+                    <div style="display:none" id="btnSave">Save</div>
+                </div>
+            </div>
+        </div>
+        <a href="javascript" rel="modal:close" class="btn closebtn"><i class="fa fa-times"></i></a>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+     
+        <table id="dtproxcyTimeTable" class="table table-bordered table-striped table-hover" style="margin-top:2rem;display:none;">
+            <thead>
+                <tr class="">
+                    <td class="td_srno">S.No.</td>
+                    <td class="teacherName">Teacher Name</td>
+                    <td class="remark">Remark</td>
+                    <td class="action">Action</td>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/proxyTimeTable.js"></script>
+</body>
+</html>
+
+
+

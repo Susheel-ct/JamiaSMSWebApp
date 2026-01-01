@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Course Wise Fee Installment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+        .feeAmount {
+            border: 1px dashed #007d4440;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="CourseWiseFeeInstallment">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Course Wise Fee Installment
+                </div>
+            </div>
+            <div class="col-md-12" style="margin-top:1rem">
+                <div class="fieldsec">
+                    <!-- ..... Batch List .....-->
+                    <div class="col-md-2">
+                        <strong>Batch<span style="color:red">*</span> </strong>
+                        <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">--Selct--</option></select>
+                    </div>
+                    <!-- ..... Session List .....-->
+                    <div class="col-md-2">
+                        <strong>Session<span style="color:red">*</span> </strong>
+                        <select id="ddlSession" style="height:32px;font-size:13px" class="col-md-12 form-control" required="required"><option value="">--Select--</option></select>
+                    </div>
+                    <!-- ..... Course List .....-->
+                    <div class="col-md-2">
+                        <strong>Course<span style="color:red">*</span></strong>
+                        <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required onchange="getTotalCourseFee();"><option value="">--Selct--</option></select>
+                    </div>
+                    <!-- ..... Currency List .....-->
+                    <div class="col-md-2">
+                        <strong>Currency<span style="color:red">*</span></strong>
+                        <select id="ddlcurrency" title="Currency" class="col-md-12 inputFeild" required onchange="getTotalCourseFee();"><option value="">--Selct--</option></select>
+                    </div>
+                    <!-- ..... Has Installment .....-->
+                    <div class="col-md-2">
+                        <strong>Has Installment Plan<span style="color:red">*</span></strong>
+                        <select id="ddlInstallmentPlan" onchange="showDropdown()" class="col-md-12 inputFeild" required>
+                            <option value="" disabled selected>--Selct--</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>
+                    <!-- ..... Total Course Fees .....-->
+                    <div class="col-md-2">
+                        <strong>Total Course Fees</strong>
+                        <input type="text" class="col-md-12 inputFeild" id="txttotalCourseFees" required="required" />
+                    </div>
+                </div>
+            </div>
+            <!-- ..... For Add Row Start here .....-->
+            <div id="inputFormRow" class="col-md-12 ">
+                <div class="fieldsec elogBook">
+                    <!-- ..... Session List .....-->
+                    <!--<div class="col-md-2">
+                        <strong>Session<span style="color:red">*</span> </strong>
+                        <select id="ddlSession0" style="height:32px;font-size:13px" class="col-md-12 form-control" required="required"><option value="">--Select--</option></select>
+                    </div>-->
+                    <!-- ..... Has Installment .....-->
+                    <!--<div class="col-md-2">
+                        <strong>Has Installment Plan<span style="color:red">*</span></strong>
+                        <select id="ddlInstallmentPlan0" onchange="showDropdown(0)" class="col-md-12 inputFeild" required>
+                            <option value="" disabled selected>--Selct--</option>
+                            <option value="1">Yes</option>
+                            <option value="0">No</option>
+                        </select>
+                    </div>-->
+                    <!-- ..... Installment No .....-->
+                    <div class="col-md-2 installmentNo" style="display:none;">
+                        <strong>Installment No<span style="color:red">*</span></strong>
+                        <select id="ddlInstallmentNo0" class="col-md-12 inputFeild" required><option value="">--Selct--</option></select>
+                    </div>
+                    <!-- ..... Installment Amount .....-->
+                    <div class="col-md-2">
+                        <strong>Installment Amount<span style="color:red">*</span></strong>
+                        <input type="number" min="0" class="col-md-12 inputFeild" id="installmentAmt0" required="required" />
+                    </div>
+                    <!-- Due Date -->
+                    <div class="col-md-2" id="dateDue0">
+                        <strong>Due Date<span style="color:red">*</span></strong>
+                        <input type="date" id="txtDuedate0" class="col-md-12 inputFeild" required />
+                    </div>
+                    <div class="col-md-2" id="newRow" style="margin-top: 25px;">
+                        <div id="newRow"></div>
+                        <button id="addRow" type="button" class="btn btn-info" style="line-height: 1.0em;">Add Row</button>
+                        <!--<button id="addRow" type="button" class="btn btn-info" style="line-height: 1.0em;"><i class="fa fa fa-plus"></i></button>-->
+                    </div>
+                </div>
+            </div>
+            <!--.....Submit and Reset Button .....-->
+            <div class="col-md-12 btnss">
+                <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                <div class="savebtn1" onclick="saveCourseWiseFee()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                <div class="savebtn1" onclick="UpdateFee()" style="display:none;"><i class="fa fa-check-circle-o"></i>Update</div>
+                <div style="display:none" id="btnSave">Save</div>
+            </div>
+        </form>
+
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/CourseWiseFeeInstallment.js"></script>
+    <!--<script>
+        $(document).ready(function () {
+            // Add new row
+            let count = 0;
+            $("#addRow").click(function () {
+                // Create new row HTML
+                ++count;
+                var newRow = `
+
+                     <div class="fieldsec row-item" style="margin-top:1rem">
+                        <div class="col-md-2">
+                            <strong>Session<span style="color:red">*</span> </strong>
+                            <select id="ddlSession`+ count+`" style="height:32px;font-size:13px" class="col-md-12 form-control" required="required"><option value="">Session*</option></select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Has Installment Plan<span style="color:red">*</span></strong>
+                            <select id="ddlInstallmentPlan`+ count + `" onchange="showDropdown(` + count +`)"  class="col-md-12 inputFeild" required>
+                                <option value="" disabled selected>--Selct--</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3" style="display:none;" id="installmentNo`+count+`">
+                            <strong>Installment No<span style="color:red">*</span></strong>
+                            <select id="ddlInstallmenNo`+ count + `" class="col-md-12 inputFeild" required><option value="">--Selct--</option></select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Installment Amount</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="installmentAmt`+count+`" required="required" />
+                        </div>
+                        <div class="col-md-2" id="dateDue`+ count +`" style="display:none;">
+                            <strong>Due Date<span style="color:red">*</span></strong>
+                            <input type="date" class="col-md-12 inputFeild" id="txtDuedate`+ count+`" required />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-danger removeRow" style="margin-top: 20px;">Remove</button>
+                        </div>
+                    </div>
+                `;
+                // Append the new row to inputFormRow
+                $("#inputFormRow").append(newRow);
+            });
+
+            // Remove row on button click
+            $(document).on('click', '.removeRow', function () {
+                $(this).closest('.row-item').remove();
+            });
+        });
+
+
+        var showDropdown = function (id) {
+            alert(1)
+            if ($('#ddlInstallmentPlan' + id).val() == 1) {
+                alert(id)
+                $('#ddlInstallmenNo' + id).show();
+                $('#installmentNo' + id).show();
+                $('#dateDue' + id).show();
+            }
+            else {
+                $('#installmentNo' + id).hide();
+                $('#dateDue' + id).hide();
+            }
+
+
+
+        }
+
+    </script>-->
+</body>
+</html>
+
+

@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MBBS COPY DETAILS </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentMarksReport">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    MBBS Copy Details
+                </div>
+            </div>
+
+
+            <div class="fieldsec">
+                    <div class="col-md-3">
+                        <strong>Session</strong>
+                        <select id="ddlSession" class="col-md-12 inputFeild" onchange="getSubjectList()"></select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <strong>Course</strong>
+                        <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList(),getPaperType()"></select>
+                    </div>
+                    <div id="divSemester">
+                        <div class="col-md-3">
+                            <strong>Semester</strong>
+                            <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList()"></select>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Exam Type</strong>
+                        <select id="ddlExamType" class="col-md-12 inputFeild"></select>
+                    </div>
+                    <div id="divProfessional" style="display:none">
+                        <div class="col-md-3">
+                            <strong>Professional</strong>
+                            <select id="ddlProfessional" class="col-md-12 inputFeild"></select>
+                        </div>
+                    </div>
+
+ 
+                    <div class="col-md-3">
+                        <strong>Subject</strong>
+                        <select id="ddlSubjectss" class="col-md-12 inputFeild"></select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <strong>Paper Type</strong>
+                        <select id="ddlPaperType" class="col-md-12 inputFeild"><option value="">-- Select --</option></select>
+                    </div>
+                    <div class="col-md-3">
+                        <strong>Barcode</strong> <br>
+                        <div style="background-color: white; padding: 3px 10px; border-radius: 3px; margin-top: 5px; border: 1px dashed #007d4440;">
+                            <label class="radio-inline" style="font-size: 14px !important;">
+                                <input checked="checked" type="radio" name="ddlBarCode" value="1">Yes
+                            </label>
+                            <label class="radio-inline" style="font-size: 14px !important;">
+                                <input type="radio" name="ddlBarCode" value="0">No
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <strong>From </strong>
+                        <input type="date" class="col-md-12 inputFeild" id="txtFromDate" />
+                    </div>
+
+                    <div class="col-md-3">
+                        <strong>To </strong>
+                        <input type="date" class="col-md-12 inputFeild" id="txtToDate" />
+                    </div>
+                 
+            </div>
+
+            <div class="btnss">
+                <div class="searchbtn1" onclick="getStudentMarksReport()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+            </div>
+
+            <hr>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <strong>Date of Examination </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="txtExamDate" />
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class=" btnss btn1 btn2">
+                                <div class="resetbtn1"  onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                                <div class="savebtn1"  onclick="updateStudentBarcode()" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+    <div id="studentMarksReport" style="display:none1;">
+        <div class="row">
+            <div class="col-md-12">
+                    <div class="table-responsive commontbl"  style="max-height:21vh;">
+                        <table id="dtStudentMarksReport" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_id" style="display:none"></td>
+                                    <td class="td_sno">SNo</td>
+                                    <td class="td_EnrollmentNo">Enrollment No</td>
+									 <td  class="td_StudentId">Roll Number</td>
+									 <td style="display:none" class="td_StudentIdText">Student Id textbox</td>
+                                    <td class="td_Name">Name</td>                                   
+                                    <td  id="barcode" class="td_barcode">Barcode</td>
+                                    <td id="absent" class="td_absent" style="cursor: default;">Attendance/IsDetained</td>
+                                </tr>
+								
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                
+            </div>
+        </div>
+    </div>
+
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/mbbsStudentMarks.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+	<script>
+	$("input[type='radio']").click(function(){
+	var radio=$("input[name=ddlBarCode]:checked").val();
+	//alert(radio);
+	if (radio=="0"){
+		
+		$('.td_barcode').hide();		
+	}
+	if (radio=="1"){
+		
+		$('.td_barcode').show();		
+	}
+	});
+	</script>
+
+</body>
+</html>

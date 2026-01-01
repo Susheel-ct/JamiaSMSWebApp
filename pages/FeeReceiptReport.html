@@ -1,0 +1,491 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>FEE RECEIPT REPORT</title>
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../javascript/script.js"></script>
+    <script>
+    
+
+
+        $(document).ready(function () {
+            getFeeReceiptDtails();
+        });
+
+        var getFeeReceiptDtails = function () {
+            var obj = {
+                receiptNo: localStorage.getItem('receiptNumber')
+            }
+            $.ajax({
+                url: baseURL + "FeeReceivedDetails/PrintFeeReceipt",
+                method: "POST",
+                data: JSON.stringify(obj),
+                contentType: "application/json; charset=utf-8",
+                headers: {
+                    accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                },
+                success: function (response) {
+                    console.log(response);
+                    if (response.status == 1) {
+                        //$(".wrapper").remove();
+                        //var row = $(".wrapper").clone();
+                        //$.each(response.responseValue.studentFeeMaster, function (i) {
+                        var val = response.responseValue.studentFeeMaster[0];
+                        $('#lblCollegeName').text(val.collegeName);
+                        $('#lblCourseName').text(val.courseName);
+                        $('#lblCollegeAddress').text(val.collegeAddress);
+                        $('#lblFax').text(val.faxNo);
+                        $('#lblPhone').text(val.phone);
+                        $('#lblTodayDate').text(val.todayDate);
+                        $('#lblSemesterName').text(val.semester);
+                        $('#lblCourse').text(val.courseName);
+                        $('#lblReceiptNo').text(val.receiptNo);
+                        $('#lblEnrollment').text(val.enrollmentNo);
+                        $('#lblStudentId').text(val.studentId);
+                        $('#lblName').text(val.studentName);
+                        $('#lblCareoff').text(val.fatherName);
+                        $('#lblStudentAddress').text(val.currentAddress);
+                       /* $('#lblTotalFeeAmount').text(val.totalFeeAmount);*/
+                        $('#lblTotalFeeAmount').text(val.totalPaybleAmount);
+                        $('#lblPreviousBalance').text(val.previousBalance);
+                        $('#lblPenalty').text(val.latePaymentCharges);
+                        $('#lblAmountInWord').text(val.receiptAmount);
+
+                        $('#lblPaidAmount').text(val.receiptAmount);
+
+                        price_in_words(val.receiptAmount);
+                        $('#lblTotalBalAmount').text(val.totalBalanceAmount);
+
+                        $(".feeTypeList tbody tr").remove();
+                        var row = $(".feeTypeList thead tr").clone();
+                        $.each(response.responseValue.feeTypeDetails, function (i) {
+                            $('.feeType', row).text(this.feeType);
+                            $('.discountAmount').text(val.totalDiscount);
+                            $('.paidAmount').text(val.totalPaybleAmount);
+                            $('#lblTotalPaidAmount').text(val.totalPaybleAmount);
+                            $('.dueDate', row).text(this.dueDate);
+                            $('.feeAmount', row).text(this.feeAmount);
+                            //$('.discountAmount', row).text(this.totalDiscount);
+
+                            $(".feeTypeList tbody").append(row);
+                            row = $(".feeTypeList thead tr:last").clone();
+                        });
+
+                        $(".pay-mode tbody tr").remove();
+                        var row = $(".pay-mode thead tr").clone();
+                        $.each(response.responseValue.feePaymentDetail, function (i) {
+                            $('.td_paymentMode', row).text(this.paymentMode);
+                            $('.td_paidAmount', row).text(this.paymentAmount);
+                            $('.td_bankName', row).text(this.bankName);
+                            $('.td_branchName', row).text(this.bankBranch);
+                            $('.td_chequeDate', row).text(this.chequeDate);
+                            $('.td_chequeNo', row).text(this.chequeNo);
+                            ////$('#lblCashMode', row).text(this.paymentMode);
+                            //$('#lblChequeNo', row).text(this.chequeNo);
+                            //$('#lblPaymentDate', row).text(this.paymentDate);
+                            //$('#lblPaidAmountWord', row).text(this.paymentAmount);
+                            //$('#lblPayAmount', row).text(this.paymentAmount); paidAmount
+                            ////$('#lblChequeName').text(val.chequeName);lblTotalPaidAmount
+                            //$('#lblChequeDate', row).text(this.chequeDate);
+                            //$('#lblBankBranch', row).text(this.bankBranch);
+                            //$('#lblBankName', row).text(this.bankName);
+                            $(".pay-mode tbody").append(row);
+                            row = $(".pay-mode thead tr:last").clone();
+                        });
+
+                        //if (val.totalDiscount == 0) {
+                        //    $('#trDiscount').hide();
+                        //}
+                        //if (val.penaltyAmount == 0) {
+                        //    $('#trPenalty').hide();
+                        //}
+                        //if (val.paymentMode == 'Cash') {
+                        //    $('#cheque').hide();
+                        //}
+                        //if (val.paymentMode == 'Cheque') {
+                        //    $('#cash').hide();
+                        //}
+                        window.print();
+                    }
+
+                }
+            });
+        }
+
+    </script>
+    <!--<script src="../javascript/FeeReceiptReport.js"></script>  -->
+    <link rel="icon" href="../images/fee_Receipt.png" type="image/png">
+    <style>
+        .wrapper {
+            width: 100%;
+            border: 1px solid #808080;
+            box-sizing: border-box;
+            font-family: Palatino Linotype;
+            border-radius: 3px;
+            /*font-family: Verdana;*/
+        }
+
+        .head {
+            width: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+            padding-top: 2px;
+        }
+
+        .logo {
+            width: 20%;
+            float: inherit;
+            box-sizing: border-box;
+            padding-left: 5px;
+            text-align: center;
+            margin-left: 250px;
+            margin-top:15px;
+        
+        }
+
+            .logo img {
+                width:200px;
+            }
+
+        .proprietor {
+            width: 80%;
+            float: right;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .font-w1 {
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .font-w2 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .stu-detail {
+            width: 100%;
+            box-sizing: border-box;
+            padding-left: 5px;
+            margin-top: 1px;
+        }
+
+            .stu-detail .table-stu-detail {
+                width: 100%;
+                font-size: 12px;
+            }
+
+                .stu-detail .table-stu-detail th {
+                    text-align: left;
+                }
+
+        .fee-details {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 1px;
+        }
+
+            .fee-details .tablefee-details {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 12px;
+            }
+
+                .fee-details .tablefee-details th {
+                    border: 1px solid #808080;
+                    text-align: left;
+                    padding-left: 5px;
+                }
+
+                .fee-details .tablefee-details td {
+                    border: 1px solid #808080;
+                    padding-left: 5px;
+                }
+
+        #right-none {
+            border-right: none;
+        }
+
+        #left-none {
+            border-left: none;
+        }
+
+        .pay-mode {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px;
+        }
+
+            .pay-mode .table-pay-mode {
+                width: 100%;
+                font-size: 12px;
+            }
+
+                .pay-mode .table-pay-mode th {
+                    text-align: left;
+                }
+
+        .sign {
+            padding-left: 5px;
+            width: 100%;
+            font-size: 14px;
+            overflow: hidden;
+        }
+
+            .sign div {
+                float: right;
+                padding: 10px;
+            }
+
+        #print-button {
+            box-sizing: border-box;
+            width: 100px;
+            background: #337AB7;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            padding: 8px;
+        }
+
+        @media print {
+            #print-button {
+                display: none;
+            }
+        }
+
+        .note {
+            margin: 5px 8px;
+            font-size: 12px;
+        }
+
+            .note ol {
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+            }
+    </style>
+</head>
+
+<body>
+    <div align="right">
+        <!--<div onclick="window.print();" id="print-button">Print Fee Receipt</div>-->
+    </div>
+    <div class="wrapper">
+        <div class="head">
+            <div class="logo">
+                <img src="../images/Eralogonew.png" />
+
+            </div><!-- End of logo-->
+            <div class="proprietor">
+                <div class="font-w3" style="margin-right:150px"><label id="lblCollegeAddress"></label></div>
+                <div style="margin-right:150px">Phone: <label id="lblPhone"></label>, Fax: <label id="lblFax"></label></div>
+                <div class="font-w1" style="margin-right:150px"><label id="lblCollegeName"></label></div>
+
+                <div class="font-w2" style="margin-top:5px;margin-right:150px">Fee Reciept</div>
+
+            </div><!-- End of proprietor-->
+        </div><!--End of head-->
+        <div class="stu-detail">
+            <table class="table-stu-detail">
+                <tr>
+                    <th>Reciept Date</th>
+                    <td><label id="lblTodayDate"></label></td>
+                    <th>Student Id </th>
+                    <td><label id="lblStudentId"></label></td>
+
+                </tr>
+                <tr>
+                    <th>Receipt No</th>
+                    <td><label id="lblReceiptNo"></label></td>
+                    <th>Name</th>
+                    <td><label id="lblName"></label></td>
+                    
+
+                </tr>
+                <tr>
+
+                    <!--<th>Enrollment No</th>
+    <td><label id="lblEnrollment"></label></td>-->
+                    <th>Course</th>
+                    <td><label id="lblCourse"></label></td>
+                    <th>Father's Name</th>
+                    <td><label id="lblCareoff"></label></td>
+
+                </tr>
+                <tr>
+                  
+                    <th>Semester</th>
+                    <td><label id="lblSemesterName"></label></td>
+                    <th>Address</th>
+                    <td><label id="lblStudentAddress"></label></td>
+                </tr>
+            </table>
+        </div><!--End of stu-detail-->
+        <br />
+        <div>
+            <table class="feeTypeList" style="width:100%;" Rules="Rows" border="1">
+                <thead>
+                    <tr>
+                        <td class="feeType">Fee Type</td>
+                        <td class="dueDate">Due Date</td>
+                        <td class="feeAmount">Fee Amount</td>
+
+
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <br />
+
+        <div class="fee-details">
+            <table class="tablefee-details">
+                <tr>
+                    <th id="left-none">Semester Fee </th>
+                    <td id="right-none"><label id="lblTotalFeeAmount"></label></td>
+                </tr>
+                <!--<tr>
+        <th id="left-none">Total Paid Amount</th>
+        <td id="right-none"><label id="lblTotalPaidAmount"></label></td>
+    </tr>-->
+
+
+                <tr>
+                    <th id="left-none"> Previous Balance</th>
+                    <td id="right-none"><label id="lblPreviousBalance"></label></td>
+                </tr>
+                <tr id="trPenalty">
+                    <th id="left-none">Penalty (Rs.)</th>
+                    <td id="right-none"><label id="lblPenalty"></label></td>
+                </tr>
+                <tr>
+                    <th id="left-none"> Semester Fee Paid </th>
+                    <td id="right-none"><label id="lblPaidAmount"></label></td>
+                </tr>
+
+                <tr>
+                    <th id="left-none">Total Balance Amount</th>
+                    <td id="right-none"><label id="lblTotalBalAmount"></label></td>
+                </tr>
+
+
+
+            </table>
+        </div><!--End of fee-details-->
+    <div>
+        <strong>Payment Details:</strong>
+    </div>
+        <div>
+            <table class="pay-mode" id="paymentDetail" style="width:100%;" Rules="Rows" border="1">
+                <thead>
+                    <tr>
+                        
+                        <td class="td_paymentMode">Payment Mode</td>
+                        <td class="td_paidAmount">Paid Amount</td>
+                        <td class="td_bankName">Bank Name</td>
+                        <td class="td_branchName">Branch Name</td>
+                        <td class="td_chequeDate">Cheque Date</td>
+                        <td class="td_chequeNo">Cheque No</td>
+                        
+
+
+                    </tr>
+                    
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th id="left-none">Amount In Word</th>
+                <td id="right-none"><label id="lblAmountInWord"></label></td>
+            </tr>
+        </thead>
+    </table>
+        <div class="note">
+            <div><strong>NOTE :</strong></div>
+            <ol>
+                <li>The Cheque is subject to realisation</li>
+                <li>The Cheque/Demand Draft in favour of Era's Lucknow Medical Collage. Payable at Lucknow</li>
+            </ol>
+
+        </div><!--End of pay-mode-->
+        <div class="sign">
+            <div><strong>Signature:</strong> ---------------------------------------</div>
+        </div>
+    </div><!--End of wrapper-->
+
+
+</body>
+
+<script>
+    function price_in_words(price) {
+        //alert(price);
+        var sglDigit = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"],
+            dblDigit = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"],
+            tensPlace = ["", "Ten", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"],
+            handle_tens = function (dgt, prevDgt) {
+                return 0 == dgt ? "" : " " + (1 == dgt ? dblDigit[prevDgt] : tensPlace[dgt])
+            },
+            handle_utlc = function (dgt, nxtDgt, denom) {
+                return (0 != dgt && 1 != nxtDgt ? " " + sglDigit[dgt] : "") + (0 != nxtDgt || dgt > 0 ? " " + denom : "")
+            };
+
+        var str = "",
+            digitIdx = 0,
+            digit = 0,
+            nxtDigit = 0,
+            words = [];
+        if (price += "", isNaN(parseInt(price))) str = "";
+        else if (parseInt(price) > 0 && price.length <= 10) {
+            for (digitIdx = price.length - 1; digitIdx >= 0; digitIdx--) switch (digit = price[digitIdx] - 0, nxtDigit = digitIdx > 0 ? price[digitIdx - 1] - 0 : 0, price.length - digitIdx - 1) {
+                case 0:
+                    words.push(handle_utlc(digit, nxtDigit, ""));
+                    break;
+                case 1:
+                    words.push(handle_tens(digit, price[digitIdx + 1]));
+                    break;
+                case 2:
+                    words.push(0 != digit ? " " + sglDigit[digit] + " Hundred" + (0 != price[digitIdx + 1] && 0 != price[digitIdx + 2] ? " and" : "") : "");
+                    break;
+                case 3:
+                    words.push(handle_utlc(digit, nxtDigit, "Thousand"));
+                    break;
+                case 4:
+                    words.push(handle_tens(digit, price[digitIdx + 1]));
+                    break;
+                case 5:
+                    words.push(handle_utlc(digit, nxtDigit, "Lakh"));
+                    break;
+                case 6:
+                    words.push(handle_tens(digit, price[digitIdx + 1]));
+                    break;
+                case 7:
+                    words.push(handle_utlc(digit, nxtDigit, "Crore"));
+                    break;
+                case 8:
+                    words.push(handle_tens(digit, price[digitIdx + 1]));
+                    break;
+                case 9:
+                    words.push(0 != digit ? " " + sglDigit[digit] + " Hundred" + (0 != price[digitIdx + 1] || 0 != price[digitIdx + 2] ? " and" : " Crore") : "")
+            }
+            str = words.reverse().join("");
+            strAll = str + ' Only';
+            strCaps = strAll.toUpperCase();
+            $('#lblAmountInWord').text(strCaps);
+            //$('#lblAmountInWord').text(strCaps); 
+
+
+        } else str = "";
+        return str;
+
+    }
+
+    //alert(price_in_words(2160000));
+</script>
+</html>

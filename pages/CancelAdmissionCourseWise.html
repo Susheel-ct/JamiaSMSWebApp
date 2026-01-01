@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>CANCEL ADMISSION</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmReceiveInstallmentFee">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9 title">Cancel Admission Course Wise <div class="title-border"></div></div>
+                </div>
+            </div>
+        <div class="row">
+            <div class="col-md-12" >
+                <div class="col-md-2"></div>
+                <div class="col-md-3">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Enrollment No /Name <span style="color: red">*</span> </span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtEnrollmentNo" placeholder="Search Student Enrollment No or Name" required="" onchange="getAutoCompleteList()"/>
+                </div>
+                <div class="col-md-3">
+                    <button type="button" onclick="getStudentDetails()" class="btn btn-success btn-sm" id="btnSearch" style="margin-top: 3rem;">Search</button>
+                    <button type="button" onclick="clearAllControls(clearControls())" class="btn btn-success btn-sm btn-warning" id="btnReset" style="margin-top: 3rem;">Reset</button>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9"><hr style="margin-top:0.5rem;" /></div>
+            </div>
+        </div>
+    </form>
+    <div id="studentInfo" style="display:none;">
+        <div class="row">
+        <div class="col-md-12" style="margin-top: 0.8rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Name </span>
+                <input type="text" class="col-md-12 inputFeild" id="txtStudentName" readonly="readonly" />
+            </div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Student Code</span>
+                <input type="text" class="col-md-12 inputFeild" id="txtStudentCode"  readonly="readonly"/>
+            </div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Enrollment No</span>
+                <input type="text" class="col-md-12 inputFeild" id="txtEnrollmentNumber" readonly="readonly"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12" style="top: -1rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course </span>
+                <input type="text" class="col-md-12 inputFeild" id="txtCourse" readonly="readonly" />
+            </div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Total Fee Amount </span>
+                <input type="text" class="col-md-12 inputFeild" id="txtTotalFeeAmount" readonly="readonly" />
+            </div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Total Discount</span>
+                <input type="text" class="col-md-12 inputFeild" id="txtDiscount" readonly="readonly" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12" style="top: -2rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Total Paid Amount </span>
+                <input type="text" class="col-md-12 inputFeild" id="txtPaidAmount" readonly="readonly" />
+            </div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Total Balance Amount </span>
+                <input type="text" class="col-md-12 inputFeild" id="txtBalanceAmount" readonly="readonly" />
+            </div>
+            <div class="col-md-3">
+                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Cancel Reason </span>
+                <input type="text" class="col-md-12 inputFeild" id="txtCancelReason" />
+            </div>
+        </div>
+        <div class="col-md-12">
+            <div class="col-md-5"></div>
+            <div class="col-md-2">
+                <button type="button" onclick="btnCancelAdmission()" class="btn btn-danger btn-sm">Cancel</button>
+            </div>
+            <div class="col-md-5"></div>
+        </div>
+    </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/CancelAdmissionCourseWise.js"></script>
+</body>
+</html>

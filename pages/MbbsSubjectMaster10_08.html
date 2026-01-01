@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT MARKS</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmStudentMarksUpdate">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    COURSE SUBJECTS
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>
+		
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>   
+				<input type="hidden" id="ddlId"/>
+                <div class="col-md-3">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course</span>
+                    <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()">
+					</select>
+                
+                </div>
+                <div id="divSemester">
+                    <div class="col-md-3">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Semester</span>
+                        <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getExamLists()"></select>
+                    </div>
+                </div>
+
+				 <div id="">
+                    <div class="col-md-3">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Subject</span>
+                        <select id="ddlSubjectss" class="col-md-12 inputFeild" ><option>--select--</option></select>
+                    </div>
+                </div>
+                               
+            </div>		
+
+			 <div class="col-md-12">
+			 <div class="col-md-2"></div>  
+
+				<div id="">
+                    <div class="col-md-3">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Paper Type</span>
+                        <select id="ddlPaperType"  class="col-md-12 inputFeild" >
+						</select>
+                    </div>
+                </div>
+
+				<div id="">
+                    <div class="col-md-3">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Min Marks</span>
+                        <input type="number" class="col-md-12 inputFeild" id="minMarks" placeholder="Min Marks"/>
+                    </div>
+                </div>
+
+				<div id="">
+                     <div class="col-md-3">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Max Marks</span>
+                        <input type="number" class="col-md-12 inputFeild" id="maxMarks" placeholder="Max Marks"/>
+                    </div>
+                </div>
+
+			 </div>
+
+            <div class="col-md-12">
+                <div class="col-md-5"></div>
+						 <div class="col-md-2">
+			   <button type="button" class="btn btn-warning btn-sm" onclick="clearAllControls()" id="btnReset" style="margin-top:3rem;width: 49%;">Reset</button>
+                    <button type="button" onclick="submitSubject()" class="btn btn-danger btn-sm" id="btnSubmit" style="margin-top:3rem;width: 49%;">Submit</button>
+					
+                    <button type="button" onclick="updateSubject()" class="btn btn-danger btn-sm" id="btnupdate" style="margin-top:3rem;width: 49%;display:none;float: right;">Update</button>
+			  </div>
+            </div>
+
+            </div>		
+			
+			
+    </form>
+    <div id="studentMarksUpdate">
+        <div class="row">
+            <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <div class="table-responsive">
+                        <table id="mbbssubjectUpdate" class="table table-bordered table-striped table-hover">
+                            <thead>
+                                <tr class="info">  
+								 <td class="td_id">id</td>                                    
+									<td class="td_course">Course</td>
+									<td class="td_semester">Semester</td>
+									<td class="td_subject">Subject</td>
+									<td class="td_papertype">Paper Type</td>
+									<td class="td_min">Min Marks</td>
+									<td class="td_max">Max Marks</td>
+									<td class="td_action">Action</td>
+                                </tr>
+								
+                            </thead>
+                            <tbody></tbody>
+
+                        </table>						
+						
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/MbbsSubjectMaster.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+	<script>
+	$("input[type='radio']").click(function(){
+	var radio=$("input[name=ddlBarCode]:checked").val();
+	//alert(radio);
+	if (radio=="0"){
+		
+		$('.td_barcode').hide();		
+	}
+	if (radio=="1"){
+		
+		$('.td_barcode').show();		
+	}
+	});
+	</script>
+
+</body>
+</html>

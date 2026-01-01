@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title> Release Online Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <div class="mid">
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Release Online Result
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            Course
+                            <select style="height:32px;font-size:13px" id="ddlCourse" class="col-md-12 form-control" onchange="getSemList();"><option>--Course--</option></select>
+
+                        </div>
+                        <div id="divSemester">
+                            <div class="col-md-2">
+                                Semester
+                                <select style="height:32px;font-size:13px" id="ddlSemester" class="col-md-12 form-control" onchange="getStudentDetails();"><option value="">--Semester--</option></select>
+                            </div>
+                        </div>
+                        <div id="divBatch">
+                            <div class="col-md-2">
+                                Batch
+                                <select style="height:32px;font-size:13px" id="ddlBatch" class="col-md-12 form-control" onchange="getStudentDetails();"><option value="">--Batch--</option></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            Session
+                            <select style="height:32px;font-size:13px" id="ddlSession" class="col-md-12 form-control" onchange="getStudentDetails();"><option>--Session--</option></select>
+                        </div>
+                        <div class="col-md-2">
+                            Exam Type
+                            <select style="height:32px;font-size:13px" id="ddlExamType" class="col-md-12 form-control" onchange="getStudentDetails();">
+                                <option value="">--Exam Type --</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-2">
+                            Declaration Date
+                            <input title="To Date" placeholder="(DD/MM/YYYY)" onmouseover="(this.type='date')" onmouseout="(this.type='text')" type="text" class="col-md-12 inputFeild" id="txtdeclarationDate" />
+                        </div>
+                        <div class="col-md-2">
+                            Exam Start Date
+                            <input title="To Date" placeholder="(DD/MM/YYYY)" onmouseover="(this.type='date')" onmouseout="(this.type='text')" type="text" class="col-md-12 inputFeild" id="txtexamStartDate" />
+                        </div>
+                        <div class="col-md-2">
+                            Notice No.
+                            <input placeholder="Notice No." type="text" class="col-md-12 inputFeild" id="txtnoticeno" />
+                        </div>
+
+                        <div class="col-md-2">
+                            Valid Date
+                            <input title="To Date" placeholder="(DD/MM/YYYY)" onmouseover="(this.type='date')" onmouseout="(this.type='text')" type="text" class="col-md-12 inputFeild" id="txtvalidDate" />
+                        </div>
+                    </div>
+
+                    <div class="btnss btn2">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+
+        <div id="studentMarksUpdate">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive" style="max-height:25vh;">
+                        <table id="dtStudentList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_id">SNo</td>
+                                    <td class="td_Enroll">Enrollment No</td>
+                                    <td class="td_name">Student Name</td>
+                                    <td class="td_studentId" style="display:none!important;">id</td>
+                                    <td class="td_course">Course</td>
+                                    <td class="td_semester">Semester</td>
+                                    <td class="td_batch">Batch</td>
+                                    <td class="td_session">Session</td>
+                                    <td class="td_ExamType">Exam Type</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="btnss"  id="divSubmit" style="display:none;" >
+                        <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="insertMarksheetDetails();" id="btnSubmit" ><i class="fa fa-check-circle-o"></i>Submit</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/onlineResultRelease.js"></script>
+
+    <script>
+
+        $("#checkAll").click(function () {
+            $('input:checkbox').not(this).prop('checked', this.checked);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,218 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Supplementry Exam Fee</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+   
+</head>
+
+
+<body>
+    <div id="header"></div>
+    <main id="page-content-wrapper" role="main">
+        <form id="frmSupplementryExamFee">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9 title">
+                        Supplementry Exam Fee
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-4">
+                        <span class="forr-mting">Student Code /Name <span style="color: red">*</span> </span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtStudentCode" placeholder="Search Student Code or Name" required="" onchange="getAutoCompleteList()" />
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="button" onclick="getStudentDetails()" class="btn btn-success btn-sm" id="btnSearch" style="margin-top: 3rem;">Search</button>
+                        <button type="button" class="btn btn-warning btn-sm" onclick="clearAllControls()" id="btnReset" style="margin-top: 3rem;">Reset</button>
+
+                    </div>
+                </div>
+            </div>
+
+            <div id="feeDetail" style="display:none;">
+
+                <div class="row">
+                    <div class="col-md-12" style="margin-top: 0.8rem">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-3">
+                            <span class="forr-mting">Name </span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtStudentName" readonly />
+                        </div>
+                        <div class="col-md-3">
+                            <span class="forr-mting">Father Name</span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtFather" readonly />
+                        </div>
+                        <div class="col-md-3">
+                            <span class="forr-mting">Enrollment No</span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtEnrollmentNumber" readonly />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="top:-1rem;">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course </span>
+
+                            <input type="text" class="col-md-12 inputFeild" id="txtCourse" onchange="getSemList()" readonly />
+                        </div>
+
+                        <div class="col-md-3">
+                            <span class="forr-mting">Semester  </span>
+                            <select id="ddlSemester" class="col-md-12 inputFeild" required="required"></select>
+                            <!-- <input type="text" class="col-md-12 inputFeild" id="" readonly />-->
+                        </div>
+                        <div class="col-md-3">
+                            <span class="forr-mting">Examination Session </span>
+                            <select id="ddlSession" class="col-md-12 inputFeild" onchange="getSuppleSubject()" required="required"></select>
+                            <!--  <input type="text" class="col-md-12 inputFeild" id="txtSession" readonly />-->
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row" style="display:none" id="subjectDetails">
+                    <div class="col-md-12" style="margin-top: 1rem">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-9">
+                            <div class="table-responsive" style="margin-top: 2px;">
+                                <labl>List of Supplementary Subject</labl>
+                                <table id="dtSubjectList" class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <td class="td_srNo">SNo</td>
+                                            <td class="td_subjectId" style="display:none">Subject Id</td>
+                                            <td class="td_subjectCode">Subject Code</td>
+                                            <td class="td_name">Subject Name</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-1"></div>
+                    </div>
+                </div>
+                <div class="row border">
+                    <div class="col-md-12" style="top:-2rem;">
+                        <div class="col-md-2"></div>
+
+
+
+                        <div class="col-md-3">
+                            <span class="forr-mting">Total Fee Amount </span>
+                            <input type="number" class="col-md-12 inputFeild" id="txtTotalFeeAmount" readonly />
+                        </div>
+                        <!--<div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Total Paid Amount </span>
+                            <input type="number" class="col-md-12 inputFeild" id="txtTotalPaidAmount" readonly  />
+                        </div>-->
+                        <div class="col-md-3">
+                            <span class="forr-mting">Submission Date </span>
+                            <input type="date" class="col-md-12 inputFeild" id="submissionDate" />
+                        </div>
+                        <div class="col-md-3">
+                            <span class="forr-mting">Payment Mode</span>
+                            <select id="ddlPaymentMode" class="col-md-12 inputFeild" onchange="showHideDiv();">
+                                <option value="Cash">Cash</option>
+                                <option value="Cheque">Cheque</option>
+                                <option value="DD">DD</option>
+                                <option value="NEFT">NEFT</option>
+                                <option value="RTGS">RTGS</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="top:-2rem;">
+                        <div class="col-md-2"></div>
+
+
+                    </div>
+                </div>
+
+        </form>
+        <form id="frmPaymentMode">
+            <div id="divPaymentMode">
+                <div class="row">
+                    <div class="col-md-12" style="top:-2rem;">
+                        <div class="col-md-2"></div>
+                        <!--<div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Payment Mode</span>
+                            <select id="ddlPaymentMode" class="col-md-12 inputFeild" required="required">
+                                <option value="Cash">Cash</option>
+                                <option value="Cheque">Cheque</option>
+                                <option value="NEFT">NEFT</option>
+                                <option value="RTGS">RTGS</option>
+                            </select>
+                        </div>-->
+                        <div class="col-md-3">
+                              <span class="forr-mting" id="chequeName">Cheque Name</span>
+                            <input type="text" id="txtChequeName" class="col-md-12 inputFeild" required />
+                        </div>
+                        <div class="col-md-3">
+                            <span class="forr-mting" id="chequeNo">Cheque No </span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtChequeNo" required />
+                        </div>
+                        <div class="col-md-3">
+                             <span class="forr-mting" id="chequeDate">Cheque Date </span>
+                            <input type="date" class="col-md-12 inputFeild" id="txtChequeDate" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12" style="top:-2rem;">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-3">
+                            <span class="forr-mting" id="">Bank Name </span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtBankName" required />
+                        </div>
+                        <div class="col-md-3">
+                            <span class="forr-mting">Branch Name </span>
+                            <input type="text" class="col-md-12 inputFeild" id="txtBranchName" required />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-3">
+                    <img style="width: 16vh" onclick="submitFee()" id="" src="../images/submit_btn.png" />
+                    <div style="display:none" id="btnSave">Save </div>
+                    <!--<a href="SupplementryFeeReceipt.html"></a>-->
+                </div>
+            </div>
+        </div>
+
+        </div>
+        </main>
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/supplementryExamFee.js"></script>
+        <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+</body>
+</html>

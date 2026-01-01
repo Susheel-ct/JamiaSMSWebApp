@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Attendance Report Datewise Summary</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style type="text/css">
+
+        table#dtAttendenceList {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+            table#dtAttendenceList td {
+                border: transparent;
+                padding: 2px 3px;
+            }
+
+        tr.srAndTile td {
+            border: 1px solid black;
+        }
+
+
+        @media print {
+
+            #dtAttendenceList {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+                #dtAttendenceList td {
+                    border: transparent;
+                    padding: 2px 3px;
+                }
+
+                #dtAttendenceList tr.srAndTile td {
+                    border: 1px solid black !important;
+                }
+
+            * {
+                -webkit-print-color-adjust: exact;
+            }
+
+
+            #printMe {
+                display: block;
+            }
+
+            a[href]:after {
+                content: none !important;
+            }
+
+            #section-to-print {
+                position: absolute;
+                left: 10px;
+                top: 0px;
+            }
+
+            .print_area {
+                width: 99%;
+                border: 1px solid;
+                margin-left: 0;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            .bg_pattern {
+                background: url('../images/eraLogo.png') repeat
+            }
+
+            .watermark {
+                margin-top: 10%;
+            }
+
+
+            #padding td {
+                padding: 3px
+            }
+
+            .bg {
+                background-color: #525659
+            }
+
+            .a4 {
+                width: 210mm;
+                height: auto;
+                background-color: white;
+                border: 1px solid;
+                margin-left: 20%;
+                margin-top: 2%;
+                margin-bottom: 2%;
+                font-family: verdana;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmstudentAttendanceReport">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Attendance Report Datewise Summary
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <input type="hidden" id="ddlId" />
+                            <strong>Session<span style="color:red">*</span></strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild" required></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" title="Course" onchange="getSemList();getgroupList();" class="col-md-12 inputFeild" required><option value="">Course</option></select>
+                        </div>
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getLectureList();"><option value="">Semester</option></select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Class Group </strong>
+                            <select id="group" title="Group" onchange="getLectureList();" class="col-md-12 inputFeild"> </select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Subject<span style="color:red">*</span></strong>
+                            <select id="ddlSubjectss" title="Subject" class="col-md-12 inputFeild" required></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Subject Type </strong>
+                            <select id="subjectType" class="col-md-12 inputFeild" required>
+                                <option value="0">All</option>
+                                <option value="1">Lecture</option>
+                                <option value="2">Practical</option>
+                                <option value="3">Clinical</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Date From<span style="color:red">*</span></strong>
+                            <input type="date" id="dateFrom" class="col-md-12 inputFeild" required />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Date To<span style="color:red">*</span></strong>
+                            <input type="date" id="dateTo" class="col-md-12 inputFeild" required />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Name Left</strong>
+                            <input type="text" id="nameLeft" class="col-md-12 inputFeild" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Footer Left</strong>
+                            <input type="text" id="footerLeft" class="col-md-12 inputFeild" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Name Right</strong>
+                            <input type="text" id="nameRight" class="col-md-12 inputFeild" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Footer Right</strong>
+                            <input type="text" id="footerRight" class="col-md-12 inputFeild" />
+                        </div>
+                    </div>
+                    <div class="btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="searchbtn1" onclick="getDateWiseAttendance();" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="printarea" style="position:relative;">
+            <div id="studentAttendendenceReport" style="display:none;">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="just" style="justify-content:right;">
+                            <div class="btn disallowbtn" onclick="printReport()">Print <i class="fa fa-print "></i> </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table id="dtAttendenceList" class="table table-striped" style="border-collapse: collapse;">
+                                <thead>
+                                    <tr>
+                                        <td colspan="8">
+                                            <div class="head">
+                                                <div class="report-heding" style="text-align:center;">
+                                                    <div class="p-2" style="margin-bottom: -10px;">
+                                                        <img style="margin-left:0px;" src="../images/Eralogonew.png" id="logo" />
+                                                        <hr style="border-top: 2px solid darkgray;width:278px;">
+                                                    </div>
+                                                    <div class="p-2" style="padding-bottom: 60px">
+                                                        <h4 style="font-weight: bold;font-size:20px; text-align:center;
+                                                         margin-bottom:15px;margin-top:10px;">
+                                                            Attendance Report Date Wise Summary
+                                                        </h4>
+                                                        <div style="font-weight: bold;font-size:15px;float:left;
+                                                         text-align:left;padding-left: 10px;">
+                                                            Course :<span id="courseName"></span>
+                                                            <br />
+                                                            Date
+                                                            <span id="fromdate2"></span> To
+                                                            <span id="todate2"></span>
+                                                        </div>
+                                                        <div style="font-weight: bold;font-size:15px;float:right;
+                                                         text-align:left;padding-right: 10px;">
+                                                            Group :
+                                                            <span id="groupName"></span>
+                                                            <br />
+                                                            Subject Type :<span id="td_subjectType"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr class="srAndTile">
+                                        <td class="td_sno" rowspan="2" style="text-align:center;border:1px solid;">S.No</td>
+                                        <td class="td_punchid" rowspan="2" style="text-align:center;border:1px solid;">
+                                            Punching Id
+                                        </td>
+                                        <td class="td_name" rowspan="2" style="text-align:center;border:1px solid;">
+                                            Name
+                                        </td>
+                                        <td colspan="3" style="text-align:center;border:1px solid;" class="td_subjectName">
+                                        </td>
+                                        <td class="td_percentage" rowspan="2" style="text-align:center;border:1px solid;">
+                                            Percentage
+                                        </td>
+                                        <td class="td_remark" rowspan="2" style="text-align:center;border:1px solid;">
+                                            Remark
+                                        </td>
+                                    </tr>
+                                    <tr class="srAndTile">
+                                        <td class="td_totalcount" style="text-align:center;border-bottom:1px solid black;
+                                          border-right: 1px solid black;">
+                                            TC
+                                        </td>
+                                        <td class="td_totalPresent" style="text-align:center;border-bottom:1px solid black;
+                                           border-right: 1px solid black;">
+                                            TP
+                                        </td>
+                                        <td class="td_totalabsent" style="text-align:center;border-bottom:1px solid black;
+                                            border-right: 1px solid black;">
+                                            TA
+                                        </td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot id="td_tfoot" style="display:none;">
+                                    <tr>
+                                        <td colspan="3">
+                                            <div style="text-align:center; font-size:17px; font-weight:600; padding-top:30px;">
+                                                <div id="nameLeft-ft"></div>
+                                                <div id="nameright_ft"></div>
+                                            </div>
+                                        </td>
+                                        <td colspan="5">
+                                            <div style="text-align:center; font-size:17px; font-weight:600; padding-top:30px;">
+                                                <div id="footerLeft_ft"></div>
+                                                <div id="footeright_ft"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/attendanceReportDatewiseSummary.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+    <script type="text/javascript">
+        var printReport = function () {
+            $('#td_tfoot').show();
+            var divToPrint = document.getElementById('printarea');
+            var style = "<style>";
+            style = style + "#dtAttendenceList {width: 100%;font: 0.7rem calibri;}";
+            style = style + "thead { font-weight:bold;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+            $('#td_tfoot').hide();
+        }
+    </script>
+</body>
+</html>

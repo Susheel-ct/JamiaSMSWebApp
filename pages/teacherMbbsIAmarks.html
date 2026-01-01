@@ -1,0 +1,169 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MBBS Internal Assesment Marks</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <form id="frmStudentMarksReport">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    MBBS Internal Assesment Marks
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top:2rem">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="col-md-12">
+                        <div style="border:1px solid #928770;height:200px;padding:20px 0px 0px 0px;border-radius: 5px;">
+                            <div class="col-md-12">
+                                <!--.......Session........-->
+                                <div class="col-md-2">
+                                    <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem">Session</span>
+                                    <select id="ddlSession" class="col-md-12 inputFeild" onchange="getSubjectList()"></select>
+                                </div>
+                                <!--.......Course........-->
+                                <div class="col-md-3">
+                                    <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem">Course</span>
+                                    <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList(),getPaperType()"></select>
+                                </div>
+                                <!--.......Semester........-->
+                                <div id="divSemester">
+                                    <div class="col-md-2">
+                                        <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Semester</span>
+                                        <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList()"></select>
+                                    </div>
+                                </div>
+                                <!--.......Exam Type........-->
+                                <div class="col-md-2">
+                                    <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem">Exam Type</span>
+                                    <select id="ddlExamType" class="col-md-12 inputFeild"></select>
+                                </div>
+                                <!--.......Professional........-->
+                                <div id="divProfessional" style="display:none">
+                                    <div class="col-md-2">
+                                        <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Professional</span>
+                                        <select id="ddlProfessional" class="col-md-12 inputFeild"></select>
+                                    </div>
+                                </div>
+                                <!--.......Subject........-->
+                                <div class="col-md-3">
+                                    <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem">Subject</span>
+                                    <select id="ddlSubjectss" class="col-md-12 inputFeild"></select>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <!--.......Paper Type........-->
+                                <div class="col-md-2">
+                                    <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Paper Type</span>
+                                    <select id="ddlPaperType" class="col-md-12 inputFeild"><option value="">-- Select --</option></select>
+                                </div>
+                                <!--.......From Date........-->
+                                <div class="col-md-2">
+                                    <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem">From </span>
+                                    <input type="date" class="col-md-12 inputFeild" id="txtFromDate" />
+                                </div>
+                                <!--.......To Date........-->
+                                <div class="col-md-2">
+                                    <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem">To </span>
+                                    <input type="date" class="col-md-12 inputFeild" id="txtToDate" />
+                                </div>
+                                <!--.......Search Button........-->
+                                <div class="col-md-4" style="margin-top:3.8rem">
+                                    <img style="width: 14vh;" onclick="clearAllControls()" id="btnReset" src="../images/reset_btn.png" />
+                                    <img style="width: 14vh" onclick="getStudentMarksReport()" id="btnSearch" src="../images/Search.png" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row examdetailsubmit" style="margin-top: 2rem; display: none;">
+            <div class="col-md-12 ">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="col-md-12">
+                        <!-- .......Name of Examination........ -->
+                        <div class="col-md-2">
+                            <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem">Date of Examination </span>
+                            <input type="date" class="col-md-12 inputFeild" id="txtExamDate" />
+                        </div>
+                        <!-- .......In time........ -->
+                        <div class="col-md-2 intime">
+                            <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem"> Exam In Time</span>
+                            <input type="time" class="col-md-12 inputFeild" id="txtInTime" placeholder="hh:mm:ss" />
+                        </div>
+                        <!-- .......Out Time........ -->
+                        <div class="col-md-2 outtime">
+                            <span style="font-family: Verdana; font-size: 1.3rem; float: left; margin-top: 1rem">Exam Out Time</span>
+                            <input type="time" class="col-md-12 inputFeild" id="txtoutTime" placeholder="hh:mm:ss" />
+                        </div>
+                        <div class="col-md-3" style="margin-top:3.5rem">
+                            <img style="width: 16vh;" onclick="updateStudentBarcodeIA()" id="btnSubmit" src="../images/submit_btn.png" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div id="studentMarksReport" style="display:none;">
+        <div class="row">
+            <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="table-responsive">
+                        <table id="dtStudentMarksReport" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_id" style="display:none"></td>
+                                    <td class="td_sno">SNo</td>
+                                    <td class="td_EnrollmentNo">Enrollment No</td>
+                                    <td class="td_StudentId">Roll Number</td>
+                                    <td style="display:none" class="td_StudentIdText">Student Id textbox</td>
+                                    <td class="td_Name">Name</td>
+                                    <td id="absent" class="td_absent" style="cursor: default;">Attendance/IsDetained</td>
+                                    <td class="td_marks">MARKS</td>
+                                    <td style="font-size:12px;display:none;" id="maxMarks" class="td_makmarks">Maximum Marks</td>
+                                    <td style="text-align:center;font-size:12px" class="message"></td>
+                                    <td class="td_selectAll" style="text-align:center;position: sticky;">
+                                        Is Eligible
+                                        <input name="radio" value="Select All" type="checkbox" id='checkall' onclick="checkall();" />
+                                    </td>
+                                </tr>
+
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/teacherMbbsIAmarks.js"></script>
+</body>
+</html>

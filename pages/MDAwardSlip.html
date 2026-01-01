@@ -1,0 +1,141 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MD/DIPLOMA AWARD SLIP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+    <form id="frmStudentMarksUpdate">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12 title mainh">
+                    MD/DIPLOMA AWARD SLIP
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="fieldsec">
+                    <div class="col-md-3">
+                        <select id="ddlSession" class="col-md-12 form-control" onchange="getExamList();"></select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select id="ddlCourse" class="col-md-12 form-control" onchange="getExamList();"></select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select id="examType" class="col-md-12 form-control" onchange="getExamList();">
+                            <option value="">Exam Type*</option>
+                            <option value="1">Main</option>
+                            <option value="2">Supple</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select id="ddlPaperList" class="col-md-12 form-control">
+                            <option value="">Select Paper*</option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="btnss">
+                    <div class="searchbtn1" onclick="getAwardSlip()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                </div>
+
+            </div>
+
+          
+
+        </div>
+         
+
+
+</form>
+
+
+
+    <div id="studentMarksUpdate" style="display:none;">
+        <div class="row">
+            <div class="col-md-12" style="margin-top:2rem">
+                <div class="col-md-12">
+                    <button type="button" onclick="printReport()" class="btn btn-primary btn-sm" style="text-align:center;">Print</button>
+                    <div class="table-responsive" id="printarea">
+                        <h3 style="text-align: center;font-weight: bold;">ERA UNIVERSITY</h3>
+                        <p style="text-align: center;">Sarfarazganj, Hardoi Road, Lucknow-226003</p>
+                        <div style="font-size: 14px; cursor: default; font-weight: bold; text-align: center; margin-top: 10px;">
+                            <span id="collegeName"></span>
+                            <br>
+                            <span id="courseName"></span>&nbsp; <span id="session"></span>
+
+                            <br>
+                            <span id="paperName"></span>
+                            Award Sheet  &nbsp;(Main)
+                            <br>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="dtStudentMarksUpdate" class="table table-striped" rules="All" width="100%" border="1">
+                                <thead>
+                                    <!--<tr id="headerTop" style="text-align:center;">
+                    <td colspan="5" style="font-size: 14px; cursor: default; font-weight: bold; text-align: center; margin-top: 10px;">
+                        <span id="collegeName"></span>
+                        <br>
+                        <span id="courseName"></span>&nbsp; <span id="session"></span>
+
+                        <br>
+                        <span id="paperName"></span>
+                        Award Sheet  &nbsp;(Main)
+                    </td>
+                </tr>-->
+                                    <tr>
+                                        <td class="td_sno">SNo.</td>
+
+                                        <td class="td_enrolmentNo">Enrollment No</td>
+                                        <td class="td_rollNo">Roll Number</td>
+                                        <td class="td_barcode">Barcode</td>
+                                        <td class="td_obtmark">Obtained Mark</td>
+                                    </tr>
+
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/MDAwardSlip.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+   
+
+</body>
+</html>

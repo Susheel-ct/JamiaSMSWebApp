@@ -1,0 +1,521 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>hamdard registration form</title>
+    <!--<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">-->
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="../stylesheet/jamiahamdard.css" rel="stylesheet" />
+    <!-- font-family -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@200;300&family=Outfit:wght@200;300;400;500&display=swap"
+          rel="stylesheet">
+    <style>
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="main-table" style="padding: 10px; width: 100%; max-width: 900px; margin: auto;background: #dfeaff8a;">
+        <div class="anualform">
+            <table class="table" style="width:100%;">
+                <!--Heading-->
+                <tr>
+                    <td colspan="6">
+                        <div class="mainflx">
+                            <div class="logohamdard">
+                                <img src="../images/JMI_Logo1.png" alt="logo" style="width: 75px;" />
+                            </div>
+                            <div class="addreddinfo">
+                                <h3>JAMIA HAMDARD </h3>
+                                <h4> HAMDARD NAGAR, NEW DELHI-110062 </h4>
+                                <h6>APPLICATION FORM FOR THE ANNUAL/SUPPLEMENTARY/ </h6>
+                                <h6>
+                                    SEMESTER EXAMINATION <span style="width: 270px; border-bottom: 1px dashed black; display: inline-block;" class="semId"></span>
+                                </h6>
+                                <h6>
+                                    OF<span style="width: 260px; border-bottom: 1px dashed black; display: inline-block;" id="courseName"></span>PROGRAMME OF
+                                    STUDY
+                                </h6>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <!--Roll No And Enrolment No-->
+                    <td colspan="3">
+                        <div class="rollnobox">
+                            <div>
+                                <strong>Roll No.    </strong><span style="width: 180px; border-bottom: 1px dashed black; display: inline-block; font-weight: bold;" id="txtrollno"></span>
+                            </div>
+                            <div>(To be given by Office)</div>
+                            <div style="padding-top: 10px;">
+                                <strong>Enrolment No    </strong><span style="width: 132px; border-bottom: 1px dashed black; display: inline-block; font-weight: bold;" id="enrollmentNo"></span>
+                            </div>
+                        </div>
+                        <!--<div>-->
+                    </td>
+                    <!--Photo-->
+                    <td colspan="3">
+                        <div>
+                            <div class="affixpicc" id="photo">
+                                <h3>
+                                    Recent<br> Passport
+                                    size <br> Photograph
+                                </h3>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <!--Application Start Here-->
+                <tr>
+                    <td colspan="6">
+                        <div class="controler">
+                            <div><strong>Controller of Examinations</strong></div>
+                            <div>Jamia Hamdard</div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        <div class="request-para">
+                            <div>Sir,</div>
+                            <p>
+                                I request you to please permit me to appear at the <span style="width: 250px; border-bottom: 1px dashed black; display: inline-block;" class="semId"></span>
+                                Examination of Jamia Hamdard to be held in the month of  <span style="width: 162px; border-bottom: 1px dashed black; display: inline-block;" id="examMonth"> </span>
+                                I have
+                                pursued a regular course and fulfil other requirements qualifying me for appearing In the said
+                                examination / I have to appear as an ex-student. The examination fee of Rs
+                                <span style="width: 172px; border-bottom: 1px dashed black; display: inline-block;" id="fess"></span>
+                                has been deposited and the original Receipt No
+                                <span style="width: 88px; border-bottom: 1px dashed black; display: inline-block;" id="receiptNo"></span>
+                                Dated  <span style="width: 85px; border-bottom: 1px dashed black; display: inline-block;" id="date"></span>
+                                is attached herewith. Other particulars are given overleaf.
+
+                            </p>
+                        </div>
+                        <div class="signatrcandiate"><div id="sign"></div><br /><em><strong>Signature of the Candidate</strong></em></div>
+                        <div class="signatrcandiate">
+                            <strong>Name</strong> <span style="width: 143px; border-bottom: 1px dashed black; display: inline-block;" class="name"></span>
+                        </div>
+
+                    </td>
+                </tr>
+                <!--Certificate-->
+                <tr>
+                    <td colspan="6">
+                        <div class="paramain">
+                            <div class="certificate1"><strong>CERTIFICATE</strong></div>
+                            <div class="certificate-paragrph">
+                                <p>
+                                    Certified that the candidate is a regular student/ex-student and has completed the required,
+                                    attendance
+                                    of lectures, practicals etc. The conduct of the candidate is satisfactory and he/she is eligible to
+                                    appear in the examination mentioned above. The information furnished by the candidate overleaf has
+                                    been
+                                    verified from the available record Photo graph and signature of the candidate on the form are
+                                    attested.
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <!--Date and Dean-->
+                <tr>
+                    <td colspan="3">
+                        <div class="datemain">
+                            Date: <span style="width: 143px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                        </div>
+                    </td>
+                    <td colspan="3">
+                        <div class="datemaindean" style="text-align: right;">
+                            Dean
+                        </div>
+                    </td>
+                </tr>
+                <!--Note-->
+                <tr>
+                    <td colspan="6">
+                        <div class="topbordr">
+                            <p><span> <strong>NOTE: </strong></span></p>
+                            <p>
+                                *Certificate regarding attendance will be provisional and can be withdraw st any
+                                time before the
+                                examination or during the examination, if the candidat fails to attend the required lectures, practicals
+                                etc., by the end of the session
+                            </p>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <table class="table" style="width:100%; page-break-before: always;">
+                <tr>
+                    <td colspan="6">
+                        <div class="particular-txt"><strong>PARTICULARS TO BE FILLED IN BY THE CANDIDATE</strong></div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">1.</td>
+                    <td colspan="5">
+                        <div class="details">
+                            Name of the candidate Mr/Miss/Mrs    <span style="width: 490px; border-bottom: 1px dashed black; display: inline-block;" class="name"></span>
+                            <div> (in block letters)(This must be the same as was written on the Enrollment Form)</div>
+                        </div>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">2.</td>
+                    <td>
+                        <div class="details">
+                            Date of Birth    <span style="width: 160px;border-bottom:1px dashed black;display:inline-block;" id="dob"></span>
+                            (in words)    <span style="width: 410px;border-bottom:1px dashed black;display:inline-block;" id="dobWord"></span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">3.</td>
+                    <td>
+                        Year and Date of Admission to the Programme of Study    <span style="width: 410px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">4.</td>
+                    <td>
+                        <div class="details">
+                            Permanent Address    <span style="width: 580px; border-bottom: 1px dashed black; display: inline-block;" id="address"></span>
+                            <span style="width: 674px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">5.</td>
+                    <td>
+                        <div class="details">
+                            Address for Correspondence    <span style="width: 541px; border-bottom: 1px dashed black; display: inline-block;" class="corresponding"></span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">6.</td>
+                    <td>
+                        <div class="details">
+                            Do you belong to Scheduled Caste/Scheduled Tribe?    <span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span>If yes,specify<span style="width: 235px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">7.</td>
+                    <td>
+                        <div class="details">
+                            Father's Name    <span style="width: 621px; border-bottom: 1px dashed black; display: inline-block;" id="fatherName"></span>
+                        </div>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">8.</td>
+                    <td>
+                        Mother's Name    <span style="width: 619px; border-bottom: 1px dashed black; display: inline-block;" id="motherName"></span>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">9.</td>
+                    <td>
+                        <div class="details">
+                            Guardian's Name and Address    <span style="width: 528px; border-bottom: 1px dashed black; display: inline-block;" id="guardianName"></span>
+                            <span style="width: 714px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 3%; vertical-align: top;">10.</td>
+                    <td>
+                        <div class="details">
+                            The following particulars should be filled in if the candidate has appeared/absented in
+                            the examination(s)
+                            of Jamia Hamdard in previous year(s).
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <!-- <td style="width: 3%; vertical-align: top;"></td> -->
+                    <td colspan="6" style="margin-bottom: 0px; padding-bottom: 0px;">
+                        <table class="table child" style="width: 100%;">
+
+                            <thead>
+                                <tr>
+                                    <th>Examination</th>
+                                    <th>Year of Exam</th>
+                                    <th>Roll No.</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                </tr>
+                                <tr>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                    <td><span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <!--Subject Table-->
+                <tr>
+                    <td colspan="6" style="margin-top: 0px; padding-top: 0;">
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 3%; vertical-align: top;">11.</td>
+                                <td colspan="5">Subjects/Papers in which the candidate wishes to be examined.</td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <!-- <td style="width: 3%; vertical-align: top;"></td> -->
+                    <td colspan="6" style="margin-top: 0px; padding-top: 0;">
+                        <table class="child" id="tblSubject">
+                            <thead>
+                                <tr>
+                                    <td class="paperNo">Paper No.</td>
+                                    <td class="title">Title of Paper</td>
+                                    <td class="year">Year</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        <table style="width: 100%; margin-top: 10px;">
+                            <tr>
+                                <td style="width: 40%;">
+                                    <div><strong>Verified as above</strong></div>
+                                </td>
+                                <td style="width: 60%;">
+                                    <div class="signatrcandiate">
+                                        <em>
+                                            <strong>
+                                                Signature of the
+                                                Candidate
+                                            </strong>
+                                        </em>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6" style="vertical-align: middle;">
+                        <div style="display: flex;justify-content: space-between; align-items: center;">
+                            <div class="main-addrs"> <span><strong>(Head of the Deptt./Dean of the Faculty)</strong></span></div>
+                            <div class="main-addrs">
+                                <div class="addrs">
+                                    <strong>Name    </strong><span style="width: 204px; border-bottom: 1px dashed black; display: inline-block;" class="name"></span>
+                                </div>
+                                <div class="addrs">
+                                    <strong>Local Address    </strong><span style="width: 150px; border-bottom: 1px dashed black; display: inline-block;" class="corresponding"></span>
+                                </div>
+                                <!-- <div><span style="width: 242px; border-bottom: 1px dashed black; display: inline-block;"></span></div> -->
+                                <div class="addrs">
+                                    <strong>Phone    </strong><span style="width: 202px; border-bottom: 1px dashed black; display: inline-block;" id="mobileNo"></span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="6">
+                        <div class="datemain">
+                            Date    <span style="width: 100px; border-bottom: 1px dashed black; display: inline-block;"></span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <!-- ..... form 2 .. -->
+    </div>
+
+    <!-- ........end........ -->
+
+    <script src="../javascript/script.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script>
+        var url_string = window.location.href;
+        var url = new URL(url_string);
+        var stuId = url.searchParams.get("id");
+        var objStu = {
+            userId: JSON.parse(localStorage.getItem('userDetails')).userId,
+            id: stuId
+        }
+        //console.log(objStu);
+        $.ajax({
+            url: baseURL + "ExaminationForms/GetExaminationFormDetailsById",
+            method: "POST",
+            data: JSON.stringify(objStu),
+            contentType: "application/json; charset=utf-8",
+            headers: {
+                accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+            },
+            statusCode: {
+                401: function (response) {
+                    window.location.href = "../index.html";
+                }
+            }, complete: function () {
+            },
+            success: function (response) {
+                console.log(response);
+                var extension = "";
+                if (response.status == 1) {
+                    var path = response.responseValue.examinationFormDetails[0];
+                    // alert(((path.id).toString()).length);
+                    if (((path.id).toString()).length == 1) {
+                        extension = '0000'
+                    } if (((path.id).toString()).length == 2) {
+                        extension = '000'
+                    } if (((path.id).toString()).length == 3) {
+                        extension = '00'
+                    }
+                    if (((path.id).toString()).length > 3) {
+                        extension = '0'
+                    }
+                    //AB
+                    $('.semId').html(path.semester);
+                    semester = path.semester;
+                    $('#examMonth').html(path.examMonth);
+                    $('#courseName').html(path.courseName);
+                    $('#txtrollno').text(path.rollNumber);
+                    $('#enrollmentNo').html(path.enrollmentNo);
+                    $('.name').html(path.name);
+                    $('#dob').html(path.dob);
+                    $('#address').html(path.permanantAddress);
+                    $('#fess').html(path.paidAmount);
+                    $('#receiptNo').html(path.transactionNo);
+                    $('#date').html(path.paymentDate);
+                    $('#dobWord').html(path.dob_in_words);
+                    $('.corresponding').html(path.currentAddress);
+                    $('#fatherName').html(path.fatherName);
+                    $('#motherName').html(path.motherName);
+                    $('#guardianName').html(path.guardianName);
+                    $('#mobileNo').html(path.mobileNo);
+                    $('#photo').html('<img src="' + path.photo + '" style="width:120px;height120px;"  alt="Profile Photo Not Uploaded" />');
+                    $('#sign').html('<img src="' + path.signature + '" style="height:50px;width:130px;mix-blend-mode: darken;"  alt="Signature  Not Uploaded"/>');
+                    //AB
+                    var semester;
+                    $('#formId').text(extension + path.id);
+                    $('#formNo').text(extension + path.id);
+                    $('#formNoCertified').text(extension + path.id);
+                    $('#collegeName').text(path.collegeName);
+                    $('#rollno').text(path.studentCode);
+
+                    $('#course').html(path.courseName);
+
+
+                    //$('#course').html(path.courseName);
+
+                    $('#rollNumber').html(path.preRollNumber);
+
+                    $('#stuname').html(path.name);
+                    $('#stunameDeclare').html(path.name);
+                    $('#stuNameCertified').html(path.name);
+                    $('#dateOfFillingForm').html(path.entryDate);
+
+                    $('#coName').html(path.fatherName);
+
+
+
+                    $('#gender').html(path.gender);
+                    $('#examType').html(path.examType);
+                    $('#semester').html(path.semester);
+                    $('#religion').html(path.religion);
+                    $('#category').html(path.category);
+                    $('#adharNo').html(path.adharNo);
+                    $('#collegeName').html(path.collegeName);
+                    $('#nameOfExamination').html(path.nameOfExamination);
+                    $('#passingYear').html(path.passingYear);
+                    $('#marksObtained').html(path.marksObtained);
+                    $('#maximumMarks').html(path.maximumMarks);
+                    $('#board').html(path.board);
+
+                    $('#zipcode').html(path.permanentPostal);
+                    $('#state').html(path.stateName);
+                    if (path.stateName == "") {
+                        alert("First Fill your address in UPDATE ADDRESS link !!");
+                        window.close();
+                    }
+                    if (path.photo == "" || path.photo == null) {
+                        alert("First attach your photo-sign in UPDATE ADDRESS link !!");
+                        window.close();
+                    }
+                    $('#city').html(path.cityName);
+                    $('#country').html(path.countryName);
+
+                    $('#logo').html('<img src="../images/eraLogo.png" height="67" style="margin:4px; border-radius:3px;"/>');
+
+                    $.each(response.responseValue.subjectList, function () {
+                        if (this.isfilled == 1) {
+                            $("#tblSubject tbody tr").remove();
+                            var row = $("#tblSubject thead tr").clone();
+                            $.each(response.responseValue.subjectList, function (i) {
+                                $('.paperNo', row).text(this.subjectCode);
+                                $('.title', row).text(this.subjectName);
+                                $('.year', row).text(semester);
+                                $("#tblSubject tbody").append(row);
+                                row = $("#tblSubject thead tr:last").clone();
+                            });
+                        }
+                    });
+
+                    setTimeout(
+                        function () {
+                            window.print();
+                        },
+                        5000);
+
+                }
+                else {
+                    if (response.responseValue != null) {
+                        alert(response.responseValue);
+                    }
+                }
+            }, error: function (error) {
+                alert(error.responseJSON);
+            }, failure: function (data) {
+                console.log(data);
+            }
+        });
+
+    </script>
+</body>
+
+</html>

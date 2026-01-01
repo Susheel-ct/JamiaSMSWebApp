@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>PROFESSIONAL MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+        <div id="header"></div>
+        <form id="frmProfessionalMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9 title">
+                        Add Professional Master
+                        <div class="title-border"></div>
+                    </div>
+                </div>
+            </div><!---End of row-->
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-2">
+                    </div>
+                    <div class="col-md-1"  style="width:13%;">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Professional <span style="color:red">*</span> </span>
+                    </div>
+                    <div class="col-md-2"  style="width:19.3%;">
+                        <input type="text" class="col-md-12 inputFeild" id="txtProfessional" placeholder="Enter Professional" required="required" />
+                    </div>
+                    <div class="col-md-1" style="width:13%;">
+                        <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Duration <span style="font-size:10px;">(in month)</span><span style="color:red">*</span> </span>
+                    </div>
+                    <div class="col-md-2"  style="width:19.3%;">
+                        <input type="number" class="col-md-12 inputFeild" id="txtDuration" placeholder="Enter Duration" required="required" />
+                    </div>
+                    <div class="col-md-2">
+                        <button type="button" onclick="saveProfessional()" class="btn btn-success btn-sm" id="btnSave">Save</button>
+                        <button type="button" onclick="clearControls()" class="btn btn-warning btn-sm">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9">
+                        <hr style="margin-top:0.5rem;"/>
+                        <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                        <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                            <table id="dtProfessionalList" class="table table-bordered table-striped table-hover">
+                                <thead>
+                                    <tr class="info">
+                                        <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_ProfessionalName" onclick="sortData(1)">Professional<i class="fa fa-fw fa-sort"></i></td>                                      
+                                        <td class="td_Duration" onclick="sortData(2)">Duration (In Month)<i class="fa fa-fw fa-sort"></i></td>                                      
+                                        <td class="td_action">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+            </div>
+            <script src="../javascript/script.js"></script>
+            <script src="../javascript/ProfessionalMaster.js"></script>
+            
+</body>
+</html>

@@ -1,0 +1,540 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT INDEX</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>   
+ 
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+	
+</head>
+ <style type="text/css">
+     .yellowCell {
+         color: #9f0202;
+     }
+     .redCell {
+         color: red;
+     }
+
+     .greenCell {
+         color: green;
+     }
+       	@media print { 
+       		* {-webkit-print-color-adjust:exact;}
+       		
+       		#printMe {
+       			display: block;
+       		}
+
+			a[href]:after {
+    content: none !important;
+  }
+
+  #section-to-print {
+    position: absolute;
+    left: 10px;
+    top: 0px;
+  }
+  .print_area {
+  	width: 99%;border:1px solid;margin-left: 0;margin-top: 0;margin-bottom: 0;
+  }
+  .bg_pattern {
+  	background: url('../images/eraLogo.png') repeat
+  }
+  .watermark{
+  	margin-top:10%;
+  }
+}
+
+#padding td {  padding:3px   
+            } 
+       </style>
+<body class="bg">   
+	
+
+	<button id="btnPrint" style="float: right;margin-top:5%;margin-right:6%;" onclick="printDiv('printMe')"><img src="../images/print.png" alt="Print"> </button>
+
+
+    <div id='printMe' class="a4">
+
+        <table style="margin-left: 2%;width: 100%;margin-top:1.0%" class="font">
+            <tr  style=" text-align: center;">
+                <td style="width:33%;"></td>
+                <td style="width:33%;"><p id="viewColgPhoto"></p></td>
+                <td style="width:33%;"></td>
+            </tr>
+            <tr  style=" text-align: center;">
+                <td style="width:33%;"></td>
+                <td style="width: 33%; align-items:center"><p style="font-size:16px;color:black;margin-left: 9%" id="college"></p></td>
+                <td style="width:33%;"></td>
+            </tr>
+            <!--<tr>
+                <td style="width:20%;"></td>
+                <td ><span style="font-size:14px;">CONSTITUENT COLLEGE OF ERA UNIVERSITY</span></td>
+                <td style="width:20%;"></td>
+            </tr>-->
+            <tr style=" text-align: center;">
+                <td style="width:33%;"></td>
+                <td style="width:33%;"><span style="font-size:11px;width:27%;margin-top:20px" id="collegeAddress"></span>	</td>
+                <td style="width:33%;"></td>
+            </tr>
+            <!-- <tr>
+    <td style="width:1%;"></td>
+      <td style="width:16%;"><p id="viewColgPhoto"></p></td>
+           <td>
+               <table>
+                   <tr>
+                       <td style="width: 65%;"><p style="font-size:16px;color:black;margin-left: 9%" id="college"></p></td>
+                   </tr>
+                   <tr>
+                       <td><span style="font-size:14px;margin-left:10%">CONSTITUENT COLLEGE OF ERA UNIVERSITY</span></td>
+                   </tr>
+                   <br />
+                   <tr>
+                       <td><span style="font-size:11px;width:27%;margin-top:20px" id="collegeAddress"></span>	</td>
+                   </tr>
+               </table>
+
+           </td>
+           </tr>-->
+
+        </table>
+
+        <hr style="border-top: 2px solid darkgray;margin-left: 4%;margin-right: 4%;margin-bottom: 2px">
+        <br>
+        <table style="margin-left: 5.3%;width: 52%;font-size:14px;float:left;">
+            <tr>
+                <td style="font-weight:bold;width: 33%;">STUDENT ID</td>
+                <td style="font-weight:bold;width: 5%;">: </td>
+                <td> <div id="studentId"></div></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;width: 33%;">Enrollment ID</td>
+                <td style="font-weight:bold;width: 5%;">: </td>
+                <td> <div id="enrolId"></div></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold">BATCH</td>
+                <td style="font-weight:bold">: </td>
+                <td> <div id="session"></div></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold">COURSE</td>
+                <td style="font-weight:bold">: </td>
+                <td> <div id="course"></div></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold">SEMESTER</td>
+                <td style="font-weight:bold">: </td>
+                <td> <div id="semester"></div></td>
+            </tr>
+        </table>
+        <table style="margin-left: 12%;width: 30%;font-size:14px;float:left;margin-top:-2%">
+            <tr>
+                <td style="height:110px;" id="viewfilePhoto"></td>
+
+            </tr>
+        </table>
+        <br />
+        <table id="padding" style="margin-left: 5%;width: 90%;font-size:12px;">
+            <tr style="margin-top:5px">
+                <td style="font-weight:bold;width: 20%;">Name of Candidate</td>
+                <td style="width: 27%;"> <span id="fname"></span></td>
+
+                <td style="font-weight:bold;width: 18%;">Adhar No</td>
+                <td style="width: 25%;"> <span id="adharNo"></span></td>
+            </tr>
+
+            <tr style="margin-top:5px">
+                <td style="font-weight:bold;width: 18%;">Gender</td>
+                <td style="width: 24%;"> <span id="gender"></span></td>
+
+                <td style="font-weight:bold;width: 20%;">Birth Place</td>
+                <td style="width: 28%;"> <span id="birthAddress"></span></td>
+            </tr>
+            <tr style="margin-top:5px">
+                <td style="font-weight:bold;width: 18%;">Nationality</td>
+                <td style="width: 24%;"> <span id="nationality"></span></td>
+
+                <td style="font-weight:bold;width: 20%;">Domicile</td>
+                <td style="width: 28%;"> <span id="domicile"></span></td>
+            </tr>
+            <tr style="margin-top:5px">
+                <td style="font-weight:bold;width: 18%;">Dob</td>
+                <td style="width: 24%;"> <span id="dob"></span></td>
+
+                <td style="font-weight:bold;width: 20%;">Preferred Language</td>
+                <td style="width: 28%;"> <span id="preLanguage"></span></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;width: 18%;">Father Name</td>
+                <td style="width: 24%;"> <span id="fatherName"></span></td>
+
+                <td style="font-weight:bold;width: 20%;">Mother Name</td>
+                <td style="width: 28%;"> <span id="motherName"></span></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;width: 18%;">Religion</td>
+                <td style="width: 24%;"> <span id="religion"></span></td>
+
+                <td style="font-weight:bold;width: 20%;">Category</td>
+                <td style="width: 28%;"> <span id="category"></span></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;width: 18%;">Blood Group</td>
+                <td style="width: 24%;"> <span id="bloodGroup"></span></td>
+
+                <td style="font-weight:bold;width: 20%;">Eye Colour</td>
+                <td style="width: 28%;"> <span id="eyeColor"></span></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;width: 18%;">Mobile No</td>
+                <td style="width: 24%;"> <span id="mobile"></span></td>
+
+                <td style="font-weight:bold;width: 20%;">Alternate Mobile No</td>
+                <td style="width: 28%;"> <span id="alterMobile"></span></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;width: 18%;">Email</td>
+                <td style="width: 24%;"> <span id="emailId"></span></td>
+
+                <td style="font-weight:bold;width: 20%;">Sign</td>
+                <td style="width: 28%;"> <span id="sign"></span></td>
+            </tr>
+
+            <tr>
+                <td style="font-weight:bold;width: 18%;">Identification Mark</td>
+                <td style="width: 24%;"> <span id="identityMark"></span></td>
+
+                <td style="font-weight:bold;width: 20%;"></td>
+                <td style="width: 28%;"> <span id="punch"></span></td>
+            </tr>
+
+
+            <tr>
+                <td style="font-weight:bold;padding-top: 12px;">Correspondence Address</td>
+                <td style="padding-top: 12px;"> <span id="coresAddress"></span></td>
+
+                <td style="font-weight:bold;padding-top: 12px;">Permanent Address</td>
+                <td style="padding-top: 12px;"> <span id="permaAddress"></span></td>
+            </tr>
+            <tr>
+                <td style="font-weight:bold;padding-top:12px">IsTransfer</td>
+                <td style="padding-top:12px;"><span id="isTransfer"></span></td>
+                <td style="font-weight:bold;padding-top:12px;">Remark</td>
+                <td style="padding-top:12px;"><span id="remark"></span></td>
+            </tr>
+
+        </table>
+
+        <!-- Scholarship Details Start -->
+        <br />
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 2rem">
+
+                <div style="font-size: 2.2rem;" class="col-md-7 title">
+                    Scholarship Details
+                </div>
+                <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                    <hr style="margin-top:0;border: 1px solid darkgray;">
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive" style="margin-top:1%">
+            <table id="dtScholarshipInfo" style="margin-left: 5%;width: 90%;" class="table table-bordered table-striped table-hover">
+                <thead style="font-size:12px;">
+                    <tr>
+                        <td class="td_scholarshipType">Scholarship Type</td>
+                        <td class="td_amount">Scholarship Amount</td>
+                        <td class="td_Status">Scholarship Approve Status</td>
+
+                    </tr>
+                </thead>
+                <tbody style="font-size:12px;"></tbody>
+            </table>
+        </div>
+        <!-- Scholarship Details End -->
+        <!-- Hostel Details Start -->
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 2rem">
+
+                <div style="font-size: 2.2rem;" class="col-md-7 title">
+                    Hostel Details
+                </div>
+                <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                    <hr style="margin-top:0;border: 1px solid darkgray;">
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive" style="margin-top:1%">
+            <table id="dtHostelInfo" style="margin-left: 5%;width: 90%;" class="table table-bordered table-striped table-hover">
+                <thead style="font-size:12px;">
+                    <tr>
+                        <td class="td_Hostel">Hostel Months</td>
+                        <td class="td_HostelAmt">Hostel Fee</td>
+
+                    </tr>
+                </thead>
+                <tbody style="font-size:12px;"></tbody>
+            </table>
+        </div>
+        <!-- Hostel  Details END -->
+        <!-- Installment Details Start -->
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 2rem">
+
+                <div style="font-size: 2.2rem;" class="col-md-7 title">
+                    Installment Details
+                </div>
+                <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                    <hr style="margin-top:0;border: 1px solid darkgray;">
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive" style="margin-top:1%">
+            <table id="dtInstallmentfo" style="margin-left: 5%;width: 90%;" class="table table-bordered table-striped table-hover">
+                <thead style="font-size:12px;">
+                    <tr>
+                        <td class="td_Year">Year/Semester</td>
+                        <td class="td_Number">Installment No.</td>
+                        <td class="td_Amount">Installment Amount</td>
+                        <td class="td_Date">Due Date</td>
+
+                    </tr>
+                </thead>
+                <tbody style="font-size:12px;"></tbody>
+            </table>
+        </div>
+        <!-- Installment Details End -->
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 2rem">
+
+                <div style="font-size: 2.2rem;" class="col-md-7 title">
+                    Educational Details
+                </div>
+                <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                    <hr style="margin-top:0;border: 1px solid darkgray;">
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive" style="margin-top:1%">
+            <table id="dtEducationalInfo" style="margin-left: 5%;width: 90%;" class="table table-bordered table-striped table-hover">
+                <thead style="font-size:12px;">
+                    <tr>
+                        <td class="td_Degree">Degree</td>
+                        <td class="td_Board">Board</td>
+                        <td class="td_Subject">Subject</td>
+                        <td class="td_PassingYear">Year</td>
+                        <td class="td_TotalPercentage">Total Percentage</td>
+                        <td class="td_MinMarks">Min Marks</td>
+                        <td class="td_MaxMarks">Max Marks</td>
+                    </tr>
+                </thead>
+                <tbody style="font-size:12px;"></tbody>
+            </table>
+        </div>
+
+        <div id="neet" style="display:none">
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+
+                    <div style="font-size: 2.2rem;" class="col-md-7 title">
+                        NEET Details
+                    </div>
+                    <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                        <hr style="margin-top:0;border: 1px solid darkgray;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="margin-top:1%">
+                <table id="dtNEETInfo" style="margin-left: 5%;width: 90%;" class="table table-bordered table-striped table-hover">
+                    <thead style="font-size:12px;">
+                        <tr>
+                            <td class="td_neetRoll">NEET Roll No</td>
+                            <td class="td_category">Category</td>
+                            <td class="td_marks">NEET Marks</td>
+                            <td class="td_rank">All India NEET Ranking</td>
+                            <td class="td_result">Result</td>
+                        </tr>
+                    </thead>
+                    <tbody style="font-size:12px;"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+
+                <div style="font-size: 2.2rem;" class="col-md-7 title">
+                    Gaurdian Details
+                </div>
+                <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                    <hr style="margin-top:0;border: 1px solid darkgray;">
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive" style="margin-top:1%">
+            <table id="dtGuardianInfos" style="margin-left: 5%;width: 90%;" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr>
+                        <td class="td_relation">Relation</td>
+                        <td class="td_name">Name</td>
+                        <td class="td_occupation">Occupation</td>
+                        <td class="td_mobile">Mobile</td>
+                        <td class="td_email">E-mail</td>
+                    </tr>
+                </thead>
+                <tbody style="font-size:12px;"></tbody>
+            </table>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+
+                <div style="font-size: 2.2rem;" class="col-md-7 title">
+                    Document Details
+                </div>
+                <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                    <hr style="margin-top:0;border: 1px solid darkgray;">
+                </div>
+            </div>
+        </div>
+
+        <div class="table-responsive" style="margin-top:1%">
+            <table id="dtAttachmentInfo" style="margin-left: 5%;width: 90%;" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr>
+                        <td class="td_Attachment"></td>
+                    </tr>
+                </thead>
+                <tbody style="font-size:12px;"></tbody>
+            </table>
+        </div>
+
+
+        <div id="prizeDiv" style="display:none">
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+
+                    <div style="font-size: 1.5rem;" class="col-md-12 title">
+                        Details of any prizes or distinctions achieved during MBBS course
+                    </div>
+                    <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                        <hr style="margin-top:0;border: 1px solid darkgray;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="margin-top:1%">
+                <p id="prize"></p>
+            </div>
+        </div>
+
+        <div id="empDiv" style="display:none">
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+
+                    <div style="font-size: 1.5rem;" class="col-md-12 title">
+                        Present Employment
+                    </div>
+                    <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                        <hr style="margin-top:0;border: 1px solid darkgray;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="margin-top:1%">
+                <p id="employment"></p>
+            </div>
+        </div>
+
+        <div id="medicationDiv" style="display:none">
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+
+                    <div style="font-size: 1.5rem;" class="col-md-12 title">
+                        Have you ever taken a medication for any chronic,psychiatric / non psychiatric medical problem ?
+                    </div>
+                    <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                        <hr style="margin-top:0;border: 1px solid darkgray;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="margin-top:1%">
+                <p id="medication"></p>
+            </div>
+        </div>
+
+        <div id="threatDiv" style="display:none">
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+
+                    <div style="font-size: 1.5rem;" class="col-md-12 title">
+                        Have you ever done anything potentially life-threatening ?
+                    </div>
+                    <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                        <hr style="margin-top:0;border: 1px solid darkgray;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="margin-top:1%">
+                <p id="threat"></p>
+            </div>
+        </div>
+
+        <div id="alcoholDiv" style="display:none">
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+
+                    <div style="font-size: 1.8rem;" class="col-md-12 title">
+                        Do you take alcohol or other drugs ?
+                    </div>
+                    <div class="col-md-11 w81" style="padding-left:2%;width:97%">
+                        <hr style="margin-top:0;border: 1px solid darkgray;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="margin-top:1%">
+                <p id="alcohol"></p>
+            </div>
+        </div>
+    </div>
+    
+    <br />
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/studentIndex.js"></script>
+
+	 <script type="text/javascript">       
+			function printDiv(divName){
+                $("#btnPrint").hide();
+				var printContents = document.getElementById(divName).innerHTML;
+				//alert(printContents);
+				var originalContents = document.body.innerHTML;
+				document.body.innerHTML = printContents;
+				window.print();
+                document.body.innerHTML = originalContents;
+                $("#btnPrint").show();
+			}	
+       </script>
+       <script type="text/javascript">       	
+	       	shortcut.add("ctrl+p", function() {
+				//alert();
+	       		var printContents = document.getElementById("printMe").innerHTML;
+				var originalContents = document.body.innerHTML;
+				document.body.innerHTML = printContents;
+				window.print();
+				return false;
+				document.body.innerHTML = originalContents;
+	       		 });
+       </script>
+</body>
+</html>

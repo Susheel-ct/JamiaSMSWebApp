@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Fee Receive Master</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+        <div id="header"></div>
+        <div class="mid">
+            <form id="feeRecieveMaster">
+                <input type="hidden" id="hdnId" />
+                <div class="row">
+                    <div class="col-md-12">                        
+                        <div class="col-md-12 title mainh">
+                            RECEIVE FEE MASTER
+                        </div>
+                    </div>
+                </div><!---End of row-->
+
+                <div class="row" style="margin:0px">
+                    <div class="col-md-12" style="margin-top:1rem">
+
+                        <div class="fieldsec">
+                            <div class="col-md-12" style="margin-top:2rem">
+                                <div class="col-md-1" style="width:150px;">
+                                    <span style="font-family:Verdana;font-size:1.7rem;  float:left;margin-top:1rem">Course<span style="color:red">*</span> </span>
+                                </div>
+                                <div class="col-md-2">
+                                    <select id="ddlCourse" class="col-md-12 inputFeild" required="required" onchange="getSemList()"></select>
+                                </div>
+                                <div class="col-md-1" style="width:150px;margin-left:25px">
+                                    <span id="chckYear" style="font-family:Verdana;font-size:1.7rem;  float:left;margin-top:1rem">Year<span style="color:red">*</span> </span>
+                                </div>
+                                <div class="col-md-2">
+                                    <select id="ddlYear" class="col-md-12 inputFeild form-control" required="required"></select>
+                                </div>
+                                <div class="col-md-1" style="width:150px;margin-left:25px">
+                                    <span style="font-family:Verdana;font-size:1.7rem;  float:left;margin-top:1rem">Session <span style="font-size:10px;"></span><span style="color:red">*</span> </span>
+                                </div>
+                                <div class="col-md-2">
+                                    <select id="ddlSession" class="col-md-12 inputFeild" required="required"></select>
+                                    <!--<input type="number" class="col-md-12 inputFeild" id="txtDuration" required placeholder="Enter Duration" />-->
+                                </div>
+
+                            </div>
+                            <div class="col-md-12" style="margin-top:1rem">
+
+                                <div class="col-md-1" style="width:150px;">
+                                    <span style="font-family:Verdana;font-size:1.7rem;  float:left;margin-top:1rem">Fee Type<span style="color:red">*</span> </span>
+                                </div>
+                                <div class="col-md-2">
+                                    <!--<input type="text" class="form-control inputFeild" id="txtDescription" required placeholder="Enter Description" />-->
+                                    <select id="ddlFeeType" class="col-md-12 inputFeild" required="required"></select>
+                                </div>
+                                <!--<div class="col-md-1" style="width:150px;margin-left:25px">
+                <span style="font-family:Verdana;font-size:1.7rem;  float:left;margin-top:1rem">Currency<span style="color:red">*</span> </span>
+            </div>
+            <div class="col-md-2">
+                <select id="ddlCurrency" class="col-md-12 inputFeild" required="required"></select>
+            </div>-->
+                                <div class="col-md-1" style="width:150px;margin-left:25px">
+                                    <span style="font-family:Verdana;font-size:1.7rem;  float:left;margin-top:1rem">Fee Amount<span style="color:red">*</span> </span>
+                                </div>
+                                <div class="col-md-2">
+                                    <!--<select id="ddlSemester" class="col-md-12 inputFeild" required="required"><option value="">--Select Semester--</option></select>-->
+                                    <input type="number" class="form-control inputFeild" id="txtFeeAmount" required placeholder="Enter Amount" />
+
+                                </div>
+                            </div>
+
+
+
+
+
+                            <!--<div class="col-md-12" style="margin-top:1rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-1" style="width:12.3%;">
+            <span style="font-family:Verdana;font-size:1.3rem;  float:left;margin-top:1rem">Fee Due Date<span style="color:red">*</span> </span>
+            </div>
+            <div class="col-md-3">
+            <input type="date" class="form-control inputFeild" id="txtDueDate" required placeholder="" />
+            </div>
+            <div class="col-md-1" style="width:12.3%;"></div>
+
+        </div>-->
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="row" style="margin-top:2rem">                  
+                    <div class="col-md-12">
+                        <div class="col-md-12 btnss">
+                            <!-- <button type="button" onclick="saveCourseFee()" class="btn btn-success btn-sm" id="">Save</button>
+    <button type="button" onclick="clearControls()" class="btn btn-warning btn-sm">Reset</button>-->
+                            <div> <img style="width: 15vh;" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png" class="resetbtn" /></div>
+                            <div><img style="width: 15vh;" onclick="saveCourseFee()" src="../images/submit_btn.png" class="savebtn" /></div>   
+                            <div style="display:none;" id="btnSave">Save</div>
+
+                        </div>                 
+                    
+                    </div>
+                </div>
+            </form>
+
+
+            <div class="row" style="margin:0px;">
+                <div class="col-md-12" style="margin-top:2rem">
+                    <div class="col-md-7 subheadtbl" style="font-size: 16px;">Receive Fee Master List</div>
+                    <div class="col-md-5">
+                        <div class="input-group" style="width:50%;margin-left:auto">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="table-responsive" style="height:40rem;margin-top:2px;font-size:1.7rem">
+                        <table id="dtSemesterList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">SNo</td>
+                                    <td class="td_Course">Course</td>
+                                    <td class="td_year">Year/Semester</td>
+                                    <td class="td_Session">Session</td>
+                                    <td class="td_FeeType">Fee Type</td>
+                                    <td class="td_Currency">Currency</td>
+                                    <td class="td_FeeAmount">Fee Amount</td>
+
+                                    <!--<td class="td_FeeDueDate">Fee Due Date</td>-->
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>           
+
+        </div>
+    
+    <script src="../javascript/script.js"></script>
+            <script src="../javascript/FeeReceiveMaster.js"></script>
+            
+</body>
+</html>

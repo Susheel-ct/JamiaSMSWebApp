@@ -1,0 +1,45 @@
+.card{
+	    padding: 15px;
+    border-left: solid 5px #338bb7;
+    border-radius: 10px;
+    box-shadow: 0 0px 9px 0 #0000002b;
+         background: -webkit-gradient(linear,left top,left bottom,from(rgba(22, 22, 22, 0.09)),color-stop(75%,rgba(22, 22, 22, 0)),to(#1616160d));
+    margin: 15px 0;
+}
+.numbers{
+	    font-size: 25px;
+    font-weight: 200;
+    color: #fba843;
+        float: right;
+        margin-right: 8px;
+}
+.numbers p{
+	font-size: 18px;
+    color: #54504b;
+    margin-top:25%;
+}
+.color-icon{
+	color: #338bb7;
+    border-radius: 50%;
+    background: #e6e3e3;
+    padding: 15px;
+    box-shadow: 0 5px 18px 0 #a9a5a1c9;
+    text-align: -webkit-right;
+    /*width: 50%;*/
+	
+}
+.stats a {
+    color: #1c4484;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.stats a:hover {
+    color: #fba843;
+}
+.card-footer {
+    height: 28px;
+}
+.stats {
+    margin: -6px 0px 10px 10px;
+}

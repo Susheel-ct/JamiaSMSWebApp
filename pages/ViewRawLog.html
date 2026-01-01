@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>View Raw Log</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                    <div class="col-md-12 title mainh">
+                        VIEW RAW ATTENDANCE LOG
+                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <input type="hidden" id="ddlId" />
+                            <strong>Session</strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Course</strong>
+                            <select id="ddlCourse" title="Course" class="form-control inputFeild" onchange="getgroupList()"><option value="">Course</option></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Class Group<span style="color:red">*</span> </strong>
+                            <select id="group" title="Group" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong> Date </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="date" />
+                        </div>
+                    </div>
+                    <div class="btnss btn2">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="searchbtn1" id="btnSubmit" onclick="getviewRawLog()"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive" style="max-height:40rem;">
+                        <table id="dtAttendenceList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_date">Date</td>
+                                    <td class="td_subjectName">Subject Name</td>
+                                    <td class="td_classgroupName">Class Group Name</td>
+                                    <td class="td_inTime">In Time</td>
+                                    <td class="td_outTime">Out Time</td>
+                                    <td class="td_leactureHall">Leacture Hall</td>
+                                    <td class="td_processStatus">Process Status</td>
+                                    <td class="td_Action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../javascript/ViewRawLog.js"></script>
+    <script src="../javascript/script.js"></script>
+</body>
+</html>
+

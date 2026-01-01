@@ -1,0 +1,201 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MMBS Student List</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+
+        .btn_search {
+            padding: 4px 35px;
+            background: #f6c588;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmFbQuesMaster">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh">
+                        MBBS STUDENT LIST
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 2rem">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="fieldsec">
+                                    <div class="col-md-1">
+                                        <label style="margin-top:6px">Search By -</label>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select required id="ddlBatch" class="col-md-12 inputFeild"><option value="">Batch*</option></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select required id="ddlSession" onchange="" class="col-md-12 inputFeild"><option value="">Session*</option></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select required id="ddlCourse" onchange="getSemList()" class="col-md-12 inputFeild"><option value="">Course*</option></select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <select required id="ddlSemester" class="col-md-12 inputFeild"><option value="">Semester*</option></select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <img style="width: 16vh;" onclick="getAllStudentList()" id="btnSearch" src="../images/search.png" />
+                                        <img style="width: 16vh;" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12" style="margin-top: 4rem">
+                    <div class="col-md-7 subheadtbl">MBBS STUDENT LIST</div>
+                    <div class="col-md-5">
+                        <div class="input-group">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="exp-in">
+                        <div class="exp">  <button type="button" id="print" onclick="printReport(); " class="btn btn-primary disallowbtn">Print<i class="fa fa-print" aria-hidden="true"></i></button></div>
+                        <div class="exp"><button type="button" id="exportToExcel" class="btn btn-primary excelbtn">Export To Excel<i class="fa fa-file-excel-o" aria-hidden="true"></i></button></div>
+                        <div class="exp">  <button type="button" id="exportToPDf" class="btn btn-primary allowallbtn">Export To Pdf<i class="fa fa-file-excel-o" aria-hidden="true"></i></button></div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+                    <div class="col-md-12" style="margin-top:2rem">
+                        <div class="table-responsive" id="printarea" style="margin-top:2px;">
+                            <div class="row">
+                                <div class="col-md-12"> <img style="margin-bottom:10px;margin-left:38%" src="../images/Eralogonew.png" /></div>
+                            </div>
+                            <table id="dtStudentList" class="table table-striped dtStudentList" style="text-align:center">
+                                <thead>
+                                    <tr>
+                                        <td class="td_srno">SNo</td>
+                                        <td class="td_enrollment">Enrollment No</td>
+                                        <td class="td_roll">Roll No</td>
+                                        <td class="td_name">Student Name</td>
+                                        <td class="td_father">Father Name</td>
+                                    </tr>
+                                </thead>
+                                <tbody id="enrollmentTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- MODAL POPUP FOR STUDENT PERSONAL INFORMATION -->
+            <div class="container">
+                <div id="modalStudentInfo" class="modal" style="max-width: 1600px!important; ">
+                    <div class="table-responsive" style="margin-top:50px">
+                        <div class="row">
+                            <div class="col-md-12"> <img style="margin-bottom:10px;margin-left:38%" src="../images/Eralogonew.png" /></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-6" style="text-align: center;"><label class="fontWeigth">Course:</label> <label id="lbl_course" class="fontWeigth"></label></div>
+                                <div class="col-md-6" style="text-align: center;"><label class="fontWeigth">Session: </label> <label id="lbl_session" class="fontWeigth"></label></div>
+                            </div>
+                        </div>
+                        <table id="dtStudent" class="table table-striped dtStudentList">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">SNo</td>
+                                    <td class="td_enrollment">Enrollment No</td>
+                                    <td class="td_roll">Roll No</td>
+                                    <td class="td_name">Student Name</td>
+                                    <td class="td_father">Father Name</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/MbbsStudentList.js"></script>
+    <script src="../assets/js/jquery.table2excel.js"></script>
+    <script src="../assets/js/jspdf.min.js"></script>
+    <script src="../assets/js/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        $(function () {
+            $("#exportToExcel").click(function (e) {
+                $("#dtStudentList").table2excel({
+                    exclude: ".noExl",
+                    name: "Excel Document Name",
+                    filename: "StudentList" + new Date().toISOString().replace(/[\-\:\.]/g, "") + ".xls",
+                    fileext: ".xls",
+                    exclude_img: true,
+                    exclude_links: true,
+                    exclude_inputs: true
+                });
+            });
+            $('#exportToPDf').on('click', function () {
+                var doc = new jsPDF('p', 'pt', 'letter');
+                var htmlstring = '';
+                var tempVarToCheckPageHeight = 0;
+                var pageHeight = 0;
+                pageHeight = doc.internal.pageSize.height;
+                specialElementHandlers = {
+                    // element with id of "bypass" - jQuery style selector
+                    '#bypassme': function (element, renderer) {
+                        // true = "handled elsewhere, bypass text extraction"
+                        return true
+                    }
+                };
+                margins = {
+                    top: 150,
+                    bottom: 60,
+                    left: 40,
+                    right: 40,
+                    width: 600
+                };
+                var y = 20;
+                doc.setLineWidth(2);
+                doc.text(250, y = y + 20, "MBBS STUDENT LIST");
+                doc.autoTable({
+                    html: '#dtStudentList',
+                    startY: 70,
+                    theme: 'grid',
+                    styles: {
+                        minCellHeight: 40
+                    }
+                })
+                doc.save('StudentList.pdf');
+            })
+        });
+    </script>
+</body>
+</html>

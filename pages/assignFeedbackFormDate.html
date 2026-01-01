@@ -1,0 +1,311 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Assign Feedback Form Date</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="../assets/css/bootstrap-multiselect.css">
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        #dtFeedbackDetails tbody tr td {
+            border-bottom: 1px solid white !important;
+        }
+
+        #dtFeedbackDetails tbody td {
+            border: 1px solid white !important;
+        }
+
+        #modalSectionMaster {
+            max-width: 900px !important;
+            height: 100%;
+        }
+
+        .printbtn {
+            top: 0px !important;
+            float: right;
+            background-color: #7397f9;
+        }
+
+        .instruction {
+            margin-bottom: 2rem;
+            margin-top: -7px;
+        }
+
+        .feedBackHeading {
+            margin-bottom: 2rem;
+            text-align: center;
+            margin-top: -20px;
+        }
+
+        .feedBackHeading1 {
+            font-size: 1.8rem !important;
+            font-weight: bold !important;
+        }
+
+        .studentInformation {
+            font-size: 1.6rem !important;
+            font-weight: bold !important;
+            margin-bottom: 2rem !important;
+        }
+
+        .fontBold {
+            font-weight: bold !important;
+        }
+
+        .fontplane {
+            font-weight: 500 !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmAssignFeedbackFormDate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Assign Feedback Form Date
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!-- ====== Get Batch List ===== -->
+                        <div id="divBatch">
+                            <div class="col-md-3">
+                                <strong>Batch <span style="color:red">*</span> </strong>
+                                <select id="ddlBatch" class="col-md-12 inputFeild"><option value="" disabled>--Select--</option></select>
+                            </div>
+                        </div>
+                        <!-- ====== Get Session List ===== -->
+                        <div class="col-md-3">
+                            <strong>Session <span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild"><option value="" disabled>--Select--</option></select>
+                        </div>
+                        <!-- ====== Get Course List ===== -->
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required="required" onchange="getSemList();"><option value="" disabled>--Select--</option></select>
+                        </div>
+                        <!-- ====== Get Semester List ===== -->
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild"><option value="">--Select--</option></select>
+                            </div>
+                        </div>
+                        <!-- ====== Form Type ===== -->
+                        <div class="col-md-2">
+                            <span>Form Type<span style="color:red">*</span> </span>
+                            <select id="ddlformType" class="col-md-12 inputFeild" required="" onchange="getQuestionList();"></select>
+                        </div>
+                        <!-- ====== From Date ===== -->
+                        <div class="col-md-2">
+                            <strong>From Date<span style="color:red">*</span> </strong>
+                            <input type="date" class="form-control inputFeild" id="txtDateFrom" placeholder="dd/mm/yyyy" required="required" />
+                        </div>
+                        <!-- ====== To Date ===== -->
+                        <div class="col-md-2">
+                            <strong>To Date<span style="color:red">*</span> </strong>
+                            <input type="date" class="form-control inputFeild" id="txtDateTo" placeholder="dd/mm/yyyy" required="required" />
+                        </div>
+                        <!--=== Question List ===-->
+                        <div class="col-md-5">
+                            <strong>Question List<span style="color:red">*</span> </strong>
+                            <select id="ddlQuestion" class="col-md-12 inputFeild" required="" multiple="multiple" style="height:33px;"></select>
+                        </div>
+                    </div>
+                    <!-- ====== Submit and Update ===== -->
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="submitAndUpdate();"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just" style="justify-content:right;">
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ====== Table Bind Here ===== -->
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:45rem;">
+                    <table id="dtfeedBackFormDate" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.No.</td>
+                                <td class="td_batch">Batch</td>
+                                <td class="td_session">Session</td>
+                                <td class="td_courseName">Course</td>
+                                <td class="td_semester">Semester</td>
+                                <td class="td_formType">Form Type</td>
+                                <td class="td_fromDate">From Date</td>
+                                <td class="td_todate">To Date</td>
+                                <td class="td_view" style="width: 8%;">Feedback Form</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <!--=== Show Student Feedback Form  ===-->
+            <div id="modalSectionMaster" class="modal">
+                <div class="modal-body" style="padding:0px 0px 0px 0px;">
+                    <button class="btn btn-primary printbtn" onclick="printReport()" >
+                        <i class="fe fe-print"></i> Print
+                    </button>
+                    <div class="row" id="printme">
+                        <div class="col-md-12 feedBackHeading">
+                            <span class="courseName feedBackHeading1"></span><span class="feedBackHeading1">  Student  </span><span id="feedBackType" class="feedBackHeading1"></span>
+                        </div>
+                        <div class="col-md-12 instruction">
+                            <span class="fontBold" style="color: red;">Instructions:  <span class="instructionHideShow fontplane" style=""></span></span>
+                        </div>
+                       
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-header personalInformation" style="margin-bottom:2rem;">
+                                    <span style="" class="studentInformation">Student Information </span><br />
+                                    <span class="fontBold">Student Name -  <span class="studentName fontplane"></span></span><br />
+                                    <span class="fontBold">Semester - <span class="semester fontplane"></span></span><br />
+                                    <span class="fontBold">Gender -  <span class="gender fontplane"></span></span><br />
+                                    <span class="fontBold">Age Group -  <span class="ageGroup fontplane"></span></span><br />
+                                </div>
+                                <div class="card-body">
+                                    <div id='printMe'>
+                                        <div class="table-responsive commontbl" style="max-height:52rem;">
+                                            <table class="table" width="100%" id="dtFeedbackDetails">
+                                                <thead></thead>
+                                                <tbody>
+                                                </tbody>
+                                            </table>
+                                            <div><strong>Thank you for your valuable feedback!</strong></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <a href="javascript" style="float: right; margin-bottom:1rem;margin-top:1rem;" rel="modal:close" class="btn btn-danger ">Close</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/assignFeedbackFormDate.js"></script>
+    <script>
+        function printReport() {
+            var printContents = document.getElementById('printme').innerHTML;
+            var printWindow = window.open('', '', 'height=1123,width=794'); 
+            printWindow.document.write('<html><head><title>Print Feedback Form</title>');
+            printWindow.document.write(`
+                <style>
+                 @media print {
+            @page {
+                size: A4 portrait;
+                margin: 20mm;
+            }
+            body {
+                font-family: Arial, sans-serif;
+                font-size: 12pt;
+                margin: 0;
+                padding: 0;
+            }
+            .table tbody tr td {
+                border-bottom: 1px solid white !important;
+            }
+            table tbody td {
+                border: 1px solid white !important;
+            }
+            h2 {
+                text-align: center;
+                margin-bottom: 20px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 10px;
+            }
+            th, td {
+                border: 1px solid #000;
+                padding: 8px;
+                vertical-align: top;
+                word-wrap: break-word;
+            }
+            ul {
+                list-style-type: none;
+                padding-left: 0;
+            }
+            input[type="radio"] {
+                transform: scale(1.1);
+                margin-right: 5px;
+            }
+            input[type="text"] {
+                width: 100%;
+                border: 1px solid #000;
+                padding: 5px;
+            }
+            .instruction {
+                margin-bottom: 2rem;
+                margin-top: -7px;
+            }
+            .feedBackHeading {
+                margin-bottom: 2rem;
+                text-align: center;
+            }
+            .feedBackHeading1 {
+                font-size: 1.4rem;
+                font-weight: bold;
+            }
+            .studentInformation {
+                font-size: 1.2rem !important;
+                font-weight: bold !important;
+                margin-bottom: 2rem !important;
+            }
+               .fontBold {
+                font-weight: bold !important;
+            }
+             .fontplane {
+              font-weight: 500 !important;
+             }
+            }
+           
+           </style>
+           `);
+            printWindow.document.write('</head><body>');
+            printWindow.document.write(printContents);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.focus();
+
+            printWindow.print();
+                printWindow.onafterprint = function () {
+                    printWindow.close(); 
+                };
+        }
+    </script>
+</body>
+</html>

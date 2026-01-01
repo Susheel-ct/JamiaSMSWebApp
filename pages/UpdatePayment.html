@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>UPDATE PAYMENT</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        hr {
+            display: block;
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+            margin-left: auto;
+            margin-right: auto;
+            border-style: inset;
+            border-width: 1px;
+            color: green;
+        }
+    </style>
+
+</head>
+
+<body>
+    <!--Header Start-->
+    <div id="header"></div>
+    <!--Header End-->
+    <form id="frmUpdatePayment">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Update Payment
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div><!---End of row-->
+        <div class="row" style="margin-top:2rem;">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-4">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Student Name / Enrollment No</span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtEnrollmentNo" placeholder="Enrollment No." required="" onchange="getAutoCompleteList()" />
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Session</span>
+                    <select class="col-md-12 inputFeild" id="ddlSession" required="required"><option value="">--Select Session--</option></select>
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Cheque No</span>
+                    <input type="number" class="col-md-12 inputFeild" id="txtChqueNo" placeholder="Cheque Number" required="" />
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-info btn-sm" onclick="getPaymentList()" id="btnSearch" style="margin-top:2.3rem;">Search</button>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9"><hr style="margin-top:0rem;" /></div>
+            </div>
+        </div>
+
+    </form><!-- End of Form-->
+    <div id="divPaymentInfo" style="display:none;">
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 0.2rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <div class="table-responsive">
+                        <table id="dtPaymentList" class="table table-bordered table-striped table-hover">
+                            <thead>
+                                <tr class="info">
+                                    <td class="td_checkBox"></td>
+                                    <td class="td_id" style="display:none;"></td>
+                                    <td class="td_paymentDate">Payment Date</td>
+                                    <td class="td_paidAmount">Paid Amt</td>
+                                    <td class="td_paymentMode">Payment Mode</td>
+                                    <td class="td_chequeNumber">Cheque No</td>
+                                    <td class="td_chequeName">Cheque Name</td>
+                                    <td class="td_chequeDate">Cheque Date</td>
+                                    <td class="td_bankName">Bank Name</td>
+                                    <td class="td_bankBranch td-style">Bank Branch</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <div style="text-align:right;margin-top:-1.7rem">
+                            <button type="button" onclick="updatePayment()" class="btn btn-success btn-sm" id="btnUpdate" style="margin-top:0.4rem;">Update</button>
+                            <button type="button" onclick="clearAllControls(clearControls())"class="btn btn-warning btn-sm" id="btnReset" style="margin-top:0.4rem;">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/UpdatePayment.js"></script>
+    
+</body>
+</html>

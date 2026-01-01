@@ -1,0 +1,150 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Marks</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+    <form id="frmStudentMarksReport">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-12 title mainh">
+                    STUDENT MARKS                 
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-12" style="margin-top:2rem">
+ 
+                <div class="fieldsec"> 
+        <div class="row">
+            <div class="col-md-12">
+             
+               
+                <div class="col-md-3">
+                    
+                    <select id="ddlSession" title="Session" class="col-md-12 inputFeild" onchange="getSubjectList()"></select>
+                </div>
+
+                <div class="col-md-3">                 
+                    <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" onchange="getSemList()"></select>             
+                </div>
+                <div id="divSemester">
+                    <div class="col-md-3">
+                       
+                        <select id="ddlSemester" title="Semester" class="col-md-12 inputFeild" onchange="getSubjectList()"><option value="" disabled selected>Semester*</option></select>
+                    </div>
+                </div>
+				 <div class="col-md-3">
+                 
+                    <select id="ddlSubjectss" title="Subject" class="col-md-12 inputFeild">
+						<option value="" disabled selected>Subject*</option>
+					</select>
+                </div> 
+               
+                <div class="col-md-2" style="text-align:right;">
+
+                </div>
+            </div>	
+
+           
+            </div>
+			
+			 <div class="row">
+			  	   
+			   <div class="col-md-12">
+              
+				 <div class="col-md-3">
+                  
+                    <select id="paperType" title="Paper Type" class="col-md-12 inputFeild">
+						<option value="" disabled selected>Paper Type*</option>
+						<option value="1">Theory</option>
+						<option value="2">Practical</option>
+						<option value="3">Test</option>
+					</select>
+                </div>	
+				 <div class="col-md-3">                   
+                    <select id="assessment" title="Assessment Type" onchange="getExamType()" class="col-md-12 inputFeild"><option value="">Assessment Type</option></select>
+                </div>
+				<div class="col-md-3">
+                  
+                    <select id="ddlExamType" title="Exam Type" class="col-md-12 inputFeild">
+						<option value="" disabled selected>Exam Type*</option>
+					</select>
+                </div>              
+               
+				
+            </div>
+        </div>
+
+        </div>
+  
+
+            </div>
+
+        <div class="col-md-12" style="margin-top:1rem">
+            <div class=" btnss" >
+                    <!--<button type="button" onclick="getStudentList()" class="btn btn-success btn-sm" id="" style="margin-top:2rem;width: 100%;">Search</button>    -->
+                
+                <div><img style="width: 100%;width: 15vh;" onclick="getStudentList()" id="btnSearch" src="../images/search.png" />  </div>              
+                </div>
+        </div>
+           
+    </form>
+    <div id="studentMarksReport" style="display:none;">
+        <div class="row">
+            <div class="col-md-12" style="margin-top:3rem">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table id="dtStudentMarksReport" class="table table-striped">
+                            <thead>
+                                <tr>  
+									<td  class="td_StudentId">Student Code</td>									
+                                    <td class="td_Name">Student Name</td>
+									<td class="td_assessment">Assessment</td>
+									<td class="td_examType">ExamType</td>
+									<td class="td_paperType">PaperType</td>
+									<td class="td_subjectName">Subject</td>
+									<td class="td_examDate">Exam Date</td>
+									<td class="td_maxMark">Max Mark</td>									
+                                    <td class="td_obtainMarks">Obt. Marks</td>
+                                </tr>
+								
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/mbbsIAReport.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+	
+
+</body>
+</html>

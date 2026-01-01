@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Sub Activity Master</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="../assets/css/bootstrap-multiselect.css">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <!--Form Start Here-->
+        <form id="frmSubactivityMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Sub Activity Master
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!-- ....Get CourseList.... -->
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem">Course<span style="color:red">*</span></span>
+                            <select id="ddlCourse1" title="Course" class="col-md-12 inputFeild" required="required" onchange="getactivityList();">
+                            </select>
+                        </div>
+                        <!-- ....Get Activity.... -->
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem">Activity<span style="color:red">*</span></span>
+                            <select id="ddlactivity" title="Course" class="col-md-12 inputFeild" required="required">
+                            </select>
+                        </div>
+                        <!-- ....Activity.... -->
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem"> Sub Activity<span style="color:red">*</span></span>
+                            <input id="txtSubactivity" title="course" class="col-md-12 inputFeild" required="required" placeholder="type here....." />
+                        </div>
+                        <div class="col-md-3">
+                            <div class=" btnss" style="margin-top: 25px;">
+                                <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                                <div class="savebtn1" id="btnSubmit" onclick="submitsubactivity();"><i class="fa fa-check-circle-o"></i>Submit</div>
+                                <div style="display:none" id="btnSave">Save</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <!-- ...Form End Here... -->
+        <!-- ....Data Table Bind Her.... -->
+        <div class="row">
+            <!--For Search Button (Start Here)-->
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl">List of Sub Activities</div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--For Search Button (End Here)-->
+            <div class="col-md-12">
+                <div class="table-responsive" style="height:40rem; margin-top:4px;">
+                    <!-- ....Table Start Here... -->
+                    <table id="dtSubactivityList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno" onclick="sortData(0)">S.No.<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_course" onclick="sortData(1)">Course<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_activity" onclick="sortData(2)">Activity<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_SubActivity" onclick="sortData(3)">Sub Activity<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/activityMaster.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>FEEDBACK RESULT</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        hr { display: block;margin-top: 0.5em;margin-bottom: 0.5em;margin-left: auto;margin-right: auto;border-style: inset;border-width: 1px;color: green; }
+         .backGroundColor { background:#80808038;
+        }
+
+         
+    .rating { 
+      border: none;
+      float: left;
+    }
+
+    .rating > input { display: none; } 
+    .rating > label:before { 
+      margin: 5px;
+      font-size: 1.25em;
+      font-family: FontAwesome;
+      display: inline-block;
+      content: "\f005";
+    }
+
+    .rating > .half:before { 
+      content: "\f089";
+      position: absolute;
+    }
+
+    .rating > label { 
+      color: #0adeca; 
+     float: right; 
+    }
+
+/***** CSS Magic to Highlight Stars on Hover *****/
+
+.rating > input:checked ~ label, /* show gold star when clicked */
+.rating:not(:checked) > label:hover, /* hover current star */
+.rating:not(:checked) > label:hover ~ label { color: #FFD700;  } /* hover previous stars in list */
+
+.rating > input:checked + label:hover, /* hover current star when changing rating */
+.rating > input:checked ~ label:hover,
+.rating > label:hover ~ input:checked ~ label, /* lighten current selection */
+.rating > input:checked ~ label:hover ~ label { color: #FFED85;  } 
+    </style>
+</head>
+
+
+
+<body>
+    <!--Header-->
+    <div id="header"></div>
+    <form id="frmFeedbackForm">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Feedback Result
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 0.5rem;">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2"><span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">Feedback Form Type</span></div>
+                <div class="col-md-2">
+                    <select id="ddlFeedbackFormType" class="col-md-12 inputFeild" required="required"></select>
+                </div>
+                <div class="col-md-2">
+                    <select id="txtTeacherCode" class="col-md-12 inputFeild" required="required"><option>- Teacher -</option></select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-info btn-sm" onclick="getFeedbackQuestion()" id="btnSearch">Search</button>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+    </form>
+    <form id="frmTeacherList" style="display:none;">
+    <div class="row">
+        <div class="col-md-12" style="top: 1rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <hr style="margin-top: 0.5rem;" />
+                <div class="table-responsive" style="margin-top: 2px; height:35rem;">
+                    <table id="dtFeedbackQuestion" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="info">
+                                <td class="td_Id" style="display:none"></td>
+                                <td class="td_Sno" style="width:5rem;">SNo</td>
+                                <td class="td_Question">Question</td>
+                                <td class="td_Rating" style="width:15rem">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;5</td>
+                            </tr>
+                        </thead>
+                        <tbody style="background:#808080;"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12" style="top:2rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-2"><span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:right;">Remark</span></div>
+            <div class="col-md-5">
+                <!--<input type="text" class="col-md-12 inputFeild" id="txtTeacherode" placeholder="Teacher Name" required="" onchange="getAutoCompleteList()" /><br />-->
+                
+                <textarea rows="2" class="col-md-12" id="txtremark"></textarea>
+            </div>
+            <div class="col-md-2" style="margin-top:5px;">
+                <button type="button" class="btn btn-success btn-sm" onclick="submitFeedbackForm()" id="btnSubmit">Submit</button>
+                <button type="button" class="btn btn-warning btn-sm" onclick="clearAllControls(clearControls())" id="btnReset">Reset</button>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    </form>
+    <form>
+
+        <div class="row" style="margin-top:30px;">
+            <div class="col-md-2"></div>
+            <div class="col-md-9 title">
+                Feedback History
+                <div class="title-border"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 1rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <hr style="margin-top:0;" />
+                    <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                        <table id="dtFeedbackhistory" class="table table-bordered table-striped table-hover">
+                            <thead>
+                                <tr class="info">
+                                    <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_teacher" onclick="sortData(1)">Teacher<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_createdate" onclick="sortData(2)">Create Date<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+
+        <div id="modalFeedbackDetails" class="modal" style="max-width: 113rem; position: relative; left:5rem;">
+            <div class="row">
+                <div class="col-md-12 title">
+                     Feedback Details
+                    <div class="title-border"></div>
+                </div>
+            </div>
+            <div class="row" style="margin-top:1rem;">
+                <div class="col-md-12">
+                    <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                        <table id="dtFeedbackDetails" class="table table-bordered table-striped table-hover">
+                            <thead>
+                                <tr class="info">
+                                    <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_question" onclick="sortData(1)">Question<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_rating" onclick="sortData(2)">rating<i class="fa fa-fw fa-sort"></i></td>                                   
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        
+                    </div>
+                </div><br />
+                <div style="margin-top:5px"><u style="font-weight:bold;margin-left: 15px;">Remark</u> - <span id="remark"></span> </div>
+                <div class="col-md-12">
+                    <div class="col-md-4"></div>
+                    <div class="col-md-4"></div>
+                    <div class="col-md-2">Average Rating :</div>
+                    <div class="col-md-2"><p id="avgRating"></p></div>
+                </div>
+            </div>
+            <div class="row" style="margin-top:2rem;">
+                <div class="col-md-12">
+                    <div class="col-md-3">
+                        <a href="#" rel="modal:close" class="btn btn-danger btn-xs">Close</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/FeedbackForm.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title> Subject Credit Hour</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmSubjectCreditHour">
+            <input type="hidden" id="hdnId" />
+
+            <div class="row">
+                    <div class="col-md-12 title mainh">
+                        Subject Credit Hour
+                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <strong>Course</strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()"></select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Batch</strong>
+                            <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">--</option></select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Session</strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Semester</strong>
+                            <select id="ddlSemester" class="col-md-12 inputFeild"><option value="">--</option></select>
+
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Subject Type</strong>
+                            <select id="ddlSubjectSubType" class="col-md-12 inputFeild"><option value="">--</option></select>
+                        </div>
+                    </div>
+
+                    <div class="btnss btn2">
+                        <div class="searchbtn1"  onclick="getSubjectDetail()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+                </div>
+        </form>
+
+        <div id="subjectCreditHour" style="display:none;">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive" style="max-height:44vh;">
+                        <table id="dtSubjectCreditHour" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_id" style="display:none"></td>
+                                    <td class="td_sno">SNo</td>
+                                    <td class="td_subjectName">Subject Name</td>
+                                    <td class="td_subjectCode">Subject Code</td>
+                                    <td style="display:none" class="td_SubCode">Subject Id textbox</td>
+                                    <td style="display:none" class="td_SubjectIdText">Subject Id textbox</td>
+                                    <td class="td_Subcredit1" style="display:none">Sub Credit Point1</td>
+                                    <td class="td_Subcredit2" style="display:none">Sub Credit Point2</td>
+                                    <td id="barcode" class="td_creditHour">Credit Hour</td>
+                                    <td id="IsCredit" class="td_IsCredit">IsCredit</td>
+                                </tr>
+
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class=" btnss" style="justify-content:center;">
+                        <div class="savebtn1" onclick="insertStudentGrade();" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/subjectCreditHour.js"></script>
+</body>
+</html>

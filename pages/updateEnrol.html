@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>ASSIGN ENROLLMENT NO.</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+        <div id="header"></div>
+        <div class="mid">
+            <form id="frmEnrollmentMaster">
+                <input type="hidden" id="hdnId" />
+                <div class="row">
+                        <div class="col-md-12 title mainh">
+                            ASSIGN ENROLLMENT NO.
+                        </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                            <div class="fieldsec">
+                                <div class="col-md-4">
+                                    <select id="ddlSession"class="col-md-12 form-control" required="required"><option value="">Session*</option></select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <select id="ddlCourse" onchange="getSemList();" class="col-md-12 form-control" required="required"></select>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <select onchange=""  required id="ddlSemester" class="col-md-12 form-control"><option value="">Semester*</option></select>
+                                </div>
+                            </div>
+
+                            <div class="btnss">
+                                <div class="searchbtn1" onclick="GetAllStudentList()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                            </div>
+                    </div>
+
+                     
+                </div>
+            </form>
+            
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="just">
+                        <div class="subheadtbl">List of Students</div>
+                        <div class="input-group">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                        <div class="table-responsive commontbl" style="max-height: 47vh;">
+                            <table id="dtStudentList" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_srno">S.No.</td>
+                                        <td class="td_name">Student Name</td>
+                                        <td class="td_code">Student Code</td>
+                                        <td class="td_studentId" style="display:none">Student id</td>
+                                        <td class="td_enrol">Student Enrollment No</td>
+
+                                    </tr>
+                                </thead>
+                                <tbody id="enrollmentTbody"></tbody>
+
+                            </table>
+                            <div id="btnSubmit" class="col-md-12" style="margin-bottom:30px;display:none">
+                                <div class="col-md-5"></div>
+
+                                <div class="col-md-3" style="margin-top:3rem;">
+                                    <!-- <button type="button" class="btn btn-success btn-sm" onclick="updateStudentEnrol()" >Submit</button>-->
+                                    <img style="width: 56%;" onclick="updateStudentEnrol()" src="../images/submit_btn.png" />
+
+                                </div>
+                            </div>
+                        </div>
+
+
+                </div>
+            </div>
+        </div>
+            <script src="../javascript/script.js"></script>
+           <script src="../javascript/updateEnrol.js"></script>
+</body>
+</html>

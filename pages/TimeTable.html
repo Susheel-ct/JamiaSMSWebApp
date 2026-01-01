@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Time Table</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="//rawgit.com/botmonster/jquery-bootpag/master/lib/jquery.bootpag.min.js"></script>
+    <script src="../assets/js/bootstrap-multiselect.js"></script>
+    <link rel="stylesheet" href="../assets/css/bootstrap-multiselect.css">
+
+    <style>
+        .multiselect.dropdown-toggle {
+            text-align: left;
+        }
+
+            .multiselect.dropdown-toggle b {
+                margin-left: 80%
+            }
+    </style>
+    <style>
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 55%;
+            margin-top: 5%;
+        }
+
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<script>
+    $(document).ready(function () {
+        $('#ddlday').multiselect({
+            includeSelectAllOption: true,
+            buttonWidth: '100%',
+            nonSelectedText: 'Select',
+            enableCaseInsensitiveFiltering: true,
+            filterPlaceholder: 'Search Here...',
+            maxHeight: 300
+        });
+    });
+
+</script>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmTimeTable">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    ADD TIME TABLE
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!--..... Course .....-->
+                        <div class="col-md-2">
+                            <strong>Course<span style="color:red">*</span> </strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild getPunchingRulesByAllId" onchange="getgroupList(); getSubjectByCourseId(); getSemList();" required="required"></select>
+                        </div>
+                        <!--..... Group .....-->
+                        <div class="col-md-2">
+                            <strong>Group<span style="color:red"></span> </strong>
+                            <select id="group" class="col-md-12 inputFeild">
+                                <option value="" disabled selected>Select</option>
+                            </select>
+                        </div>
+                        <!--..... Semester .....-->
+                        <div class="col-md-2">
+                            <strong>Semester<span style="color:red">*</span> </strong>
+                            <select id="ddlSemester" class="col-md-12 inputFeild getPunchingRulesByAllId" required="required" onchange="getSubjectByCourseId();"></select>
+                        </div>
+                        <!--..... Day .....-->
+                        <div class="col-md-2">
+                            <strong>Day<span style="color:red">*</span> </strong>
+                            <select id="ddlday" multiple="multiple" class="col-md-12 inputFeild">
+                                <option value="Monday">Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                            </select>
+                        </div>
+                        <!--..... Batch .....-->
+                        <div class="col-md-2">
+                            <strong>Batch<span style="color:red">*</span> </strong>
+                            <select id="ddlBatch" class="col-md-12 inputFeild getPunchingRulesByAllId" required="required"></select>
+                        </div>
+                        <!--..... Session .....-->
+                        <div class="col-md-2">
+                            <strong>Session<span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild getPunchingRulesByAllId" required="required"></select>
+                        </div>
+                        <!--..... Subject .....-->
+                        <div class="col-md-2 ">
+                            <strong>Subject<span style="color:red">*</span> </strong>
+                            <select id="ddlSubject" class="col-md-12 inputFeild getPunchingRulesByAllId" required="required"></select>
+                        </div>
+                        <!--..... Subject Type .....-->
+                        <div class="col-md-2 ">
+                            <strong>Subject Type<span style="color:red">*</span> </strong>
+                            <select id="subjectType" class="col-md-12 inputFeild" required="required"><option value="">Select</option></select>
+                        </div>
+                        <!--..... Location .....-->
+                        <div class="col-md-2 ">
+                            <strong>Location<span style="color:red">*</span> </strong>
+                            <select id="ddlLocation" class="col-md-12 inputFeild" required="required"></select>
+                        </div>
+                        <!--..... IsTeacherInRequired .....-->
+                        <div class="col-md-2">
+                            <strong>IsTeacherInRequired<span style="color:red">*</span> </strong>
+                            <select id="ddlIsTeacherInRequired" class="col-md-12 inputFeild setMinPuchingRequriment" required="required">
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <!--..... IsTeacherOutRequired .....-->
+                        <div class="col-md-2">
+                            <strong>IsTeacherOutRequired<span style="color:red">*</span> </strong>
+                            <select id="ddlIsTeacheraOutRequired" class="col-md-12 inputFeild setMinPuchingRequriment" required="required">
+                                <option value="" disabled selected>Select</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <!--..... Teacher .....-->
+                        <div class="col-md-2">
+                            <strong>Teacher<span style="color:red" id="spanTeacher">*</span> </strong>
+                            <select id="ddlTeacher" class="col-md-12 inputFeild" required="required"></select>
+                        </div>
+                        <!--..... From Date .....-->
+                        <div class="col-md-2">
+                            <strong>From Date<span style="color:red">*</span> </strong>
+                            <input type="date" class="form-control inputFeild" id="txtDateFrom" placeholder="dd/mm/yyyy" required="required" />
+                        </div>
+                        <!--..... To Date .....-->
+                        <div class="col-md-2">
+                            <strong>To Date<span style="color:red">*</span> </strong>
+                            <input type="date" class="form-control inputFeild" id="txtDateTo" placeholder="dd/mm/yyyy" required="required" />
+                        </div>
+                        <!--..... InTime .....-->
+                        <div class="col-md-2">
+                            <strong>InTime<span style="color:red">*</span> </strong>
+                            <input type="time" class="form-control inputFeild" id="txtInTime" placeholder="hh:mm:ss" required="required" />
+                        </div>
+                        <!--..... OutTime .....-->
+                        <div class="col-md-2">
+                            <strong>OutTime<span style="color:red">*</span> </strong>
+                            <input type="time" class="form-control inputFeild" id="txtOutTime" placeholder="hh:mm:ss" required="required" />
+                        </div>
+                        <!--..... InTimeLimitFromMin .....-->
+                        <div class="col-md-2">
+                            <strong>InTimeLimitFromMin<span style="color:red">*</span> </strong>
+                            <input type="number" class="form-control inputFeild" id="txtInTimeLimitFromMin" placeholder="Enter InTimeLimitFromMin" required="required" />
+                        </div>
+                        <!--..... InTimeLimitToMin .....-->
+                        <div class="col-md-2">
+                            <strong>InTimeLimitToMin<span style="color:red">*</span> </strong>
+                            <input type="number" class="form-control inputFeild" id="txtInTimeLimitToMin" placeholder="Enter InTimeLimitToMin" required="required" />
+                        </div>
+                        <!--..... OutTimeLimitFromMin .....-->
+                        <div class="col-md-2">
+                            <strong>OutTimeLimitFromMin<span style="color:red">*</span> </strong>
+                            <input type="number" class="form-control inputFeild" id="txtOutTimeLimitFromMin" placeholder="Enter OutTimeLimitFromMin" required="required" />
+                        </div>
+                        <!--..... outTimeLimitToMin .....-->
+                        <div class="col-md-2">
+                            <strong>OutTimeLimitToMin<span style="color:red">*</span> </strong>
+                            <input type="number" class="form-control inputFeild" id="txtOutTimeLimitToMin" placeholder="Enter OutTimeLimitToMin" required="required" />
+                        </div>
+                        <!--..... InExtraRelaxationMin .....-->
+                        <div class="col-md-2">
+                            <strong>InExtraRelaxationMin<span style="color:red">*</span> </strong>
+                            <input type="number" class="form-control inputFeild" id="txtInExtraRelaxationMin" placeholder="Enter InExtraRelaxationMin" required="required" />
+                        </div>
+                        <!--..... OutExtraRelaxationMin .....-->
+                        <div class="col-md-2">
+                            <strong>OutExtraRelaxationMin<span style="color:red">*</span> </strong>
+                            <input type="number" class="form-control inputFeild" id="txtOutExtraRelaxationMin" placeholder="Enter OutExtraRelaxationMin" required="required" />
+                        </div>
+                        <!--..... MinPuchingRequriment .....-->
+                        <div class="col-md-2">
+                            <strong>MinPuchingRequriment<span style="color:red">*</span> </strong>
+                            <select id="ddlMinPuchingRequriment" class="col-md-12 inputFeild" required="required">
+                                <option value="" selected>Select</option>
+                                <option value="1">In</option>
+                                <option value="2">Out</option>
+                                <option value="3">In/Out</option>
+                                <option value="4">In/Out Both</option>
+                            </select>
+                        </div>
+                        <!--..... Extra Class .....-->
+                        <div class="col-md-2">
+                            <strong>Extra Class</strong>
+                            <input type="checkbox" id="isextra" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="btnss">
+                <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                <div class="savebtn1" onclick="saveTimeTable()" id="btnSave"><i class="fa fa-check-circle-o"></i>Submit</div>
+            </div>
+        </form>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="displayrows"> Displaying Rows : &nbsp;&nbsp;<select onchange="getTimeTableList();" id="numofrows"></select></div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name..">
+                        <div class="input-group-btn">
+                            <button class="btn btn-default">
+                                <i class="glyphicon2 glyphicon-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="height:35vh;">
+                    <table id="dtTimeTableList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_Action">Action</td>
+                                <td class="td_Srno">SNo </td>
+                                <td class="td_Course">Course</td>
+                                <td class="td_Semester">Semester/Year</td>
+                                <td class="td_group">Group</td>
+                                <td class="td_Batch">Batch</td>
+                                <td class="td_Session">Session</td>
+                                <td class="td_Subject">Subject</td>
+                                <td class="td_subjectType">Subject Type</td>
+                                <td class="td_extraClass">IsExtra Class</td>
+                                <td class="td_Location">Location</td>
+                                <td class="td_Teacher">Teacher</td>
+                                <td class="td_InDateTime">InTime</td>
+                                <td class="td_OutDateTime">OutTime</td>
+                                <td class="td_IsTeacherInRequired">IsTeacherInRequired</td>
+                                <td class="td_IsTeacherOutRequired">IsTeacherOutRequired</td>
+                                <td class="td_InTimeLimitFromMin">InTimeLimitFromMin</td>
+                                <td class="td_InTimeLimitToMin">InTimeLimitToMin</td>
+                                <td class="td_OutTimeLimitFromMin">OutTimeLimitFromMin</td>
+                                <td class="td_OutTimeLimitToMin">OutTimeLimitToMin</td>
+                                <td class="td_InExtraRelaxationMin">InExtraRelaxationMin</td>
+                                <td class="td_OutExtraRelaxationMin">OutExtraRelaxationMin</td>
+                                <td class="td_MinPuchingRequirent">MinPuchingRequirent</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="loader" style="display:none" class="loader"></div>
+                </div>
+                <div id="pagination" class="pagination"></div>
+                <div id="content"></div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/TimeTable.js"></script>
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

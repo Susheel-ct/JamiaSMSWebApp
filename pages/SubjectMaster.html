@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>SUBJECT MASTER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="//rawgit.com/botmonster/jquery-bootpag/master/lib/jquery.bootpag.min.js"></script>
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+
+        table thead tr td {
+            white-space: nowrap;
+        }
+    </style>
+    <style>
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 55%;
+            margin-top: 5%;
+        }
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmSubjectMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title title mainh">
+                    Add Subject Master
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!--For College-->
+                        <div class="col-md-3">
+                            <strong>College<span style="color:red">*</span></strong>
+                            <select id="ddlCollege" title="college" class="col-md-12 inputFeild" required="required"><option value="">College</option></select>
+                        </div>
+                        <!--For Course-->
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" onchange=" getSemesterList(); subCreditPoint();" required="required"><option value="">--Select--</option></select>
+                        </div>
+                        <!--Semester Bind Here-->
+                        <div class="col-md-3 semester">
+                            <strong>Semester<span style="color:red">*</span></strong>
+                            <select id="ddlSemester" title="Semester" class="col-md-12 inputFeild"><option value="">--Select--</option></select>
+                        </div>
+                        <!--For Course Group-->
+                        <div class="col-md-3 group" style="display:none;" id="group">
+                            <strong>Course Group</strong>
+                            <select class="col-md-12 inputFeild" id="ddlcourseGroup">
+                                <option value="">--Select--</option>
+                            </select>
+                        </div>
+                        <!--For Subject-->
+                        <div class="col-md-3">
+                            <strong>Subject<span style="color:red">*</span></strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtSubjectName" placeholder="Subject" required />
+                        </div>
+                        <!--For Description-->
+                        <div class="col-md-3">
+                            <strong>Description</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtDescription" placeholder="Description" />
+                        </div>
+                        <!--For Display Order-->
+                        <div class="col-md-3">
+                            <strong>Display Order</strong>
+                            <input type="number" class="col-md-12 inputFeild" id="txtDisplay" placeholder="Display Order" min="0"/>
+                        </div>
+                    </div>
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearAllControls(clearControls())" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="saveSubject()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <!--Table Bind Here-->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl">List of Subjects</div>
+                    <div id="displayrow" class="displaicount">
+                        <span>Displaying Rows :</span> &nbsp;&nbsp;
+                        <select onchange="subjectList();" id="numofrows">
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:30vh;">
+                    <table id="dtSubjectList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_College" onclick="sortData(1)">College<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_course" onclick="sortData(2)">Course<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_semester" onclick="sortData(3)">Semester<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_subject" onclick="sortData(4)">Subject<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_subjectCode" onclick="sortData(5)" style="display:none">Subject Code<i class="fa fa-fw fa-sort"></i></td>
+                                <!--<td class="td_CreditPoint" onclick="sortData(6)">Credit Point<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_SubCreditPont1" onclick="sortData(7)">Sub Credit Point1<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_SubCreditPont2" onclick="sortData(8)">Sub Credit Point2<i class="fa fa-fw fa-sort"></i></td>-->
+                                <td class="td_courseGroup" onclick="sortData(5)">Course Group<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_displayorder" onclick="sortData(6)">Display Order<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_description" onclick="sortData(7)">Description<i class="fa fa-fw fa-sort"></i></td>
+                                <!--<td class="td_date" onclick="sortData(11)">Date<i class="fa fa-fw fa-sort"></i></td>-->
+                                <!--<td class="td_session" onclick="sortData(6)">Session<i class="fa fa-fw fa-sort"></i></td>-->
+                                <td class="td_action" style="white-space:nowrap">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div id="loader" style="display:none" class="loader"></div>
+                </div>
+                <div id="pagination" class="pagination"></div>
+                <div id="content"></div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/SubjectMaster.js?v=1"></script>
+</body>
+</html>

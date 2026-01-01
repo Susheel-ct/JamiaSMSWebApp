@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Attendance Report</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <link href="assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+    <style>
+        .loading-area {
+            display: grid;
+            place-items: center;
+            /*height: 100vh;*/
+        }
+
+        .loader div {
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: animate 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin: .5rem;
+        }
+
+            .loader div:nth-child(0) {
+                animation-delay: 0s;
+            }
+
+            .loader div:nth-child(1) {
+                animation-delay: 0.2s;
+            }
+
+            .loader div:nth-child(2) {
+                animation-delay: 0.4s;
+            }
+
+            .loader div:nth-child(3) {
+                animation-delay: 0.6s;
+            }
+
+            .loader div:nth-child(4) {
+                animation-delay: 0.8s;
+            }
+
+            .loader div:nth-child(5) {
+                animation-delay: 1s;
+            }
+
+            .loader div:nth-child(6) {
+                animation-delay: 1.2s;
+            }
+
+            .loader div:nth-child(7) {
+                animation-delay: 1.4s;
+            }
+
+        @keyframes animate {
+            0%, 100% {
+                transform: scale(0.2);
+                background-color: #BD0036;
+            }
+
+            40% {
+                transform: scale(1);
+                background-color: #F25330;
+            }
+
+            50% {
+                transform: scale(1);
+                background-color: #F2B900;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <form id="frmStudentAttendanceReport">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="paddingTop3rem col-md-9 title" style="margin-bottom: 20px;margin-top: -13px;">
+                    Student Attendance Report
+                    <div class="title-border" style="width:30rem;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div style="border: 1px solid #928770;height:123px;padding: 20px 0px 0px 0px;border-radius: 5px;">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <!-- ....For Date.... -->
+                                <div class="col-md-3">
+                                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">From<span style="color:red">*</span> </span>
+                                    <input type="date" class="form-control inputFeild" id="txtFromDate" placeholder="dd/MM/yyyy" required="required" />
+                                </div>
+                                <!-- ....To Date.... -->
+                                <div class="col-md-3">
+                                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">To<span style="color:red">*</span> </span>
+                                    <input type="date" class="form-control inputFeild" id="txtToDate" placeholder="dd/MM/yyyy" required="required" />
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!--For Button-->
+            <div class="col-md-12" style="margin-top: 25px;">
+                <div class="col-md-2"></div>
+                <div class="col-md-2">
+                    <img style="width: 46%;" id="btnSubmit" type="button" onclick="getStudentAttendanceReport()" src="../images/Search.png" />
+                    <img style="width: 50%;" type="button" onclick="clearAllControls()" id="btnReset" src="../images/reset_btn.png" />
+                </div>
+                <div class="col-md-10"></div>
+            </div>
+        </div>
+    </form>
+    <div class="row" style="margin-top:1rem;">
+        <div class="col-md-12" style="">
+            <div class="col-md-2"></div>
+            <div class="col-md-10">
+                <div class="loading-area" id="loader" style="display:none">
+                    <div class="loader">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+                <div class="table-responsive" style="margin-top:2px;height: 565px;display:none;" id="tableShow">
+                    <!-- ....Data Table (Start Here).... -->
+                    <table id="dtStudentAttendanceReport" class="table table-bordered table-striped table-hover">
+                        <thead style="z-index:6;">
+                            <tr>
+                                <td class="thead_colspan" colspan="15">
+                                    <div class="head">
+                                        <div class="report-heding" style="text-align:center;">
+                                            <div class="p-2">
+                                                <img style="margin-left:0px;" src="../images/Eralogonew.png" id="logo" />
+                                                <hr style="border-top: 2px solid darkgray;width:278px;">
+                                            </div>
+                                            <div class="p-2">
+                                                <h4 style="font-weight: bold;font-size:20px;text-align:center;margin-top: 0px;">
+                                                    Attendance Report<span style="font-size: 20px !important;">(</span>
+                                                    <span id="spn_fromdate" style="font-size: 20px !important;"></span> To
+                                                    <span id="spn_today" style="font-size: 20px !important;"></span>
+                                                    <span style="font-size: 20px !important;">)</span>
+                                                </h4>
+                                            </div>
+                                        </div> 
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="td_srno">SNo</td>
+                                <td class="td_Date">Date</td>
+                                <td class="td_shift">Shift</td>
+                                <td class="td_shiftHour">Shift Hour</td>
+                                <td class="td_InTime">InTime</td>
+                                <td class="td_OutTime">OutTime</td>
+                                <td class="td_workedHours">Worked Hours</td>
+                                <td class="td_status">Status</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <!-- ....Data Table (End Here).... -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/studentAttendanceReport.js"></script>
+</body>
+</html>
+
+
+

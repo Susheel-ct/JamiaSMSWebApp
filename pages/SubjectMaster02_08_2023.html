@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>SUBJECT MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+     <style>img,select,tr {
+    cursor: pointer;
+}</style>
+</head>
+     
+<body>
+        <div id="header"></div>
+        <form id="frmSubjectMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9 title">
+                        Add Subject Master
+                        
+                    </div>
+                </div>
+            </div><!---End of row-->
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-2"></div>
+                   <div class="col-md-10"> 
+                       <div style="border: 1px solid #928770;height: 130px;padding: 30px 0px 0px 0px;border-radius: 5px;">
+                           <div class="col-md-3">
+                               <select id="ddlCollege" title="college" class="col-md-12 inputFeild" required="required"><option value="">College</option></select>
+                           </div>
+
+                           <div class="col-md-3">
+                               <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required="required"><option value="">Course</option></select>
+                           </div>
+
+                           <div class="col-md-3">
+                               <input type="text" class="col-md-12 inputFeild" id="txtSubjectName" placeholder="Subject" required />
+                           </div>
+
+                           <div class="col-md-3">
+                               <input type="text" class="col-md-12 inputFeild" id="txtDescription" placeholder="Description" />
+                           </div>
+                           
+                           <div class="col-md-3">
+                               <select class="col-md-12 inputFeild" id="ddlcourseGroup" >
+                                <option value="">Course Group</option>
+
+                               </select>
+                           </div>
+                           <div class="col-md-3">
+                               <input type="number"  class="col-md-12 inputFeild"
+                                id="txtDisplay" placeholder="Display Order" />
+                           </div>
+                       </div>
+                      
+                </div>
+                </div>
+
+                <div class="col-md-12" style="margin-top: 1rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                       <!-- <button type="button" class="btn btn-success btn-sm" onclick="saveSubject()" id="">Save</button>
+                        <button type="button" class="btn btn-warning btn-sm" onclick="clearAllControls(clearControls())" id="">Reset</button>-->
+
+                        <img style="width: 16vh" onclick="clearAllControls(clearControls())" id="btnReset" src="../images/reset_btn.png"/>
+                    <img style="width: 16vh" onclick="saveSubject()" id="" src="../images/submit_btn.png"/>
+
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                    <div class="col-md-3"></div>
+                </div>
+
+            </div>
+        </form>
+
+    <div class="col-md-12" style="margin-top: 4rem">
+                <div class="col-md-2"></div>
+                 <div class="col-md-5" style="font-size: 16px;">List of Subjects</div>
+             <div class="col-md-5">
+               <div class="input-group">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+             </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12" style="margin-top:1rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">                   
+                    
+                    <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                        <table id="dtSubjectList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_College" onclick="sortData(1)">College<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_course" onclick="sortData(2)">Course<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_subject" onclick="sortData(3)">Subject<i class="fa fa-fw fa-sort"></i></td>
+                                    <!--<td class="td_session" onclick="sortData(6)">Session<i class="fa fa-fw fa-sort"></i></td>-->
+                                    <td class="td_description" onclick="sortData(4)">Description<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_courseGroup" onclick="sortData(5)">Course Group<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_displayorder" onclick="sortData(5)">Display Order<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+                    </div>
+
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/SubjectMaster.js"></script>
+            
+</body>
+</html>

@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Add Student Attachment Info</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        hr {
+            display: block;
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+            margin-left: auto;
+            margin-right: auto;
+            border-style: inset;
+            border-width: 1px;
+            color: green;
+        }
+
+        .backGroundColor {
+            background: #80808026 !important;
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmAddStudentAttachment">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Add Student Document Attachment
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>
+        <!---End of row-->
+        <div class="row" style="margin-top: 2rem;">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-8">
+                    <input type="text" class="col-md-12 inputFeild" id="txtStudentCode" placeholder="Search Student Code" required="" onchange="getAutoCompleteList()" />
+                </div>
+                <div class="col-md-1" style="margin-top: 0.6rem;">
+                    <button type="button" class="btn btn-success btn-xs" onclick="getStudentInfoByStudentCode()" id="btnGetDetails">Get Details</button>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div id="divInfo" style="display:none">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-3">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Enrollment No</span>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtEnrollmentNo" required="" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Student Name</span>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtName" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Course</span>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtCourse" readonly="readonly" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-3">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Current Semester</span>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtSemester" required="" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Session</span>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtSession" readonly="readonly" />
+                </div>
+                <div class="col-md-3">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Father's Name</span>
+                    <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtFather" readonly="readonly" />
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:20px!important">
+            <div class="col-md-12" style="margin-top: 0.2rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <div class="table-responsive">
+                        <table id="dtAttachmentList" class="table table-bordered table-striped table-hover">
+                            <thead>
+                                <tr id="trAttachment" class="info">
+                                    <td class="td_DocumentTypeId" style="display: none"></td>
+                                    <td class="td_DocumentType">Document Type</td>
+                                    <td class="td_Attachment">Attachment</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-3">
+                    <!--<span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Document Type</span>
+                    <select id="ddlDocumentType" class="col-md-12 inputFeild" name="documentType[]"></select>-->
+                </div>
+                <div class="col-md-3">
+                    <!--<span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Choose Attachment</span>
+                    <input type="file" class="col-md-12 inputFeild" id="fileAttachment" />-->
+                </div>
+                <div class="col-md-2">
+                    <!--<button type="button" class="btn btn-success btn-sm" onclick="addMultipleDocuments()" style="margin-top:2.1rem;">+</button>-->
+                    <button type="button" class="btn btn-success btn-sm" onclick="saveAttachmentFinally()" id="btnSave" style="margin-top: 2.1rem;height: 3rem;">Save</button>
+                    <button type="button" class="btn btn-warning btn-sm" onclick="clearControls()" id="btnReset" style="margin-top: 2.1rem;height: 3rem;">Reset</button>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/AddStudentAttachmentInfo1.js"></script>
+
+</body>
+</html>

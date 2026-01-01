@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>   
+ 
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+	
+</head>
+ <style type="text/css">
+       	@media print { 
+       		* {-webkit-print-color-adjust:exact;}
+       		
+       		#printMe {
+       			display: block;
+       		}
+
+			a[href]:after {
+    content: none !important;
+  }
+
+  #section-to-print {
+    position: absolute;
+    left: 10px;
+    top: 0px;
+  }
+  .print_area {
+  	width: 99%;border:1px solid;margin-left: 0;margin-top: 0;margin-bottom: 0;
+  }
+  .bg_pattern {
+  	background: url('../images/eraLogo.png') repeat
+  }
+  .watermark{
+  	margin-top:10%;
+  }
+}
+	td {
+  text-transform: uppercase;
+}
+       </style>
+<body >   
+	
+
+ 
+    <div class="mid2">
+        <div class="col-md-12" style="margin-top: 1.5rem">
+            <div class="fieldsec">
+                <div class="col-md-1">
+                    <label style="margin-top:6px">Search By -</label>
+                </div>
+                <div class="col-md-2">
+                    <select required id="ddlSession" onchange="getStudentIdDetails()" class="col-md-12 inputFeild"></select>
+                </div>
+
+                <div class="col-md-2">
+                    <select required id="ddlCourse" onchange="getSemList();getStudentIdDetails();" class="col-md-12 inputFeild"></select>
+                </div>
+                <div class="col-md-2">
+                    <select required id="ddlSemester" onchange="getStudentIdDetails();" class="col-md-12 inputFeild"></select>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12" style="margin-top:10px">
+            <div style="overflow:scroll;height:90%">
+                <table id="dtStudentInfoList" class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <td style="font-weight:bold" class="sno">SNo.</td>
+                            <td style="font-weight:bold;font-size: 12px;" class="fname">Student Name</td>
+                            <td style="font-size: 12px;" class="enrolId">Enrollment ID</td>
+                            <td style="font-size: 12px;" class="studentCode">Student Code</td>
+                            <td style="font-size: 12px;" class="session">SESSION</td>
+                            <td style="font-size: 12px;" class="course">COURSE</td>
+                            <td style="font-size: 12px;" class="semester">SEMESTER</td>
+                            <td style="font-size: 12px;" class="gender">Gender</td>
+                            <td style="font-size: 12px;" class="adharNo">Aadhar Num</td>
+                            <td style="font-size: 12px;" class="nationality">Nationality</td>
+                            <td style="font-size: 12px;" class="domicile">Domicile</td>
+                            <td style="font-size: 12px;" class="dob">Dob</td>
+                            <td style="font-size: 12px;" class="preLanguage">Language</td>
+                            <td style="font-size: 12px;" class="fatherName">Father Name</td>
+                            <td style="font-size: 12px;" class="motherName">Mother Name</td>
+                            <td style="font-size: 12px;" class="religion">Religion</td>
+                            <td style="font-size: 12px;" class="category">Category</td>
+                            <td style="font-size: 12px;" class="bloodGroup">Blood Group</td>
+                            <td style="font-size: 12px;" class="eyeColor">Eye Colour</td>
+                            <td style="font-size: 12px;" class="mobile">Mobile</td>
+                            <td style="font-size: 12px;" class="emailId">Email</td>
+                            <td style="font-size: 12px;" class="photo">Photo</td>
+                            <td style="font-size: 12px;" class="sign">Sign</td>
+                            <td style="font-size: 12px;" class="identityMark">Identification Mark</td>
+                            <td style="font-size: 12px;" class="coresAddress">Correspondence Address</td>
+                            <td style="font-size: 12px;" class="permaAddress">Permanent Address</td>
+                            <td style="font-size: 12px;" class="education">Educational Details</td>
+                            <td style="font-size: 12px;" class="gaurdian">Gaurdian Details</td>
+                            <td style="font-size: 12px;" class="attachment">Document Details</td>
+
+                        </tr>
+                    </thead>
+                    <tbody id="dtStudentInfoListValue"></tbody>
+                </table>
+            </div>
+        </div>
+
+        </div>
+
+
+
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/studentReport.js"></script>
+
+
+        <script src="../assets/js/hilitor.js"></script>
+        <script type="text/javascript">
+
+            var myHilitor; // global variable
+            function findText() {
+                myHilitor = new Hilitor("content");
+                myHilitor.apply("NO");
+
+            }
+        </script>
+
+
+
+
+        <script type="text/javascript">
+            function printDiv(divName) {
+
+                var printContents = document.getElementById(divName).innerHTML;
+                //alert(printContents);
+                var originalContents = document.body.innerHTML;
+                document.body.innerHTML = printContents;
+                window.print();
+                document.body.innerHTML = originalContents;
+            }
+        </script>
+        <script type="text/javascript">
+            shortcut.add("ctrl+p", function () {
+                //alert();
+                var printContents = document.getElementById("printMe").innerHTML;
+                var originalContents = document.body.innerHTML;
+                document.body.innerHTML = printContents;
+                window.print();
+                return false;
+                document.body.innerHTML = originalContents;
+            });
+        </script>
+</body>
+</html>

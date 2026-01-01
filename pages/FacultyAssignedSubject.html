@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Faculty Assigned Subject</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <!--Form Start Here-->
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    FACULTY ASSIGNED SUBJECT
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!--College-->
+                        <div class="col-md-3">
+                            <strong>College <span style="color:red">*</span> </strong>
+                            <select id="ddlCollege" class="col-md-12 inputFeild" required="required" onchange="getCourseList1();getTeacherList();getallfacultyAssignedSubject();"></select>
+                        </div>
+                        <!--Batch-->
+                        <div id="divBatch">
+                            <div class="col-md-3">
+                                <strong>Batch <span style="color:red">*</span> </strong>
+                                <select id="ddlBatch" class="col-md-12 inputFeild" onchange="getallfacultyAssignedSubject();"><option value="">Batch*</option></select>
+                            </div>
+                        </div>
+                        <!--Session-->
+                        <div class="col-md-3">
+                            <strong>Session <span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild" onchange="getallfacultyAssignedSubject();"></select>
+                        </div>
+                        <!--Course-->
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse1" title="Course" class="col-md-12 inputFeild" required="required" onchange="getSemList(); getPaperType();getallfacultyAssignedSubject();"><option value="">Course</option></select>
+                        </div>
+                        <!--Semester-->
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList();getallfacultyAssignedSubject();"><option value="">Semester</option></select>
+                            </div>
+                        </div>
+                        <!--Section-->
+                        <div class="col-md-3">
+                            <strong>Section</strong>
+                            <select id="ddlsession" title="subject" class="col-md-12 inputFeild" required>
+                                <option value="">Session</option>
+                                <option value="1">Session-A</option>
+                                <option value="2">Session-B</option>
+                                <option value="3">Session-C</option>
+                            </select>
+                        </div>
+                        <!--Subject--->
+                        <div class="col-md-3">
+                            <strong>Subject<span style="color:red">*</span></strong>
+                            <select id="ddlsubject" title="subject" class="col-md-12 inputFeild" required><option value="">Subject</option></select>
+                        </div>
+                        <!--Paper Type-->
+                        <div class="col-md-3">
+                            <strong>Paper Type<span style="color:red">*</span></strong>
+                            <select id="ddlPaperType" title="PaperType" class="col-md-12 inputFeild" required><option value="">Paper Type</option></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Faculty<span style="color:red">*</span></strong>
+                            <select id="ddlfaculty" title="faculty" class="col-md-12 inputFeild" required><option value="">Faculty</option></select>
+                        </div>
+
+                    </div>
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="submitAttendance();"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just" style="justify-content:right;">
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:29rem;">
+                    <table id="dtAttendenceList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.no</td>
+                                <td class="td_collegeName">College</td>
+                                <td class="td_batch">Batch</td>
+                                <td class="td_session">Session</td>
+                                <td class="td_courseName">Course</td>
+                                <td class="td_semester">Semester</td>
+                                <td class="td_subjectName">Subject</td>
+                                <td class="td_sectionName">Section</td>
+                                <td class="td_subjectSubType" style="WHITE-SPACE: NOWRAP;">Paper Type</td>
+                                <td class="td_facultyName">Facult</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/facultyAssignedSubject.js"></script>
+</body>
+</html>

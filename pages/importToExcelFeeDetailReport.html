@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Import To Excel Fee Details Report</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmFeeType">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Import To Excel Fee Details Report
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!--..... Batch List Bind Here .....-->
+                        <div id="divBatch">
+                            <div class="col-md-2">
+                                <strong>Batch</strong>
+                                <select id="ddlBatch" class="col-md-12 form-control" onchange="getImportExcelFeeDetailReport()"><option value="">Batch*</option></select>
+                            </div>
+                        </div>
+                        <!--..... Course List Bind Here .....-->
+                        <div class="col-md-3">
+                            <strong>Course</strong>
+                            <select id="ddlCourse" class="col-md-12 form-control" onchange="getImportExcelFeeDetailReport();"></select>
+                        </div>
+                        <!--..... Student Code / Name .....-->
+                        <div class="col-md-3">
+                            <strong>Student Code /Name <span class="clr-str">*</span> </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtStudentCode" placeholder="Search Student Code or Name" required="" onchange="getAutoCompleteList();" />
+                        </div>
+                        <!--..... Approval Status List Bind Here .....-->
+                        <div class="col-md-2" style="display:none;">
+                            <strong>Approval Status</strong>
+                            <select id="ddlapprovalStatus" class="col-md-12 form-control" onchange="getImportExcelFeeDetailReport();">
+                                <option value="">Select</option>
+                                <option value="0">Pending</option>
+                                <option value="1">Approved</option>
+                                <option value="2">Reject</option>
+                            </select>
+                        </div>
+                        <!--..... Search Button .....-->
+                        <div class="col-md-2">
+                            <div class=" btnss btn1">
+                                <div class="searchbtn1" onclick="getImportExcelFeeDetailReport();" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row" id="hideandShow" style="display:none;">
+            <!--..... For Search ......-->
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl"></div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="butnn-top">
+                    <button type="button" onclick="printReport()" class="btn btn-primary btn-sm">Print<i class="fa fa-print" aria-hidden="true"></i></button>
+                    <button type="button" id="exporttToPdf" class="btn btn-primary btn-sm">Export To pdf<i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+                    <button type="button" id="exportToExcel" class="btn btn-primary btn-sm">Export To Excel<i class="fa fa-file-excel-o" aria-hidden="true"></i></button>
+                </div>
+                <!--..... Data Table Bind Here .....-->
+                <div class="col-md-12" id="printarea" style="margin-top:-2rem;">
+                    <div class="row">
+                        <div class="col-md-12"> <img style="margin-bottom:10px;margin-left:38%" src="../images/Eralogonew.png"></div>
+                    </div>
+                    <div class="table-responsive commontbl" style="max-height:55vh;">
+                        <table id="dtFeeTypeList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">S.No.</td>
+                                    <td class="td_batch">Batch</td>
+                                    <td class="td_session">Session</td>
+                                    <td class="td_courseName">Course Name</td>
+                                    <td class="td_studentName">Student Name</td>
+                                    <td class="td_enrolmentNumber">Enrolment Number</td>
+                                    <td class="td_category">Category</td>
+                                    <td class="td_dateOfTransfer">Date Of Transfer</td>
+                                    <td class="td_UTRRefChequeDD">UTR/Ref/Cheque/DD</td>
+                                    <td class="td_accountHolderName">Account Holder Name</td>
+                                    <td class="td_accountNumber">Account Number</td>
+                                    <td class="td_bankName">Bank Name</td>
+                                    <td class="td_amount">Amount</td>
+                                    <td class="td_mobileNumber">Mobile Number</td>
+                                    <td class="td_remark">Remark</td>
+                                    <td class="td_isApprovedStatus">Approved Status</td>
+                                    <td class="td_userName">Approved By</td>
+                                    <td class="td_isApprovedDate">Approved Date/Time</td>
+                                    <td class="td_action noExl">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+           
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/importToExcelFeeDetailReport.js"></script>
+    <script src="../assets/js/jquery.table2excel.js"></script>
+    <script src="../assets/js/jspdf.min.js"></script>
+    <script src="../assets/js/jspdf.plugin.autotable.min.js"></script>
+    <!--For Print-->
+    <script type="text/javascript">
+        var printReport = function () 
+        {
+            $('.td_action').hide();
+            var divToPrint = document.getElementById('printarea');
+            var style = "<style>";
+            style = style + "table {width: 100%;font: 0.7rem Calibri;}";
+            style = style + "thead { font-weight:bold;}";
+            style = style + "table, tr, td {border: solid 1px #DDD; border-collapse: collapse;";
+            style = style + "padding: 1px 3px;text-align: center;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+            $('.td_action').show();
+        }
+    </script>
+    <!--For Export to Excel-->
+    <script>
+        $(function () {
+            $("#exportToExcel").click(function (e) {
+                $("#dtFeeTypeList").table2excel({
+                    exclude: ".noExl",
+                    name: "Excel Document Name",
+                    filename: "Student List" + ".xls",
+                    fileext: ".xls",
+                    exclude_img: true,
+                    exclude_links: true,
+                    exclude_inputs: true,
+                });
+            });
+            $('#exporttToPdf').on('click', function () {
+                // Temporarily hide "Action" column
+                $('#dtFeeTypeList .td_action').hide();
+                $('#dtFeeTypeList th:contains("Action")').hide(); // hide header cell
+
+                // Create jsPDF document
+                var doc = new jsPDF('l', 'pt', 'letter');
+
+                var margins = {
+                    top: 30,
+                    bottom: 30,
+                    left: 20,
+                    right: 20,
+                    width: 800
+                };
+
+                var y = margins.top;
+                doc.setLineWidth(2);
+
+                // Generate table from visible DOM only
+                doc.autoTable({
+                    html: '#dtFeeTypeList',
+                    startY: y,
+                    theme: 'grid',
+                    styles: {
+                        minCellHeight: 20,
+                        overflow: 'linebreak',
+                        fontSize: 7,
+                        cellPadding: 1
+                    },
+                    autoSize: true,
+                    pageBreak: 'auto',
+                    margin: margins
+                });
+
+                // Save the PDF
+                doc.save('Student_List.pdf');
+
+                // Restore the Action column after export
+                $('#dtFeeTypeList .td_action').show();
+                $('#dtFeeTypeList th:contains("Action")').show();
+            });
+
+
+        });
+    </script>
+</body>
+</html>

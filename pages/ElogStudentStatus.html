@@ -1,0 +1,414 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Log Status</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+        .btnprintexcel {
+            display: flex;
+            gap: 15px;
+            justify-content: right;
+            margin-top: 20px;
+        }
+
+        #table-container table thead tr th {
+            font-size: 11px;
+            border-bottom: 1px groove;
+            border-left: 1px groove;
+            border-image: initial;
+            text-align: center;
+            border-top: none;
+            border-right: none;
+            font-weight: bold;
+            cursor: default;
+            padding: 8px;
+            line-height: 1.42857143;
+            vertical-align: top;
+        }
+
+        #table-container table tbody tr td {
+            font-size: 11px !important;
+            border-bottom: 1px groove;
+            border-left: 1px groove;
+            border-image: initial;
+            text-align: center;
+            border-top: none;
+            border-right: none;
+            font-weight: bold;
+            white-space: nowrap;
+            background-color: rgb(255, 255, 255);
+        }
+
+        #table-container {
+            width: 100vw
+        }
+        /* Styling for custom scrollbar */
+        .my-table-container {
+            max-width: 100%;
+            overflow-x: auto;
+            /* Ensure the container has overflow and scrolls horizontally */
+            scrollbar-width: thin; /* Set the width of the scrollbar */
+            scrollbar-color: rgba(0, 0, 0, 0.5) rgba(0, 0, 0, 0.1); /* Set the color of the scrollbar */
+        }
+
+        /* Firefox specific styling for scrollbar */
+        .my-table-container {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(0, 0, 0, 0.5) rgba(0, 0, 0, 0.1);
+        }
+
+            /* WebKit (Chrome, Safari) specific styling for scrollbar */
+            .my-table-container::-webkit-scrollbar {
+                width: 8px; /* Set the width of the scrollbar */
+                height: 8px; /* Set the height of the scrollbar */
+            }
+
+            .my-table-container::-webkit-scrollbar-thumb {
+                background-color: rgba(0, 0, 0, 0.5); /* Set the color of the scrollbar thumb */
+            }
+
+            .my-table-container::-webkit-scrollbar-track {
+                background-color: rgba(0, 0, 0, 0.1); /* Set the color of the scrollbar track */
+            }
+
+        @media print {
+
+            table thead tr {
+                border: 1px solid black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <div class="row">
+            <div class="col-md-12 title mainh">
+                Activity Compile Sheet
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="fieldsec">
+                    <!--Batch-->
+                    <div id="divBatch">
+                        <div class="col-md-3">
+                            <span style="font-family:Verdana;font-size:1.3rem;float:left;">Batch <span style="color:red">*</span> </span>
+                            <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">Batch*</option></select>
+                        </div>
+                    </div>
+                    <!--Get CourseList-->
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem">Course<span style="color:red">*</span></span>
+                        <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required><option value="">Course</option></select>
+                    </div>
+                    <!--For Button-->
+                    <div class="col-md-6">
+                        <div class=" btnss" style="margin-top: 25px;">
+                            <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i>Reset</div>
+                            <div class="savebtn1" id="btnSubmit" onclick="getDetails();"><i class="fa fa-search"></i>Search</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-12">
+                    <div class="btnprintexcel">
+                        <div> <button type="button" onclick="printReport()" class="btn btn-primary btn-sm">Print</button></div>
+                        <div> <button type="button" class="btn btn-primary btn-sm" id="exportToExcel">Export To Excel</button></div>
+                    </div>
+                </div>
+                <div id="table-container" class="table-responsive my-table-container" style="max-height: 65vh;">
+                    <!-- This empty div will be populated with the dynamically generated table -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../assets/js/jquery.table2excel.js"></script>
+    <script>
+        $(document).ready(function () {
+            getCourseList();
+            getBatchList();
+            // studentActivityDetail();
+        });
+        //--Bind Course In Dropdown List--//
+        var getCourseList = function () {
+            var obj = {
+                userId: JSON.parse(localStorage.getItem('userDetails')).userId
+            }
+            $.ajax({
+                url: baseURL + "CourseMaster/GetAllCourse",
+                method: "POST",
+                data: obj,
+                headers: {
+                    accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                },
+                success: function (data, headers) {
+                    $('#ddlCourse option').remove();
+                    $('#ddlCourse').append($('<option value="">Course*</option>'));
+
+                    $.each(data.responseValue.courseMaster, function () {
+
+                        $('#ddlCourse').append($('<option value="' + this.id + '">' + this.name + '</option>'));
+                    });
+                }, complete: function () {
+                }, error: function (error) {
+                    alert(error.responseJSON);
+                }, failure: function (data) {
+                    console.log(data);
+                }
+            });
+        }
+        //--Bind Batch In Dropdown List--//
+        var getBatchList = function () {
+            $.ajax({
+                url: baseURL + "SessionMaster/GetAllSession",
+                method: "POST",
+                headers: {
+                    accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                }, complete: function () {
+                },
+                success: function (data) {
+
+                    var sessionMaster = splitString(data.responseValue.sessionMaster);
+                    $('#ddlBatch option').remove();
+                    $('#ddlBatch').append($('<option value="">Batch*</option>'));
+                    $.each(sessionMaster, function () {
+                        $('#ddlBatch').append($('<option value="' + this.id + '">' + this.session + '</option>'));
+                    });
+                }, error: function (error) {
+                    alert(error.responseJSON);
+                }, failure: function (data) {
+                    console.log(data);
+                }
+            });
+        }
+        function splitString(list) {
+            var sessionArr = [];
+            $.each(list, function (i) {
+                var arr = this.session.split('-');
+                sessionArr.push({
+                    id: this.id,//session id
+                    session: arr[0]
+                });
+            });
+
+            console.log(sessionArr);
+            return sessionArr;
+        }
+        var getDetails = function () {
+            if ($('#ddlBatch').val() == "") {
+                alert("Please Provide Batch Detail!!");
+                return false;
+            }
+            if ($('#ddlCourse').val() == "") {
+                alert("Please Provide Course Detail!!");
+                return false;
+            }
+            var searchObj = {
+                courseId: $('#ddlCourse Option:selected').val(),
+                batch: $('#ddlBatch Option:selected').val(),
+                //userId: JSON.parse(localStorage.getItem('userDetails')).userId,
+            }
+            $.ajax({
+                url: baseURL + "activityMaster/GetElogStudentStatus",
+                method: "POST",
+                data: JSON.stringify(searchObj),
+                contentType: "application/json; charset=utf-8",
+                headers: {
+                    accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+                },
+                success: function (response) {
+                    if (response.status == 1) {
+                        // Simulated data (replace with your actual retrieved data)
+
+                        console.log(response.responseValue.tblHeader)
+                        var headerData = response.responseValue.tblHeader
+                        //var headerData = [
+                        //    { activityName: 'Basic Course In Biomedical Research' },
+                        //    { activityName: 'Course In Ethics' },
+                        //    { activityName: 'Basic Cardiac Life Support' }
+                        //    // Add more activityName objects as needed
+                        //];
+
+                        var valuesData = response.responseValue.tblBody;
+                        //var valuesData = [
+                        //    { enrollmentNo: '7363', Name: 'DR. SATYAM SADANA', fatherName: 'MR. VIJAY SADANA', act1: 0, act2: 0, act3: 0 },
+                        //    { enrollmentNo: '7375', Name: 'DR. SHAHEDULLAH KALIMULLAH KHAN', fatherName: 'MR. KALIMULLAH KHAN', act1: 0, act2: 0, act3: 0 },
+                        //    { enrollmentNo: '7540', Name: 'DR. MD ZEESHAN JAMAL', fatherName: 'MR. QAISHER JAMAL', act1: 2, act2: 0, act3: 0 },
+                        //    { enrollmentNo: '7860', Name: 'DR. SYED FARAZ ABBAS', fatherName: 'MR. SYED JAVED ABBAS', act1: 0, act2: 4, act3: 5 }
+                        //    // Add more valuesData objects as needed
+                        //];
+
+                        // Get all unique activity names from headerData
+                        var activityNames = headerData.map(function (item) {
+                            return item.activityName;
+                        });
+
+                        // Create the HTML table dynamically
+                        var table = $('<table>').addClass('table table-bordered table-striped');
+                        var thead = $('<thead>');
+                        var tbody = $('<tbody>');
+
+                        // Create table header row with all columns
+                        var headerRow = $('<tr>');
+                        headerRow.append($('<th>').text('S.No.'));
+                        headerRow.append($('<th>').text('Enrollment No'));
+                        headerRow.append($('<th>').text('Name'));
+                        headerRow.append($('<th>').text('Father Name'));
+                        activityNames.forEach(function (activityName) {
+                            headerRow.append($('<th>').text(activityName));
+                        });
+                        thead.append(headerRow);
+                        table.append(thead);
+
+                        // Populate table rows with values for all columns
+                        $.each(response.responseValue.tblBody, function (value) {
+
+                            var kkkkkk = [];
+
+                            kkkkkk.push(response.responseValue.tblBody[value].act1, response.responseValue.tblBody[value].act2, response.responseValue.tblBody[value].act3, response.responseValue.tblBody[value].act4, response.responseValue.tblBody[value].act5, response.responseValue.tblBody[value].act6, response.responseValue.tblBody[value].act7, response.responseValue.tblBody[value].act8, response.responseValue.tblBody[value].act9, response.responseValue.tblBody[value].act10, response.responseValue.tblBody[value].act11, response.responseValue.tblBody[value].act12, response.responseValue.tblBody[value].act13, response.responseValue.tblBody[value].act14, response.responseValue.tblBody[value].act15, response.responseValue.tblBody[value].act16, response.responseValue.tblBody[value].act17, response.responseValue.tblBody[value].act18, response.responseValue.tblBody[value].act19, response.responseValue.tblBody[value].act20, response.responseValue.tblBody[value].act21, response.responseValue.tblBody[value].act22, response.responseValue.tblBody[value].act23, response.responseValue.tblBody[value].act24, response.responseValue.tblBody[value].act25, response.responseValue.tblBody[value].act26, response.responseValue.tblBody[value].act27, response.responseValue.tblBody[value].act28, response.responseValue.tblBody[value].act29, response.responseValue.tblBody[value].act30, response.responseValue.tblBody[value].act31, response.responseValue.tblBody[value].act32, response.responseValue.tblBody[value].act33, response.responseValue.tblBody[value].act34, response.responseValue.tblBody[value].act35, response.responseValue.tblBody[value].act36, response.responseValue.tblBody[value].act37, response.responseValue.tblBody[value].act38, response.responseValue.tblBody[value].act39, response.responseValue.tblBody[value].act40, response.responseValue.tblBody[value].act41, response.responseValue.tblBody[value].act42, response.responseValue.tblBody[value].act43, response.responseValue.tblBody[value].act44, response.responseValue.tblBody[value].act45, response.responseValue.tblBody[value].act46, response.responseValue.tblBody[value].act47, response.responseValue.tblBody[value].act48,
+                                response.responseValue.tblBody[value].act49, response.responseValue.tblBody[value].act50, response.responseValue.tblBody[value].act51, response.responseValue.tblBody[value].act52, response.responseValue.tblBody[value].act53, response.responseValue.tblBody[value].act54, response.responseValue.tblBody[value].act55, response.responseValue.tblBody[value].act56, response.responseValue.tblBody[value].act57, response.responseValue.tblBody[value].act58, response.responseValue.tblBody[value].act59, response.responseValue.tblBody[value].act60,
+                                response.responseValue.tblBody[value].act61, response.responseValue.tblBody[value].act62, response.responseValue.tblBody[value].act63, response.responseValue.tblBody[value].act64,
+                                response.responseValue.tblBody[value].act65, response.responseValue.tblBody[value].act66, response.responseValue.tblBody[value].act67, response.responseValue.tblBody[value].act68,
+                                response.responseValue.tblBody[value].act69, response.responseValue.tblBody[value].act70, response.responseValue.tblBody[value].act71, response.responseValue.tblBody[value].act72,
+                                response.responseValue.tblBody[value].act73, response.responseValue.tblBody[value].act74, response.responseValue.tblBody[value].act75);
+
+
+                            var filtered = kkkkkk.filter(function (el) {
+                                return el != null;
+                            });
+
+
+                            var row = $('<tr>');
+                            row.append($('<td>').text(value + 1));
+                            row.append($('<td>').text(this.enrollmentNo));
+                            row.append($('<td>').text(this.name));
+                            row.append($('<td>').text(this.fatherName));
+                            //activityNames.forEach(function (activityName) {
+                            //    var columnName = getActivityColumnName(activityName);
+                            //    console.log(columnName, value[columnName])
+                            //    row.append($('<td>').text(value[columnName] || 0));
+                            //});
+                            var cnt = 0;
+                            for (th = 1; th < headerData.length + 1; th++) {
+
+
+                                //$('.ea' + th, rows).text(filtered[cnt]).css({ "color": color, "background-color": bgcolor });
+                                row.append($('<td>').text(filtered[cnt] || 0));
+                                console.log("Table Data", filtered[cnt])
+                                cnt = cnt + 1;
+
+
+                            }
+
+                            tbody.append(row);
+                        });
+                        table.append(tbody);
+
+                        // Append the table to the table-container div
+                        $('#table-container').empty().append(table);
+                    }
+                },
+                complete: function () {
+                }, error: function (error) {
+                    alert(error.responseJSON);
+                }, failure: function (data) {
+                    console.log(data);
+                }
+            });
+        }
+        // Helper function to get corresponding column name dynamically based on activityName
+        function getActivityColumnName(activityName) {
+            // Replace spaces and special characters with underscores and convert to lowercase
+            var columnName = activityName.replace(/[^a-zA-Z0-9]/g, '_').toLowerCase();
+            return 'act_' + columnName;
+        }
+        var printReportold = function () {
+            var divToPrint = document.getElementById('table-container');
+            if (!divToPrint) {
+                console.error('Table container not found.');
+                return;
+            }
+            var newWin = window.open('', 'Print-Window');
+            if (!newWin) {
+                console.error('Failed to open print window.');
+                return;
+            }
+            newWin.document.open();
+            newWin.document.write('<html><head><title>Print Report</title></head><body>');
+            newWin.document.write('<style>@media print { table thead tr { border: 1px solid black;} }</style>'); // Print-specific styles
+            newWin.document.write(divToPrint.innerHTML);
+            newWin.document.write('</body></html>');
+            newWin.document.close();
+            newWin.onload = function () {
+                newWin.focus(); // Focus on the new window
+                newWin.print(); // Trigger the print dialog
+                newWin.close(); // Close the new window after printing
+            };
+        };
+        $(function () {
+            $("#exportToExcel").click(function (e) {
+                $(".table").table2excel({
+                    exclude: ".noExl",
+                    name: "Excel Document Name",
+                    filename: "myFileName" + new Date().toISOString().replace(/[\-\:\.]/g, "") + ".xls",
+                    fileext: ".xls",
+                    exclude_img: true,
+                    exclude_links: true,
+                    exclude_inputs: true
+                });
+            });
+        });
+    </script>
+    <script>
+        var clearControls = function () {
+            $('#ddlBatch').val('');
+            $('#ddlCourse').val('');
+        }
+    </script>
+    <script>
+        var printReport = function () {
+            var divToPrint = document.getElementById('table-container');
+            if (!divToPrint) {
+                console.error('Table container not found.');
+                return;
+            }
+            var newWin = window.open('', 'Print-Window');
+            if (!newWin) {
+                console.error('Failed to open print window.');
+                return;
+            }
+            var style = "<style>";
+            style = style + ".table{width:100%;border-collapse:collapse;text-align: center;}  thead tr th{border:1px solid black;} tbody tr td{border:1px solid black;}";
+            style = style + "</style>";
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            //newWin.document.write('<style>@media print { table thead tr { border: 1px solid black; } }</style>'); // Print-specific styles
+            // newWin.document.write(divToPrint.innerHTML);
+            newWin.document.write('</body></html>');
+            newWin.document.close();
+            //newWin.onload = function () {
+            //    newWin.focus(); // Focus on the new window
+            //    newWin.print(); // Trigger the print dialog
+            //    newWin.close(); // Close the new window after printing
+            //};
+        };
+    </script>
+</body>
+</html>

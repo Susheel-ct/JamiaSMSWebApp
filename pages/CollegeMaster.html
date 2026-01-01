@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>COLLEGE MASTER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .td_logo img {
+            width: 25px;
+            height: 25px;
+        }
+    </style>
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmCollegeMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    ADD COLLEGE MASTER
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <strong>Name <span style="color:red">*</span> </strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtname" placeholder="Enter Name" required="" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Branch <span style="color:red">*</span></strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtbranchName" placeholder="Branch Name" required="" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Country <span style="color:red">*</span></strong>
+                                <select id="ddlcountry" class="col-md-12 inputFeild" onchange="getStateList()" required=""></select>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>State</strong>
+                                <select id="ddlstate" class="col-md-12 inputFeild" onchange="getCityList()"></select>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <strong>City</strong>
+                                <select id="ddlcity" class="col-md-12 inputFeild"></select>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Email <span style="color:red">*</span></strong>
+                                <input type="email" class="col-md-12 inputFeild" id="txtemail" placeholder="Enter Email ID" required="" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Mobile <span style="color:red">*</span></strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtmobileno" required="" placeholder="Enter Mobile No" maxlength="10" />
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Phone </strong>
+                                <input type="text" class="col-md-12 inputFeild" id="txtphoneno" placeholder="Enter Phone No"  />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <strong>Logo</strong>
+                                <input type="file" class="col-md-12 inputFeild" id="fulogo" onchange="validateFileType()">
+                            </div>
+                            <div class="col-md-3">
+                                <strong>Currency <span style="color:red">*</span></strong>
+                                <select id="ddlCurrency" class="col-md-12 inputFeild" required=""></select>
+                            </div>
+                            <div class="col-md-3">
+                                <strong>College Code <span style="color:red">*</span></strong>
+                                <input type="text" id="txtcode" class="col-md-12 inputFeild" required="" placeholder="Enter Code">
+                            </div>
+
+                            <div class="col-md-3">
+                                <strong>Address <span style="color:red">*</span></strong>
+                                <input type="text" id="txtAddress" class="col-md-12 inputFeild" required="" placeholder="Enter Address">
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-3">
+                                <strong>Fax No</strong>
+                                <input type="text" id="txtFax" class="col-md-12 inputFeild" placeholder="Enter Fax No">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class=" btnss">
+                <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                <div class="savebtn1" onclick="saveCollege()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                <div style="display:none" id="btnSave">Save</div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl">List</div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name..">
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-responsive commontbl" style="max-height:24rem;">
+                    <table id="dtCollegeList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">SNo</td>
+                                <td class="td_collegeName">College Name</td>
+                                <td class="td_branchName">Branch Name</td>
+                                <td class="td_country">Country</td>
+                                <td class="td_state">State</td>
+                                <td class="td_city">City</td>
+                                <td class="td_email">Email</td>
+                                <td class="td_mobileNo">Mobile</td>
+                                <td class="td_phoneNo">Phone</td>
+                                <td class="td_Currency">Currency</td>
+                                <td class="td_Code">College Code</td>
+                                <td class="td_Add">Address</td>
+                                <td class="td_Fax">Fax No</td>
+                                <td class="td_logo">Logo</td>
+                                <td class="td_action" style="white-space:nowrap;">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/CollegeMaster.js"></script>
+</body>
+</html>

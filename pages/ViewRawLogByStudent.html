@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>View Student Raw Log</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>img,select,tr {
+    cursor: pointer;
+}</style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmViewRawLog">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    VIEW RAW ATTENDANCE LOG                    
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="margin-top:10px;">
+         <div class="col-md-2"></div>
+        <div class="col-md-10" style="margin-top:2rem"> 
+                <div style="border: 1px solid #928770;height: 135px;padding: 25px 0px 0px 0px;border-radius: 5px;"> 
+        <div class="row">
+            <div class="col-md-12">
+               
+                <div class="col-md-10">
+                    <div class="row">
+                       
+                        <div class="col-md-4">
+                            <select id="ddlCourse" title="Course" class="form-control inputFeild"><option value="">Course</option></select>
+                        </div>
+                       
+                        <div class="col-md-4">
+                            <select id="ddlSession" title="Session" class="form-control inputFeild" onchange="getStudentList();"><option value="">Session*</option></select>
+                        </div>
+                       
+                        <div class="col-md-4">
+                            <select id="ddlStudent" title="Student" class="form-control inputFeild" required="required"><option value="">Student*</option></select>
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top:10px;">
+                       
+                        <div class="col-md-4">
+                            <input type="text" class="form-control inputFeild" id="txtFromDate" placeholder="From (DD/MM/YYYY)" title="From Date"  onmouseover="(this.type='date')" onmouseout="(this.type='text')" required="required" />
+                        </div>
+                       
+                        <div class="col-md-4">
+                            <input type="text" class="form-control inputFeild" id="txtToDate" placeholder="To (DD/MM/YYYY)" title="To Date"  onmouseover="(this.type='date')" onmouseout="(this.type='text')" required="required" />
+                        </div>
+                       
+                        <div class="col-md-4">
+                            <select id="ddlLocation" title="Location" class="col-md-12 inputFeild" required="required"><option value="">Location</option></select>
+                        </div>
+                    </div>
+                    
+                    </div>
+                
+            </div>
+        </div>
+          </div>
+        </div>
+            </div>
+        <div class="row" style="margin-top:10px;">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-3">
+                           <!-- <button type="button" onclick="viewRawLog()" class="btn btn-success btn-sm" id="">Show</button>
+                            <button type="button" onclick="emptyControls()" class="btn btn-warning btn-sm">Reset</button>-->
+
+                            <img style="width: 16vh;" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png"/>
+                    <img style="width: 16vh" onclick="viewRawLog()" id="btnSearch" src="../images/submit_btn.png"/>
+                        </div>
+                    </div>
+        <!--<div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2  ">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">From Date<span style="color:red">*</span> </span>
+                </div>
+                <div class="col-md-2  ">
+                    <input type="date" class="form-control inputFeild" id="txtFromDate" placeholder="dd/MM/yyyy" required="required" />
+                </div>
+                <div class="col-md-2  ">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">To Date<span style="color:red">*</span> </span>
+                </div>
+                <div class="col-md-2  ">
+                    <input type="date" class="form-control inputFeild" id="txtToDate" placeholder="dd/MM/yyyy" required="required" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2  ">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;">Location<span style="color:red">*</span> </span>
+                </div>
+                <div class="col-md-2 ">
+                    <select id="ddlLocation" class="col-md-12 inputFeild" required="required"></select>
+                </div>
+                <div class="col-md-2" style="width:2.3%;"></div>
+                <div class="col-md-2" style="margin-top:0.45%">
+                    <button type="button" onclick="viewRawLog()" class="btn btn-success btn-sm" id="btnSearch">Show</button>
+                    <button type="button" onclick="emptyControls()" class="btn btn-warning btn-sm">Reset</button>
+                </div>
+            </div>
+        </div>-->
+    </form>
+    <div class="row">
+        <div class="col-md-12" style="margin-top:2rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-10">
+               
+                <div class="input-group" style="width:50%;margin-left:auto">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name..">
+                    <div class="input-group-btn">
+                        <button class="btn btn-default">
+                            <i class="glyphicon2 glyphicon-search"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="table-responsive" style="height:20rem; margin-top:2px;">
+                    <table id="dtViewRawLogList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_Srno">SNo </td>
+                                <td class="td_Location">Location</td>
+                                <td class="td_Date">Date</td>
+                                <td class="td_Time">Time</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    <script src="../javascript/ViewRawLogByStudent.js"></script>
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

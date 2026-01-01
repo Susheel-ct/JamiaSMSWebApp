@@ -1,0 +1,571 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Supplementry Fee Report</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+    <style>
+        .wrapper {
+            width: 100%;
+            border: 1px solid #808080;
+            box-sizing: border-box;
+            font-family: Palatino Linotype;
+            border-radius: 3px;
+            /*font-family: Verdana;*/
+        }
+
+        .head {
+            width: 100%;
+            overflow: hidden;
+            box-sizing: border-box;
+            padding-top: 2px;
+        }
+
+        .logo {
+            /*    width: 20%;
+            float: left;
+            box-sizing: border-box;
+            padding-left: 5px;*/
+            text-align: center;
+        }
+
+            .logo img {
+                /*width: 66px;*/
+            }
+
+        .proprietor {
+            /* width: 80%;
+            float: right;
+            box-sizing: border-box;*/
+            text-align: center;
+            /* font-size: 14px;*/
+            margin-left: 100px;
+        }
+
+        .font-w1 {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .font-w2 {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .stu-detail {
+            width: 100%;
+            box-sizing: border-box;
+            padding-left: 5px;
+            margin-top: 2rem;
+        }
+
+            .stu-detail .table-stu-detail {
+                width: 100%;
+                font-size: 12px;
+            }
+
+                .stu-detail .table-stu-detail th {
+                    text-align: left;
+                }
+
+        .fee-details {
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 1px;
+        }
+
+            .fee-details .tablefee-details {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 12px;
+            }
+
+                .fee-details .tablefee-details th {
+                    border: 1px solid #808080;
+                    text-align: left;
+                    padding-left: 5px;
+                }
+
+                .fee-details .tablefee-details td {
+                    border: 1px solid #808080;
+                    padding-left: 5px;
+                }
+
+        #right-none {
+            border-right: none;
+        }
+
+        #left-none {
+            border-left: none;
+        }
+
+        .pay-mode {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 5px;
+        }
+
+            .pay-mode .table-pay-mode {
+                width: 100%;
+                font-size: 12px;
+            }
+
+                .pay-mode .table-pay-mode th {
+                    text-align: left;
+                }
+
+        .sign {
+            padding-left: 5px;
+            width: 100%;
+            font-size: 14px;
+            overflow: hidden;
+        }
+
+            .sign div {
+                float: right;
+                padding: 10px;
+            }
+
+        #print-button {
+            box-sizing: border-box;
+            width: 100px;
+            background: #337AB7;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            padding: 8px;
+        }
+
+        @media print {
+            #print-button {
+                display: none;
+            }
+          
+        }
+
+        .note {
+            margin: 5px 8px;
+            font-size: 12px;
+        }
+
+            .note ol {
+                margin: 0;
+                padding: 0;
+                margin-left: 20px;
+            }
+
+        .bdr-outerr {           
+            height: 130px;
+           
+        }
+       
+       
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <main id="page-content-wrapper" role="main">
+        <form id="frmsupplementryFeeReport">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9 title">
+                        Supplementry Fee Report
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12" style="margin-top:2rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="bdr-outerr">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="col-md-2">
+                                    <span class="forr-mting">From Date</span>
+                                    <input type="date" id="txtFromDate" class="col-md-12 inputFeild" />
+                                </div>
+
+                                <div class="col-md-2">
+                                   <span class="forr-mting">To Date</span>
+                                    <input type="date" id="txtToDate" class="col-md-12 inputFeild" />
+                                </div>
+                                <div class="col-md-2">
+                                    <span class="forr-mting">Student Code /Name </span>
+                                    <input type="text" id="txtStudentId" class="col-md-12 inputFeild" placeholder="Student Code /Name" />
+                                </div>
+                                <div class="col-md-2">
+                                     <span class="forr-mting">Session</span>
+                                    <select id="ddlSession" title="Session" class="col-md-12 inputFeild"></select>
+                                </div>
+                                <div class="col-md-2">
+                                     <span class="forr-mting">Course</span>
+                                    <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" onchange="getSemList(); "></select>
+
+                                </div>
+
+                                <div class="col-md-2">
+                                     <span class="forr-mting">Year/Semester</span>
+                                    <select id="ddlSemester" title="Semester" class="col-md-12 inputFeild"></select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12" style="margin-top:1rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-6">
+                    <!--<button type="button" onclick="getStudentList()" class="btn btn-success btn-sm" id="" style="margin-top:2rem;width: 100%;">Search</button>    -->
+
+                    <img style="width: 16vh;" onclick="getSupplementryFee()" id="btnSearch" src="../images/search.png" />
+                    <img style="width: 16vh;" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png" />
+                </div>
+            </div>
+
+        </form>
+        <div id="supplementryFeeReport">
+            <div class="butnn-top">
+                <button type="button" id="exporttToPdf" class="btn btn-primary btn-sm">Export to PDF <i class="fa fa-file-pdf-o" aria-hidden="true"></i></button>
+                <button type="button" onclick="exportexcel()" class="btn btn-primary btn-sm">Export To Excel</button>
+                <button type="button" onclick="printReport()" class="btn btn-primary btn-sm">Print</button>
+            </div>
+                <div class="row">
+                <div class="col-md-12" style="margin-top:3rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-10">
+                        <div class="table-responsive tbl-dvv" id="printarea">
+                            <div id="imgShow"><img style="margin-bottom:10px;margin-left:38% " src="../images/Eralogonew.png" /></div>
+                            <table id="dtsupplementryFeeReport" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_srno" onclick="sortData(0)">SNo. <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_id" onclick="sortData(0)" style="display:none">SNo. <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Enrollment" onclick="sortData(1)">Enrollment No. <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Name" onclick="sortData(2)">Student Name <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_Course" onclick="sortData(3)">Course <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_semester" onclick="sortData(4)">Semester <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_session" onclick="sortData(5)">Session <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_paidAmount" onclick="sortData(6)">Paid Amount <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_paidDate" onclick="sortData(7)">Paid Date <i class="fa fa-fw fa-sort"></i></td>
+                                        <td class="td_PrintReceipt" onclick="sortData(7)"> <i class="fa fa-fw fa-sort">Print Receipt</i></td>
+
+                                    </tr>
+
+                                </thead>
+                                <tbody></tbody>
+                                <tfoot class="totalAmount">
+                                    <tr style="font-weight: bold; font-size: 16px !important; ">
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+
+
+                                        <td class="stll">TOTAL AMOUNT (RS)</td>
+                                        <td id="totalReceived" style="background-color: aquamarine;">
+                                        </td>
+
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal printable autoprint" id="feeReceipt" style=" max-width: 1863px;">
+            <button type="button" id="printButton" class="btn btn-primary btn-sm noprint" style="margin-top:1rem;width: 10%;float:right">Print</button>
+            <div class="wrapper" id="printReceipt">
+                <div class="head">
+                    <div class="logo">
+                        <img src="../images/Eralogonew.png" />
+
+                    </div>
+                    <!-- End of logo-->
+                    <div class="proprietor">
+
+                        <div class="font-w3" style="margin-right:150px"><label id="lblCollegeAddress"></label></div>
+                        <div style="margin-right:150px">Phone: <label id="lblPhone"></label>, Fax: <label id="lblFax"></label></div>
+                        <div class="font-w1" style="margin-right:150px"><label id="lblCollegeName"></label></div>
+                        <div class="font-w2" style="margin-top:5px;margin-right:150px">Supplementary Fee Reciept</div>
+
+                    </div><!-- End of proprietor-->
+                </div>
+                <!--<div class="head">
+                <div class="logo" style=" width: 30%; float:left">
+                    <img src="../images/eraLogo.png" />
+                </div>-->
+                <!-- End of logo-->
+                <!--<div class="font-w1">Supplementry Fee Reciept</div>-->
+                <!--<div class="proprietor" >
+                <div class="font-w2"><label id="lblCollegeName">Era Medical College</label></div>
+                <div class="font-w3"><label id="lblCollegeAddress">Sarfarajganj</label></div>
+                <div>Phone: <label id="lblPhone"></label>, Fax: <label id="lblFax"></label></div>
+                <div class="font-w1">Supplementry Fee Reciept</div>-->
+                <!-- End of proprietor-->
+                <!--</div>
+                </div>-->
+                <!--End of head-->
+
+                <div class="stu-detail">
+                    <table class="table-stu-detail">
+                        <tr>
+                            <th>Reciept Date</th>
+                            <td><label id="lblTodayDate"></label></td>
+                            <th>Enrollment No</th>
+                            <td><label id="lblEnrollment"></label></td>
+
+                        </tr>
+                        <tr>
+                            <th>Receipt No</th>
+                            <td><label id="lblReceiptNo"></label></td>
+                            <th>Name</th>
+                            <td><label id="lblName"></label></td>
+
+                        </tr>
+                        <tr>
+                            <th>Course</th>
+                            <td><label id="lblCourse"></label></td>
+                            <th>Father's Name</th>
+                            <td><label id="lblCareoff"></label></td>
+
+                        </tr>
+                        <tr>
+                            <th>Semester</th>
+                            <td><label id="lblSemesterName"></label></td>
+                            <th>Address</th>
+                            <td><label id="lblStudentAddress"></label></td>
+                        </tr>
+                    </table>
+                </div><!--End of stu-detail-->
+                <br />
+                <div>
+                    <table class="feeTypeList" style="width:100%;" Rules="Rows" border="1">
+                        <thead>
+                            <!--<tr>
+                                <td class="feeType">Fee Type</td>
+
+                                <td class="feeAmount">Fee Amount</td>
+
+                                <td class="paidAmount">Paid Amount</td>
+                            </tr>-->
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <br />
+
+                <div class="fee-details">
+                    <table class="tablefee-details">
+                        <!--<tr>
+                            <th id="left-none">Total Fee Amount</th>
+                            <td id="right-none"><label id="lblTotalFeeAmount"></label></td>
+                        </tr>-->
+                        <tr>
+                            <th id="left-none">No Of Supplementary Subject</th>
+                            <td id="right-none"><label id="lblnoOfSubject"></label></td>
+                        </tr>
+                        <tr>
+                            <th id="left-none">Total Paid Amount</th>
+                            <td id="right-none"><label id="lblTotalPaidAmount">.00</label></td>
+                        </tr>
+
+
+                        <tr>
+                            <th id="left-none">Payment Date</th>
+                            <td id="right-none"><label id="lblPaymentDate"></label></td>
+                        </tr>
+
+
+
+                        <!--<tr>
+                            <th id="left-none">Receipt Amount</th>
+                            <td id="right-none"><label id="lblPaidAmount"></label></td>
+                        </tr>
+                        <tr id="trPenalty">
+                            <th id="left-none">Penalty (Rs.)</th>
+                            <td id="right-none"><label id="lblPenalty"></label></td>
+                        </tr>-->
+                        <!--<tr>
+                            <th id="left-none">Total Balance Amount</th>
+                            <td id="right-none"><label id="lblTotalBalAmount"></label></td>
+                        </tr>-->
+
+
+
+                    </table>
+                </div><!--End of fee-details-->
+
+                <div class="pay-mode" id="cheque">
+                    <table class="table-pay-mode">
+                        <tr>
+                            <!--<th id="left-none">Payment Mode</th>
+                            <td id="right-none"><label id="lblPaymentMode"></label></td>-->
+                            <!--<th id="left-none">Bank Name</th>
+                            <td id="right-none"><label id="lblBankName"></label></td>-->
+                        </tr>
+
+                        <!--<tr>
+                            <th id="left-none">Cheque Date</th>
+                            <td id="right-none"><label id="lblChequeDate"></label></td>
+                            <th id="left-none">Pay To</th>
+                            <td id="right-none"><label id="lblChequeName"></label></td>
+                        </tr>
+                        <tr>
+                            <th id="left-none">Cheque No</th>
+                            <td id="right-none"><label id="lblChequeNo"></label></td>
+                            <th id="left-none">Bank Branch</th>
+                            <td id="right-none"><label id="lblBankBranch"></label></td>
+                        </tr>-->
+                        <!--<tr>
+                            <th id="left-none">Paid Amount In Word</th>
+                            <td id="right-none" colspan="3"><label id="lblPaidAmountWord"></label></td>
+                        </tr>-->
+                    </table>
+                </div><!--End of pay-mode-->
+
+                <div class="pay-mode" id="cash">
+                    <table class="table-pay-mode">
+                        <tr>
+                            <th id="left-none">Payment Mode</th>
+                            <td id="right-none"><label id="lblCashMode"></label></td>
+                        </tr>
+                        <!--<tr>
+                            <th id="left-none">Paid Amount In Word</th>
+                            <td id="right-none" colspan="3"><label id="lblCashAmountWord"></label></td>
+                        </tr>-->
+                    </table>
+                </div><!--End of pay-mode-->
+                <!--<div class="note">
+                    <div><strong>NOTE :</strong></div>
+                    <ol>
+                        <li>The Cheque is subject to realisation</li>
+                        <li>The Cheque/Demand Draft in favour of Era's Lucknow Medical Collage. Payable at Lucknow</li>
+                    </ol>
+
+                </div>-->
+                <!--End of pay-mode-->
+                <div class="sign">
+                    <div><strong>Signature:</strong> ---------------------------------------</div>
+                </div>
+            </div>
+        </div>
+        </main>
+        <script src="../assets/js/table2excel.js"></script>
+
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/SupplementryFeeReport.js"></script>
+        <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+        <script src="../assets/js/jspdf.min.js"></script>
+        <script src="../assets/js/jspdf.plugin.autotable.min.js"></script>
+        <script type="text/javascript">
+            function exportexcel() {
+                $("#dtsupplementryFeeReport").table2excel({
+                    name: "Table2Excel",
+                    filename: "SupplementryFeeReport",
+                    fileext: ".xls"
+                });
+            }
+            $('#exporttToPdf').on('click', function () {
+                var doc = new jsPDF('p', 'pt', 'letter');
+                var htmlstring = '';
+                var tempVarToCheckPageHeight = 0;
+                var pageHeight = 0;
+                pageHeight = doc.internal.pageSize.height;
+                specialElementHandlers = {
+                    // element with id of "bypass" - jQuery style selector
+                    '#bypassme': function (element, renderer) {
+                        // true = "handled elsewhere, bypass text extraction"
+                        return true
+                    }
+                };
+                margins = {
+                    top: 150,
+                    bottom: 60,
+                    left: 40,
+                    right: 40,
+                    width: 600
+                };
+                var y = 20;
+                doc.setLineWidth(2);
+                doc.text(250, y = y + 30, "Supplementry Fee Report");
+                doc.autoTable({
+                    html: '#dtsupplementryFeeReport',
+                    startY: 70,
+                    theme: 'grid',
+                    styles: {
+                        minCellHeight: 40
+                    },
+                    headStyles: {
+                        fontStyle: 'bold',
+                        halign: 'center',
+                        text: { minCellWidth: 'wrap' },
+                        fillColor: [0, 0, 0],
+                        //lineColor: [217, 216, 216]
+                    },
+                    bodyStyles: {
+                        halign: 'center',
+                        fontSize: 8,
+                        text: { minCellWidth: 'wrap' },
+                    },
+                    footStyles: {
+                        fillColor: [0, 0, 0],
+                        fontSize: 10,
+                        halign: 'center'
+                    },
+                    showFoot: 'lastPage',
+
+                })
+                doc.save('StudentFeeReport.pdf');
+            })
+
+            $('#printButton').on('click', function () {
+                if ($('.modal').is(':visible')) {
+                    var modalId = $(event.target).closest('.modal').attr('id');
+                    $('body').css('visibility', 'hidden');
+                    $("#" + modalId).css('visibility', 'visible');
+                    $('#' + modalId).removeClass('modal');
+                    var printButton = document.getElementById("printButton");
+                    //Set the print button visibility to 'hidden'
+                    printButton.style.visibility = 'hidden';
+                    window.print();
+                    printButton.style.visibility = 'visible';
+                    $('body').css('visibility', 'visible');
+                    $('#' + modalId).addClass('modal');
+                } else {
+                    window.print();
+                }
+            });
+
+        </script>
+
+</body>
+</html>

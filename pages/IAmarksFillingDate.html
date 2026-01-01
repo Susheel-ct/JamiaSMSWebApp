@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Assign DATE</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    IA Marks Filling Date
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div id="divBatch">
+                            <div class="col-md-3">
+                                <strong>Batch <span style="color:red">*</span> </strong>
+                                <select id="ddlBatch" class="col-md-12 inputFeild" onchange="getAllDate();"><option value="">Batch*</option></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Session <span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild" onchange="getAllDate();"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList();getAllDate();"></select>
+                        </div>
+
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList();getAllDate();"><option value="">Semester*</option></select>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <strong>Exam Type</strong>
+                            <select id="examType" class="col-md-12 inputFeild" onchange="getAllDate();">
+                                <option value="">Exam Type*</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>From Date </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="fromdate" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>To Date </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="todate" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Attendance Percentage</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="percetage" />
+                        </div>
+                    </div>
+
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" id="btnSubmit" onclick="submitDate();"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just" style="justify-content:right;">
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="table-responsive" style="max-height:40vh;">
+                    <table id="dtAttendenceList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno" onclick="sortData(0)">S.no<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_batch" onclick="sortData(1)">Batch<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_session" onclick="sortData(2)">Session<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_courseName" onclick="sortData(3)">Course<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_semester" onclick="sortData(4)">Semester<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_examType" onclick="sortData(5)">Exam Type<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_fromdate" onclick="sortData(6)">From Date<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_todate" onclick="sortData(7)">To Date<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_percentage" onclick="sortData(7)">Percentage<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/IAmarksFillingDate.js"></script>
+</body>
+</html>

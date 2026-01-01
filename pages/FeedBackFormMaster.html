@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>FEEDBACK FORM MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmFeedBackFormMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Add Feedback Form Master
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!-- ====== Form Name ===== -->
+                        <div class="col-md-3">
+                            <strong>Form Name <span style="color:red">*</span> </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtFeedBackName" placeholder="Enter here..." required />
+                        </div>
+                        <!-- ====== Form Name ===== -->
+                        <div class="col-md-6">
+                            <strong>Instruction <span style="color:red">*</span> </strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txtinstruction" placeholder="Enter here..." required />
+                        </div>
+                    </div>
+                    <!-- ====== Submit and Update ===== -->
+                    <div class=" btnss">
+                        <button type="button" onclick="saveFeedBForm()" class="savebtn1" id="btnSave">Save</button>
+                        <button type="button" onclick="clearControls()" class="resetbtn1">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just" style="justify-content:right;">
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ====== Table Bind Here ===== -->
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:45rem;">
+                    <table id="dtFeedBAckFormList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.No.</td>
+                                <td class="td_FBFN">Feedback Form Name</td>
+                                <td class="td_instruction" style="width:60%;">Instruction for Filling Feedback Form</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/FeedBackFormMaster.js"></script>
+</body>
+</html>

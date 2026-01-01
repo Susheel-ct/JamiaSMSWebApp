@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Internal Marks Approval</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="//rawgit.com/botmonster/jquery-bootpag/master/lib/jquery.bootpag.min.js"></script>
+    <style>
+        .close-button {
+            font-size: 24px;
+            color: red;
+            cursor: pointer;
+        }
+
+        .modal a.close-modal {
+            position: absolute;
+            top: 2.5px;
+            right: 1.5px;
+            display: block;
+            width: 34px;
+            height: 30px;
+            text-indent: -9999px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-image: url('../images/cross.png');
+        }
+
+        .rejpopup textarea {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="mid">
+        <div style="display:none1" id="divApproval">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Internal Marks Approval
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl" style="height:40vh;">
+                        <table id="dtAttendenceList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_id" style="display:none;"></td>
+
+                                    <td class="td_Srno" onclick="sortData(0)">S.no<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_rollNumber" onclick="sortData(1)">Roll No<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_enrollmentNo" onclick="sortData(2)">Enrollment No<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_name" onclick="sortData(3)">StudentName<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="marksNo" onclick="sortData(4)">Marks(Figure)<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="marksWords" onclick="sortData(5)">Marks(Words)<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="examId" onclick="sortData(6)" style="display:none">ExamId<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="studentId" onclick="sortData(7)" style="display:none">StudenId<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_subid" style="display:none">subjectId</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="btnss">
+                        <div><button type="button" class="btn isApprove excelbtn" value="Select All" onclick="insertAttendanceBulk(1)">Approve</button></div>
+                        <div><button type="button" class="btn disallowbtn" onclick="modelShow();">Reject </button></div>
+                        <div><button type="button" onclick="clearAllControls()" id="btnReset" class="resetbtn1" /> Reset</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="modalStudentInfo" class="modal" style=" position: relative;  left:5rem;background-color:whitesmoke">
+                <p id="heading" style="font-size:2.1rem!important; text-align:center; font-weight: bold;text-decoration: underline; margin-bottom: 2.1rem;"> Note </p>
+                <div class="rejpopup table-responsive">
+                    <div class="col-md-12" style="font-weight:bold;font-size:1.5rem">
+                        <textarea id="txtApplication" rows="4" cols="50" style="width: 40rem;height: 15rem;"></textarea>
+                    </div>
+                    <div class="col-md-12" style="margin-top: 1.1rem;font-weight:bold;font-size:1.5rem">
+                        <img style="width: 16vh;" onclick="insertAttendanceBulk(2)" id="btnSubmit" src="../images/submit_btn.png" />
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="divData">
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Internal Marks Approval
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-striped" id="tblIaApprovalData">
+                            <thead>
+                                <tr>
+                                    <td class="td_Srno">Sno.</td>
+                                    <td class="td_college">College</td>
+                                    <td class="td_program">Program</td>
+                                    <td class="td_semester">Semester</td>
+                                    <td class="td_session">Session</td>
+                                    <td class="td_course">Course</td>
+                                    <td class="td_courseType">Course Type</td>
+                                    <td class="td_paperType">Paper Type</td>
+                                    <td class="td_examType">Exam Type</td>
+                                    <td class="td_status">Status</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/InternalMarksApproved.js"></script>
+    <!--// Check or Uncheck All checkboxes//-->
+    <script type='text/javascript'>
+        $(document).ready(function () {
+            $("#checkall").change(function () {
+                var checked = $(this).is(':checked');
+                if (checked) {
+                    $(".checkbox").each(function () {
+                        $(this).prop("checked", true);
+                    });
+                } else {
+                    $(".checkbox").each(function () {
+                        $(this).prop("checked", false);
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        $("#checkAll").click(function () {
+            $('input:checkbox').not(this).prop('checked', this.checked);
+        });
+    </script>
+</body>
+</html>

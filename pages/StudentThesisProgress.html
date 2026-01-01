@@ -1,0 +1,418 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+     <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+  <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+  <link rel="apple-touch-icon" sizes="76x76" href="assets/img/apple-icon.png">
+     <script src="../assets/js/jquery-ui.js"></script>
+    <!-- <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />-->
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <title>
+  Student Thesis Progress
+  </title>
+  <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+  
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
+ 
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+ 
+     <script src="../javascript/script.js"></script>
+<style>
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 33%;
+            margin-top: 5%;
+        }
+
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+   
+</head>
+
+<body class="">
+  <div class="wrapper ">
+    <div id="header"></div>
+    <div class="main-panel">
+      <!-- Navbar -->
+      <div id="includedContent"></div>
+      <!-- End Navbar -->
+     
+      <div class="content">
+        <div class="row">
+          <div class="col-md-12">
+              
+              <form id="frmStudentThesisProgress">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+               
+                <div class="col-md-8" style="font-size:18px">
+                   THESIS DETAILS
+                </div>
+            </div>
+        </div><!---End of row-->
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 2rem">
+                <div class="col-md-1"></div>
+                <div class="col-md-2">
+                    <label>Thesis Title</label>
+                </div>
+                <div class="col-md-8">
+                    <textarea class="form-control disabledField" id="txtThesisTitle" style="background-color: white;" disabled="disabled"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 1rem">
+                <div class="col-md-1"></div>
+                <div class="col-md-2">
+                    <label>Guide</label>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-control inputFeild" id="lblGuide" style="left: -6rem;"></label>
+                </div>
+                <div class="col-md-2">
+                    <label>CoGuide</label>
+                </div>
+                <div class="col-md-3">
+                    <textarea class="form-control disabledField" id="txtCoGuide" style="background-color: white;" disabled="disabled"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 1rem">
+                <div class="col-md-1"></div>
+                <div class="col-md-2">
+                    <label>Start Date</label>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-control" id="lblStartDate" style="left: -6rem;"></label>
+                </div>
+                <div class="col-md-1">
+                    <label>Duration (Months)</label>
+                </div>
+                <div class="col-md-1">
+                    <label class="form-control inputFeild" id="lblDuration" style="left: -6rem;"></label>
+                </div>
+                <div class="col-md-2">
+                    <label>Submission Date</label>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-control inputFeild" id="lblSubmissionDate"></label>
+                </div>
+            </div>
+        </div>
+    </form>
+    <form id="frmStudentThesisProgress1">
+        <div id="divInfo">
+            <input type="hidden" id="hdnStudentId" />
+            <div class="row" style="margin-top:4rem">
+                <div class="col-md-12">
+                   
+                    <div class="col-md-8" style="font-size:18px">
+                       STUDENT THESIS PROGRESS                       
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:2rem">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2">
+                        <label>Sample Name</label>
+                    </div>
+                    <div class="col-md-2">
+                        <!--<select id="ddlStudent" class="col-md-12 inputFeild" required="required"></select>-->
+                        <input type="text" class="form-control disabledField" id="txtSampleName" disabled="disabled" style="left: -6rem;" />
+                    </div>
+                    <div class="col-md-1">
+                        <label>Total Sample</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control inputFeild disabledField" id="txtTotalSample" disabled="disabled" style="left: -6rem;" />
+                    </div>
+                    <div class="col-md-1">
+                        <label>Last Sample Achieved</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control inputFeild disabledField" value="0" id="txtLastSampleAchieved" disabled="disabled" />
+                    </div>
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2">
+                        <label>Achieved Sample<span style="color:red">*</span> </label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="number" class="form-control inputFeild" min="0" id="txtAchievedSample" title="Enter Achieved Sample" required="" onblur="ResetSample()" />
+                        <span id="errorMessage" style="font-family:Verdana;font-size:1rem; font-weight:bold;margin-top:-5%;color:red;display:none">Out of range</span>
+                    </div>
+                    <div class="col-md-1">
+                        <label>Rest Sample</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control inputFeild disabledField" id="txtRestSample" disabled="disabled" style="left: -6rem;" />
+                    </div>
+                    <div class="col-md-1">
+                        <label>Patient Type ID<span style="color:red">*</span> </label>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="ddlPaitientTypeId" onchange="displayControls()" class="col-md-12 form-control getStudentThesisProgressList" required="">
+                            <option value="" disabled="disabled" selected>--Select--</option>
+                            <option value="1">PId</option>
+                            <option value="2">CrNo</option>
+                            <option value="3">IPNo</option>
+                            <option value="4">Form No.</option>
+                            <option value="5">Questionnire</option>
+                            <option value="6">Block No.</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2">
+                        <label id="lblPid">Patient ID<span style="color:red">*</span> </label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control inputFeild" id="txtPatient" placeholder="Enter Patient ID" required="" style="left: -6rem;" onkeyup="getPatientList()" />
+                        <span id="pIdMessage" style="font-family:Verdana;font-size:1rem; font-weight:bold;margin-top:-5%;color:red;display:none">Invalid Patient ID</span>
+                    </div>
+                    <div class="col-md-2">
+                        <label id="lblForm">Attach Questionnire/Form No.<span style="color:red">*</span> </label>
+                    </div>
+                    <div class="col-md-2 w15">
+                        <input type="file" class="col-md-12 inputFeild" id="filePhoto" />
+                    </div>
+                    <div class="col-md-1">
+                        <label>Sample Test<span style="color:red">*</span> </label>
+                    </div>
+                    <div class="col-md-2">
+                        <textarea class="form-control inputFeild" id="txtSampleTest" required="" style="left: -6rem;resize: none;"></textarea>
+                    </div>
+                    <div class="col-md-1" style="margin-left:130px">
+                        <label>Sample Analysis<span style="color:red"></span> </label>
+                    </div>
+                    <div class="col-md-2" style="margin-left:140px">
+                        <textarea class="form-control inputFeild" id="txtSampleAnalysis" required="" style="resize: none;"></textarea>
+                    </div>
+                    <div class="col-md-1" style="margin-left:130px">
+                        <label>Sampling Machine<span style="color:red"></span> </label>
+                    </div>
+                    <div class="col-md-2" style="margin-left:140px">
+                        <select class="form-control inputFeild" id="ddlSamplingMachine">
+                            <option value="">--SELECT--</option>
+                            <option value="1">Vitros Machine</option>
+                            <option value="2">ABG</option>
+                            <option value="3">ELISA</option>
+                            <option value="4">ICPMS</option>
+                            <option value="5">LCMS</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-1"></div>
+                    <div class="col-md-2">
+                        <label>Sample Collection Date<span style="color:red">*</span> </label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control inputFeild" id="txtSampleCollectionDateTime" required="" style="left: -6rem;" placeholder="dd/MM/yyyy" />
+                    </div>
+                    <div class="col-md-1">
+                        <label>Remark</label>
+                    </div>
+                    <div class="col-md-2">
+                        <textarea class="form-control inputFeild" id="txtRemark" style="left: -6rem;resize: none;"></textarea>
+                    </div>
+                    <div class="col-md-1">
+                        <label>Progress Status<span style="color:red">*</span> </label>
+                    </div>
+                    <div class="col-md-2">
+                        <select id="ddlProgressStatus" class="col-md-12 inputFeild getStudentThesisProgressList" required="">
+                            <option value="" disabled="disabled" selected>--Select--</option>
+                            <option value="1">Running</option>
+                            <option value="2">Completed</option>
+                            <option value="3">Withdrawn</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:2rem">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-4" style="margin-top:0.45%">
+                        <button type="button" onclick="saveStudentThesisProgress()" class="btn btn-success btn-sm" id="btnSave">Save</button>
+                        <button type="button" onclick="clearAllControls()" class="btn btn-warning btn-sm">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <div class="row">
+        <div class="col-md-12" style="margin-top:2rem">
+           
+            <div class="col-md-8" style="font-size:18px">
+                THESIS PROGRESS DETAIL
+            </div>
+        </div>
+    </div>
+    <div class="row" style="margin-top:2rem">
+        <div class="col-md-12">
+            <div class="col-md-1"></div>
+            <div class="col-md-2">
+                <label>Sample Collection Date</label>
+            </div>
+            <div class="col-md-2">
+                <input type="date" class="form-control inputFeild getStudentThesisProgressList" id="txtSampleCollectionDate" required="" style="left: -6rem;" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12" style="margin-top:1rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <hr style="margin-top:0rem;" />
+                <div class="input-group">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" placeholder="Search Here" title="Type Keyword Name.." style="position:unset" />
+                    <div class="input-group-btn">
+                        <button class="btn btn-default" style="position:unset"><i class="glyphicon2 glyphicon-search"></i></button>
+                    </div>
+                </div>
+                <div class="table-responsive" style="margin-top:2px;">
+                    <table id="dtStudentThesisProgressList" class="table table-striped">
+                        <thead>
+                            <tr class="abc">
+                                <td class="td_Srno">SNo.</td>
+                                <td class="td_AchievedSample">Achieved Sample</td>
+                                <td class="td_SampleTest">Sample Test</td>
+                                <td class="td_Patient">Patient ID</td>
+                                <td class="td_SampleAnalysis">Sample Analysis</td>
+                                <td class="td_SampleCollectionDate">Sample Collection Date</td>
+                                <td class="td_Remark">Remark</td>
+                                <td class="td_SamplingMachine">Sampling Machine</td>
+                                <td class="td_Action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody id="dtStudentThesisProgressListBody">
+  <!-- Loader will be inserted here -->
+                            <tr class="loader-row">
+                                <td colspan="3" style="text-align: center;">
+                                    <div class="loader"></div>
+                                    
+                                </td>
+                            </tr>
+			</tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    <!-- MODAL POPUP FOR PAITENT PERSONAL INFORMATION -->
+   <div id="modalPaitentInfo" class="modal" style="max-width: 65%; position: relative;  left:5rem;top: -12%;background-color:whitesmoke">
+        <p style="font-weight: bold; text-align: center; font-size: small;"><span id="studentname"></span>Patient Personal Details</p>
+        <div class="table-responsive">
+            <table style="background-color:white" id="dtPaitentAllInfoList" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr class="">
+                        <td class="td_PatientName">Name</td>
+                        <td class="td_Father">Father</td>
+                        <td class="td_Gender">Gender</td>
+                        <td class="td_Age">Age</td>
+                        <td class="td_RegistrationDate">Registration Date</td>
+                        <td class="td_RenewDate">Renew Date</td>                  
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <a href="javascript" style="float: right; margin-top: 4%;" rel="modal:close" class="btn btn-danger btn-xs">Close</a>
+    </div>
+
+    
+          </div>
+        </div>
+      </div>
+      <footer class="footer footer-black  footer-white ">
+        <div class="container-fluid">
+          <div class="row">
+           <!-- <nav class="footer-nav">
+              <ul>
+                <li>
+                  <a href="https://www.creative-tim.com" target="_blank">Creative Tim</a>
+                </li>
+                <li>
+                  <a href="http://blog.creative-tim.com/" target="_blank">Blog</a>
+                </li>
+                <li>
+                  <a href="https://www.creative-tim.com/license" target="_blank">Licenses</a>
+                </li>
+              </ul>
+            </nav>-->
+            <div class="credits ml-auto">
+              <span class="copyright">
+                ©
+                <script>
+                    document.write(new Date().getFullYear())
+                </script>, made with <i class="fa fa-heart heart"></i> by Criterion Tech
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <!--   Core JS Files   -->
+   <script src="../javascript/script.js"></script>
+   <script src="../javascript/StudentThesisProgress.js?v=1.1"></script>
+   <script src="../assets/js/core/jquery.min.js"></script>
+   <script src="assets/js/core/popper.min.js"></script>
+   <script src="assets/js/core/bootstrap.min.js"></script>
+   <script src="assets/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+   <script src="assets/js/paper-dashboard.min.js?v=2.0.0" type="text/javascript"></script>   
+     <script>
+         $(function () {
+             $("#includedContent").load("top.html");
+         });
+    </script> 
+ 
+</body>
+
+</html>

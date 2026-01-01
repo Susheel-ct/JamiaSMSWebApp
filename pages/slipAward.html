@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MARKS SLIP & AWARD</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmStudentMarksUpdate">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    MARKS SLIP & AWARD
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Session</span>
+                    <select id="ddlSession" class="col-md-12 inputFeild"></select>
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course</span>
+                    <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()"></select>
+                    <!--<select id="ddlCourse" class="col-md-12 inputFeild" onchange="getProfessional()"></select>-->
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Semester</span>
+                    <select id="ddlSemester" class="col-md-12 inputFeild"></select>
+                </div>
+                <div class="col-md-2" style="text-align:right;">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Exam Type</span>
+                    <select id="ddlExamType" class="col-md-12 inputFeild" onchange="getExamLists()">
+                       <option value="">ExamType*</option>
+                          <option value="1">Main</option>
+						  <option value="2">Supplementary</option>
+						  <option value="3">Improvement</option>
+						  <option value="4">Carry Paper</option>
+						  <option value="5">Backpaper</option></select>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold; float:left;margin-top:1rem">Exam</span>
+                    <select id="ddlExam" class="col-md-12 inputFeild"><option>--select--</option></select>
+                </div>
+                
+            </div>
+
+            <div class="col-md-12">
+                <div class="col-md-5"></div>
+                <div class="col-md-4" style="margin-top:1px">
+                    <label class="btn btn-warning btn-sm" style="margin-top:3rem;width: 30%;"><input type="radio" value="slip" name="formtype" >&nbsp;Marks Slip</label>
+                    <label class="btn btn-warning btn-sm" style="margin-top:3rem;width: 30%;"><input type="radio" value="award" name="formtype" >&nbsp;Award Form</label>
+                    <button type="button" onclick="getStudentMarksReport()" class="btn btn-success btn-sm" id="btnSearch" style="margin-top:2rem;width: 62%;">Search</button>
+                </div>
+
+            </div>
+        </div>
+
+
+    </form>
+
+   
+
+    <div id="studentMarksUpdate" style="display:none;">
+        <button style="float: right;margin-top:0%;margin-right:1%;" onclick="printDiv('printMe')"><img src="../images/print.png" alt="Print Report"> </button>
+        <div class="row">
+            <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <div id='printMe' class="table-responsive">
+                        <div id="headerTop" style="color:black;font-size:18px;text-align:center"></div>
+                        <table id="dtStudentMarksUpdate" class="table table-bordered table-striped table-hover">
+                            <thead>
+
+                                <tr class="info" style="color:black;font-size:14px">
+                                    <td class="td_sno">SNO.</td>
+                                    <td class="td_enrollment">ENROLLMENT NO.</td>
+                                    <td class="td_roll">ROLL NO.</td>
+                                    <td class="td_barcode">BARCODE</td>
+                                    <td class="td_marks">MARKS</td>
+                                </tr>
+
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="studentMarksUpdate1" style="display:none;">
+        <button style="float: right;margin-top:0%;margin-right:1%;" onclick="printDiv('printMe1')"><img src="../images/print.png" alt="Print Report"> </button>
+        <div class="row">
+            <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <div id='printMe1' class="table-responsive">
+                        <table id="dtStudentMarksUpdate1" class="table table-bordered table-striped table-hover">
+                            <thead>
+                                <tr class="info" style="color:black;font-size:14px">
+                                    <td class="td_sno1">SNO.</td> 
+                                    <td class="td_barcode1">BARCODE</td>
+                                    <td class="td_marks1">MARKS</td>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                                              
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/slipAward.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+    
+    <script type="text/javascript">
+        function printDiv(divName) {
+
+            var originalContents = document.body.innerHTML;
+            var printContents = document.getElementById(divName).innerHTML;
+            //alert(printContents);
+           
+            document.body.innerHTML = printContents;
+            window.print();
+           // return false;
+         document.body.innerHTML = originalContents;
+        }
+       </script>
+      <!-- <script type="text/javascript">
+           shortcut.add("ctrl+p", function () {
+               //alert();
+
+               var printContents = document.getElementById("printMe").innerHTML;
+               $('table').attr('overflow', 'none');
+               var originalContents = document.body.innerHTML;
+               document.body.innerHTML = printContents;
+               window.print();
+               return false;
+               document.body.innerHTML = originalContents;
+           });
+       </script>-->
+    <!--<script type="text/javascript">
+        function printDiv(divName) {
+
+            var printContents = document.getElementById(divName).innerHTML;
+            //alert(printContents);
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            return false;
+            document.body.innerHTML = originalContents;
+        }
+       </script>
+       <script type="text/javascript">
+           shortcut.add("ctrl+p", function () {
+               //alert();
+
+               var printContents = document.getElementById("printMe1").innerHTML;
+               $('table').attr('overflow', 'none');
+               var originalContents = document.body.innerHTML;
+               document.body.innerHTML = printContents;
+               window.print();
+               return false;
+               document.body.innerHTML = originalContents;
+           });
+       </script>-->
+
+</body>
+</html>

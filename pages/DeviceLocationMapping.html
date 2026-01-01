@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Device Location Mapping</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmDeviceLocationMapping">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                    <div class="col-md-12 title mainh">
+                        DEVICE LOCATION MAPPING
+                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                        <div class="fieldsec">
+                            <div class="col-md-4">
+                                <select id="ddlLocation" class="col-md-12 inputFeild" required="required"><option value="" disabled selected>Location</option></select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <select id="ddlServer" class="col-md-12 inputFeild" required="required" onchange="getDeviceList()"><option value="" disabled selected>Server</option></select>
+                            </div>
+
+                            <div class="col-md-4">
+                                <select id="ddlDevice" class="col-md-12 inputFeild" required="required">
+                                    <option value="" disabled selected>Device</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="btnss">
+                            <div style="display:none" id="btnSave">Save</div>
+                            <div class="resetbtn1"  onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                            <div class="savebtn1" onclick="saveDeviceLocationMapping()" id="btnSave"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        </div>
+                    </div>
+            </div>
+             
+        </form>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just" style="justify-content:right;">
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl" style="max-height:40vh;">
+                        <table id="dtDeviceLocationMappingList" class="table table-striped">
+                            <thead>
+                                <tr class="abc">
+                                    <td class="td_Srno">SNo.</td>
+                                    <td class="td_LocationName">Location</td>
+                                    <td class="td_ServerName">Server</td>
+                                    <td class="td_ServerIp">Server IP</td>
+                                    <td class="td_DeviceName">Device</td>
+                                    <td class="td_Action">Action</td>
+                                </tr>
+
+                            </thead>
+                            <tbody id="dtDeviceLocationMappingListBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+           
+        </div>
+    </div>
+
+    <script src="../javascript/DeviceLocationMapping.js"></script>
+    <script src="../javascript/script.js"></script>
+</body>
+</html>

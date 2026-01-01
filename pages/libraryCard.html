@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Library Card</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+    <link href='https://fonts.googleapis.com/css?family=Libre Barcode 39' rel='stylesheet'>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.0/JsBarcode.all.min.js"></script>
+    <style>
+        .cardb .card-head {
+            font-size: 13px !important;
+            font-weight: bold
+        }
+
+        .cardb .card-text {
+            font-size: 13px !important;
+            font-weight: bold
+        }
+
+        .divpadding {
+            margin-top: -3px;
+            margin-bottom: -3px;
+        }
+
+        .divpadding1 {
+            margin-top: 0px;
+            font-family: "Times New Roman", Times, serif;
+        }
+
+        .printcard {
+            display: flex;
+            padding: 10px;
+            justify-content: right;
+        }
+
+        .a4_idCard1 {
+            max-width: 360px;
+            margin: 150px auto 20px;
+            background: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 3px 40px #838ba3;
+        }
+
+        .flipbtn {
+            display: flex;
+            justify-content: center;
+        }
+
+            .flipbtn button {
+                background: #7e91f3;
+                color: white;
+                padding: 6px 11px;
+                border-radius: 5px;
+            }
+
+                .flipbtn button:hover {
+                    color: white;
+                }
+
+        .lcarttiop-in img {
+            height: 40px;
+            background: #fff;
+            padding: 2px;
+            border-radius: 3px;
+        }
+
+        .lcarttiop-in {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            background: #7e91f3;
+            color: #fff;
+            padding: 10px;
+            margin-bottom: 5px;
+        }
+
+        .lcarttiop h3 {
+            font-size: 15px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .lcarttiop h4 {
+            font-size: 13px;
+            margin: 5px 0 0;
+            font-weight: 400;
+        }
+
+        .lcarttiop-cnmae {
+            font-weight: bold;
+            text-transform: uppercase;
+            text-align: center;
+            font-size: 12px;
+            color: #c02066;
+        }
+
+        .card.carddetailsl {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .libraycardp img {
+            height: 100px;
+            width: auto !important;
+            border: 1px dashed #ddd;
+            object-fit: contain;
+        }
+
+        .card-blockin {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .flippbg {
+            width: 360px;
+            margin-top: 0px;
+            background-color: #f9fafe;
+            border-radius: 6px;
+            padding: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .ct span {
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        .ct p {
+            font-size: 11px;
+            margin-bottom: 1px;
+            font-weight: 600;
+        }
+
+        .backlogo img {
+            height: 40px;
+            background: #fff;
+            padding: 2px;
+            border-radius: 3px;
+        }
+
+        .cardflip {
+            display: flex;
+            gap: 10px;
+        }
+        .backcontent-in {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 5px;
+            color: #666;
+        }
+        .backblood {
+            display: flex;
+            gap: 10px;
+        }
+        .backcontent p {
+            margin-bottom: 0;
+            font-weight: 600;
+            font-size: 12px;
+        }
+        .backcontent span {
+            font-size: 12px !important;
+            color: #000;
+            font-weight: 500 !important;
+        }
+        .ct {
+            color: #666;
+        }
+    </style>
+    <style type="text/css">
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact;
+            }
+
+            #printMe {
+                display: block;
+            }
+
+            .print {
+                margin-left: 20%;
+            }
+
+            #section-to-print {
+                position: absolute;
+                left: 50px;
+                top: 0px;
+            }
+
+            .print_area {
+                width: 99%;
+                border: 1px solid;
+                margin-left: 0;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg_" style=" background: #7397f90a;">
+    <div id="header"></div>
+
+    <div class="mid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="printcard"><button onclick="printDiv('printMe')"><img src="../images/print.png" alt="Print"> </button></div>
+            </div>
+            <div class="col-md-12">
+                <div id='printMe' class="a4_idCard1 table-responsive">
+                    <div class="hideshow print" id="front" style="padding: 5px; border: 1px solid #ddd; width: 360px; border-radius: 3px; ">
+
+                        <div class="lcarttiop-in">
+                            <div class="lcarttiop"><img src="../images/card1.jpg" /> </div>
+                            <div class="lcarttiop"><h3 id="college"></h3><h4 id="collegeAddress"></h4></div>
+                        </div>
+                        <div class="lcarttiop-cnmae">identity cum library card</div>
+
+                        <div class="card carddetailsl">
+                            <div id="photo" class="libraycardp"></div>
+                            <div class="card-blockin">
+                                <div class="cardb"><span class="card-head">Member ID :</span> <span class="card-text" id="studentId"></span></div>
+                                <div class="cardb"><span class="card-head">Name :</span> <span class="card-text" id="fname"></span></div>
+                                <div class="cardb"><span class="card-head">Father's Name :</span> <span class="card-text" id="fatherName"></span></div>
+                                <div class="cardb"><span class="card-head">Course :</span> <span class="card-text" id="course"></span>&nbsp;&nbsp;<span class="card-text" id="session"></span></div>
+                                <div class="cardb"><span class="card-head">Mobile :</span> <span class="card-text" id="mobile"></span></div>
+                                <div class="cardb"><span class="card-head">Date of Issue :</span> <span class="card-text" id="date"></span></div>
+                                <div class="cardb">
+                                    <div class="barcodep"><img style="height: 35px;width: 120px;" id="barcode" /></div>
+                                    <span style="font-size:13px !important; ">Sign. of Principal</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
+                        <!--<div id="college" style="font-weight: bold;color:#56608A;text-transform: uppercase;width:365PX;margin-top:-30PX;padding-top:1.2%;text-align: center;font-size: 12px;"></div>
+                        <div id="collegeAddress" style="color:#56608A;text-transform: capitalize;width:365PX;margin-top:-3PX;text-align: center;font-size: 10px;"></div>
+                        <div style="font-weight: bold;color:hsl(0deg 67% 43%);text-transform: uppercase;text-align: center;font-size: 12px;">identity cum library card</div>
+
+
+                        <div class="" style="margin-top:1.5%">
+                            <div class="card flex-row flex-wrap" style="display: flex;width: 100%;padding: 0;">
+                                <div id="photo" class="card-header border-0" style="width: 25%;">
+
+                                </div>
+                                <div class="card-block px-2" style="width: 75%;">
+                                    <div class="divpadding"><span class="card-head">Member ID :</span> <span class="card-text" id="studentId"></span></div>
+                                    <div class="divpadding"><span class="card-head">Name :</span> <span class="card-text" id="fname"></span></div>
+                                    <div class="divpadding"><span class="card-head">Father's Name :</span> <span class="card-text" id="fatherName"></span></div>
+                                    <div class="divpadding"><span class="card-head">Course :</span> <span class="card-text" id="course"></span>&nbsp;&nbsp;<span class="card-text" id="session"></span></div>
+                                    <div class="divpadding"><span class="card-head">Mobile :</span> <span class="card-text" id="mobile"></span></div>
+                                    <div class="divpadding"><span class="card-head">Date of Issue :</span> <span class="card-text" id="date"></span></div>
+                                    <div style="padding-top: 4px;"><img style="height: 35px;width: 120px;" id="barcode" /><span style="width:45%;font-size:12px;float:right;font-weight:bold;padding-top: 6%;">Sign. of Principal</span></div>
+
+                                </div>
+
+                            </div>
+                        </div>-->
+
+                    </div>
+
+
+                    <div class="hideshow print flippbg" id="back" style="display: none">
+                        <div class="cardflip">
+                            <div id="" class="backlogo"><img src="../images/card1.jpg" /></div>
+                            <div class="backcontent-in">
+                                <div class="backcontent backblood">
+                                    <p>Blood Group : <span id="bloodGroup"></span></p> 
+                                    <p>Eyes : <span id="eyeColor"></span></p>
+                                </div>
+                                <div class="backcontent">
+                                    <p>ID Mark : <span id="identityMark"></span></p> 
+                                </div>
+                                <div class="backcontent">
+                                    <p>Address : <span id="coresAddress"></span></p> 
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="ct">
+                            <span>IMPORTANT NOTICE</span>
+                            <p> 1. This card is non-transferable and must be shown on request.</p>
+                            <p>2. Without this card your entry is strictly prohibited in the library premises.</p>
+                            <p>3. The Librarrian may request for the return/recall of book in case or urgency.</p>
+                            <p> 4. This card is the property of college and must be returned to principal office when you leave the college.</p>
+                            <p> 5. Duplicate card will be issued in case of loss on payment of Rs. 100/-</p>
+                            <p> 6. Anyone finding this card is requested to send it on following address.</p>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+            <div class="col-md-12">
+                <div class="flipbtn"><button class="btn">Flip The Card</button></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/libraryCard.js"></script>
+    <script type="text/javascript">
+        $(".btn").click(function () {
+            $(".hideshow").toggle("slow");
+        });
+    </script>
+    <script type="text/javascript">
+        function printDiv(divName) {
+
+            var printContents = document.getElementById(divName).innerHTML;
+            //alert(printContents);
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+            location.reload();
+        }
+    </script>
+    <script type="text/javascript">
+        shortcut.add("ctrl+p", function () {
+            //alert();
+            var printContents = document.getElementById("printMe").innerHTML;
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            return false;
+            document.body.innerHTML = originalContents;
+        });
+    </script>
+
+</body>
+</html>

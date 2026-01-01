@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Daily Attendance with Percentage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Daily Attendance With Percentage
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <input type="hidden" id="ddlId" />
+                            <strong>Session<span style="color:red">*</span></strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild " required></select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" title="Course" class="form-control inputFeild" required onchange="getSemList();"><option value="">Course</option></select>
+                        </div>
+
+
+                        <div class="col-md-2" id="divSemester">
+                            <strong>Semester<span style="color:red">*</span> </strong>
+                            <select id="ddlSemester" class="col-md-12 inputFeild required"><option value="">Semester</option></select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <strong>From Date </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="fromdate" />
+                        </div>
+
+                        <div class="col-md-2">
+                            <strong>To Date </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="todate" />
+                        </div>
+
+                        <div class="col-md-2">
+                            <strong>Select Percentage(%)<span style="color:red">*</span></strong>
+                            <select class="col-md-12 inputFeild" id="ddlpercentage">
+                                <option value="0">All</option>
+                                <option value="1">0%</option>
+                                <option value="2">0>%</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="btnss btn2">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="searchbtn1" id="btnSubmit" onclick="getSearchAttendance()"><i class="fa fa-search"></i>Search</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+ 
+        <div class="row">
+            <div class="col-md-12">
+                    <div class="table-responsive commontbl" style="max-height:55rem;">
+                        <table id="dtAttendenceList" class="table table-striped" style="display:none;">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">S.no</td>
+                                    <td class="td_timetableId" style="display:none;">Time Table Id</td>
+                                    <td class="td_loctaionId" style="display:none;">Location Id</td>
+                                    <td class="td_SubjectName"> Subject Name</td>
+                                    <td class="td_classGroup"> Class Group</td>
+                                    <td class="td_date">Date</td>
+                                    <td class="td_inTime">In Time</td>
+                                    <td class="td_OutTime">Out Time</td>
+                                    <td class="td_lectureHall">Lecture Hall</td>
+                                    <td class="td_ProcessStatus">Process Status</td>
+                                    <td class="td_attendance">Attendance</td>
+                                    <td class="td_approve">Approve</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/DailyAttendanceWithPercentage.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student E-log Book Report</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <!--Form Start Here-->
+        <form id="frmStudentlogBookReport">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 mainh title" style="margin-bottom:2rem;">
+                    Student E-log Book Report
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!--Batch-->
+                        <div id="divBatch">
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem;float:left;">Batch <span style="color:red">*</span> </span>
+                                <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">Batch*</option></select>
+                            </div>
+                        </div>
+                        <!--Get CourseList-->
+                        <div class="col-md-3">
+                            <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem">Course<span style="color:red">*</span></span>
+                            <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required><option value="">Course</option></select>
+                        </div>
+                        <div class="col-md-6">
+                            <div class=" btnss" style="margin-top: 25px;">
+                                <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                                <div class="savebtn1" id="btnSubmit" onclick="getStudentList();"><i class="fa fa-search"></i>Search</div>
+                                <div style="display:none" id="btnSave">Save</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!--Form End Here-->
+        <!--Data Table Bind Here-->
+        <div class="row" style="display:none;" id="data_table">
+            <!--For Search Button (Start Here)-->
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl"></div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--For Search Button (End Here)-->
+            <!--Data Table Bind Here-->
+            <div class="col-md-12">
+                <div class="table-responsive" style="height:52rem;">
+                    <!--Table Start Here-->
+                    <table id="dtStudentList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="stdId" style="display:none;">Student Id</td>
+                                <td class="td_srno" onclick="sortData(0)">S.No.<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_studentId" onclick="sortData(1)">Student Id<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_stdName" onclick="sortData(2)">Student Name<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_enrollmentNo" onclick="sortData(3)">Enrollment No<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/studentElogBookreport.js"></script>
+</body>
+</html>

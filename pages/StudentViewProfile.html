@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Student View Profile</title>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/img/apple-icon.png">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link href="../assets/css/custom.css" rel="stylesheet" />
+    <script src="../javascript/script.js"></script>
+    <script>
+        $(function () {
+            $("#includedContent").load("top.html");
+        });
+    </script>
+    <style>
+        label {
+            font-weight: 500;
+        }
+
+        select {
+            height: 32px !important
+        }
+
+
+        .jconfirm-content {
+            display: none !important;
+        }
+
+        .sidebar {
+            top: 0px;
+        }
+
+        h1,
+        .h1 {
+            font-size: 2.5em !important;
+            line-height: 1.15 !important;
+            margin-bottom: 0px !important;
+        }
+
+        .headbgleft {
+            width: 10%;
+            background: #f0f0f0;
+        }
+
+      
+
+        .headtbl {
+            margin-bottom: 25px !important;
+        }
+
+        hr {
+            margin: 1rem 0;
+        }
+
+        .btn-primary {
+            background-color: #1b5a90 !important;
+        }
+
+        .heading {
+            text-transform: uppercase;
+            font-weight: 700;
+            text-indent: 20px;
+            margin: 8px 0;
+            position: relative;
+            color: #000;
+        }
+        .textBold {
+            font-weight: 800 !important;
+            font-size: 14px;
+        }
+        .boldtext {
+            font-weight: 600 !important;
+            font-size: 14px;
+        }
+        .title h3 {
+            padding: 10px;
+            background: #f0f0f0;
+        }
+        .detailsOthers {
+            font-size: medium;
+        }
+        .row_heading{
+            font-weight:bold;
+            color:black;
+        }
+    </style>
+</head>
+<body class="">
+    <div class="wrapper ">
+        <div id="header"></div>
+        <div class="main-panel" style="background-color:#f8f9fa;">
+            <!-- Navbar -->
+            <div id="includedContent"></div>
+            <!-- End Navbar -->
+            <!--<div class="">
+                <div class="row">
+                    <div class="col">
+                        <h3 class="page-title">Student Profile</h3>
+
+                    </div>
+                </div>
+            </div>-->
+            <div class="content" style="margin-top:8rem;">
+                <div class="">
+                    <div class="row">
+                        <div class="col">
+                            <h3 class="page-title">Student Profile</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Student Detail</h3>
+                                <button class="btn btn-primary printbtn" onclick="printReport()" style="top: 0px !important;"><i class="fe fe-print"></i> Print </button>
+                            </div>
+                            <div class="card-body">
+                                <form id="frmStudentMaster">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div id='printMe' class="a4">
+                                                <table class="font" width="100%">
+                                                    <tr>
+                                                        <td style="width:10%;" class="headbgleft">
+                                                            <span id="viewColgPhoto"></span>
+                                                        </td>
+                                                        <td style="width:90%; text-align: center;" class="headbgright">
+                                                            <table style="width: 100%;">
+                                                                <tr>
+                                                                    <td style="text-align: center;">
+                                                                        <h3 id="college" class="pt-2 heading"></h3>
+                                                                        <h3 id="collegeAddress" style="margin-top: -15px; font-size: 20px; font-weight: 700; display: block;"></h3>
+                                                                    </td>
+                                                                    <!--<td><h2 id="collegeAddress"></h2></td>-->
+                                                                </tr>
+                                                                <tr>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                    </tr>
+                                                </table>
+                                                <hr>
+                                                <!---..... Basic Details .....-->   <!--    <strong></strong>         -->
+                                                <table width="100%">
+                                                    <tr>
+                                                        <td class="textBold"><strong>STUDENT ID</strong></td>
+                                                        <td>: </td>
+                                                        <td> <div id="studentId" class="boldtext"></div></td>
+                                                        <td rowspan="5" id="viewStufilePhotos"></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">ENROLLMENT ID</td>
+                                                        <td>: </td>
+                                                        <td> <div id="enrolId" class="boldtext"></div></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">SESSION</td>
+                                                        <td>: </td>
+                                                        <td> <div id="session" class="boldtext"></div></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">COURSE</td>
+                                                        <td>: </td>
+                                                        <td> <div id="course" class="boldtext"></div></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">SEMESTER</td>
+                                                        <td>: </td>
+                                                        <td> <div id="semester" class="boldtext"></div></td>
+                                                    </tr>
+                                                </table>
+                                                <br />
+                                                <!---..... Personal Details .....-->
+                                                <table id="padding" width="100%">
+                                                    <tr>
+                                                        <td class="textBold">Name of Candidate</td>
+                                                        <td> <span id="fname" class="boldtext"></span></td>
+                                                        <td class="textBold">Adhar No</td>
+                                                        <td> <span id="adharNo" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Gender</td>
+                                                        <td> <span id="gender" class="boldtext"></span></td>
+
+                                                        <td class="textBold">Birth Place</td>
+                                                        <td> <span id="birthAddress" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Nationality</td>
+                                                        <td> <span id="nationality" class="boldtext"></span></td>
+
+                                                        <td class="textBold">Domicile</td>
+                                                        <td> <span id="domicile" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Dob</td>
+                                                        <td> <span id="dob" class="boldtext"></span></td>
+
+                                                        <td class="textBold">Preferred Language</td>
+                                                        <td> <span id="preLanguage" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Father Name</td>
+                                                        <td> <span id="fatherName" class="boldtext"></span></td>
+
+                                                        <td class="textBold">Mother Name</td>
+                                                        <td> <span id="motherName" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Religion</td>
+                                                        <td> <span id="religion" class="boldtext"></span></td>
+
+                                                        <td class="textBold">Category</td>
+                                                        <td> <span id="category" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Blood Group</td>
+                                                        <td> <span id="bloodGroup" class="boldtext"></span></td>
+
+                                                        <td class="textBold">Eye Colour</td>
+                                                        <td> <span id="eyeColor" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Medical Conditions/Allergies</td>
+                                                        <td> <span id="medicalCondition" class="boldtext"></span></td>
+
+                                                        <td class="textBold">Dietary Restrictions</td>
+                                                        <td> <span id="dietaryRestrictions" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Socio-economic Background</td>
+                                                        <td> <span id="socioEconomicBackground" class="boldtext"></span></td>
+                                                        <td class="textBold">Mobile No</td>
+                                                        <td> <span id="mobile" class="boldtext"></span></td>
+
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Alternate Mobile No</td>
+                                                        <td> <span id="alterMobile" class="boldtext"></span></td>
+                                                        <td class="textBold">Email</td>
+                                                        <td> <span id="emailId" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Sign</td>
+                                                        <td> <span id="sign" class="boldtext"></span></td>
+                                                        <td class="textBold">Identification Mark</td>
+                                                        <td> <span id="identityMark" class="boldtext"></span></td>
+                                                    </tr>
+                                                    <tr>
+
+                                                        <td></td>
+                                                        <!-- Punch In Id	-->
+                                                        <td> </td>
+                                                        <!-- <span id="punch"></span>-->
+                                                    </tr>
+                                                    <tr>
+                                                        <td class="textBold">Correspondence Address</td>
+                                                        <td style="padding-top: 12px;"> <span id="coresAddress" class="boldtext"></span></td>
+                                                        <td class="textBold">Permanent Address</td>
+                                                        <td style="padding-top: 12px;"> <span id="permaAddress" class="boldtext"></span></td>
+                                                    </tr>
+                                                </table>
+                                                <!---..... Educational Details .....-->
+                                                <div class="row">
+                                                    <div class="col-md-12 title mt-2">
+                                                        <h3 class="row_heading">Educational Details </h3>
+                                                    </div>
+                                                </div>
+                                                <div class="headtbl">
+                                                    <table id="dtEducationalInfo" class="table table-bordered table-hover">
+                                                        <thead class="thead">
+                                                            <tr>
+                                                                <td class="td_Degree textBold">Degree</td>
+                                                                <td class="td_Board textBold">Board</td>
+                                                                <td class="td_Subject textBold">Subject</td>
+                                                                <td class="td_PassingYear textBold">Year</td>
+                                                                <td class="td_TotalPercentage textBold">Total Percentage</td>
+                                                                <td class="td_MinMarks textBold">Min Marks</td>
+                                                                <td class="td_MaxMarks textBold">Max Marks</td>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody class="tbody"></tbody>
+                                                    </table>
+                                                </div>
+                                                <!---..... Emergency Details .....-->
+                                                <div class="row">
+                                                    <div class="col-md-12 title mt-2">
+                                                        <h3 class="row_heading">Emergency Details </h3>
+                                                    </div>
+                                                </div>
+                                                <div class="headtbl">
+                                                    <table id="dtEmergencyDetails" class="table table-bordered table-hover">
+                                                        <thead class="thead">
+                                                            <tr>
+                                                                <td class="td_emergName textBold">Name</td>
+                                                                <td class="td_emerAddress textBold">Address</td>
+                                                                <td class="td_emerDistrict textBold">District</td>
+                                                                <td class="td_emerzipCode textBold">Pin Code</td>
+                                                                <td class="td_emermobileNumber textBold">Telephone No</td>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody class="tbody"></tbody>
+                                                    </table>
+                                                </div>
+                                                <!---..... Internship Details .....-->
+                                                <div id="intern" style="display: none; page-break-before: always;">
+                                                    <div class="row">
+                                                        <div class="col-md-12 title mt-2">
+                                                            <h3 class="row_heading">Internship Details</h3>
+                                                        </div>
+                                                    </div>
+                                                    <div class="headtbl">
+                                                        <table id="dtInternshipInfo" class="table table-bordered table-hover">
+                                                            <thead class="thead">
+                                                                <tr>
+                                                                    <td class="td_institute textBold">Institution</td>
+                                                                    <td class="td_from textBold">From</td>
+                                                                    <td class="td_to textBold">To</td>
+                                                                    <td class="td_mci textBold">Whether hospital is recognised by M.C.I for internship</td>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody class="tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <!---..... NEET Details .....-->
+                                                <div id="neet" style="display:none">
+                                                    <div class="row">
+                                                        <div class="col-md-12 title mt-2">
+                                                            <h3 class="row_heading">NEET Details</h3>
+                                                        </div>
+                                                        <!--<div class="col-md-12 w81">
+                <hr>
+            </div>-->
+                                                    </div>
+                                                    <div class="headtbl">
+                                                        <table id="dtNEETInfo" class="table table-bordered table-hover">
+                                                            <thead class="thead">
+                                                                <tr>
+                                                                    <td class="td_neetRoll textBold">NEET Roll No</td>
+                                                                    <td class="td_category textBold">Category</td>
+                                                                    <td class="td_marks textBold">NEET Marks</td>
+                                                                    <td class="td_rank textBold">All India NEET Ranking</td>
+                                                                    <td class="td_result textBold">Result</td>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody class="tbody"></tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                                <!---..... Gaurdian Details .....-->
+                                                <div class="row">
+                                                    <div class="col-md-12 title mt-2">
+                                                        <h3 class="row_heading">Gaurdian Details </h3>
+                                                    </div>
+
+                                                </div>
+                                                <div class="headtbl">
+                                                    <table id="dtGuardianInfos" class="table table-bordered table-hover">
+                                                        <thead class="thead">
+                                                            <tr>
+                                                                <td class="td_relation textBold">Relation</td>
+                                                                <td class="td_name textBold">Name</td>
+                                                                <td class="td_occupation textBold">Occupation</td>
+                                                                <td class="td_mobile textBold">Mobile</td>
+                                                                <td class="td_email textBold">E-mail</td>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody class="tbody"></tbody>
+                                                    </table>
+                                                </div>
+
+                                                <!---..... Document Details .....-->
+                                                <div class="row">
+                                                    <div class="col-md-12 title mt-2">
+                                                        <h3 class="row_heading">Document Details</h3>
+                                                    </div>
+
+                                                </div>
+                                                <!---..... Attachment Details .....-->
+                                                <div class="row headtbl">
+                                                    <div class="col-md-12">
+                                                        <ul class="file-manager" id="dtStuAttachment"></ul>
+                                                    </div>
+                                                    <table style="display:none" id="dtAttachmentInfo" class="table table-bordered table-striped table-hover">
+                                                        <thead>
+                                                            <tr>
+                                                                <td class="td_Attachment"></td>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody></tbody>
+                                                    </table>
+                                                </div>
+                                                <br />
+                                                <hr class="breakHr" />
+                                                <!--&nbsp;&nbsp;-->
+                                                <!---..... Other Details .....-->
+                                                <div class="row" style="page-break-before: always;">
+                                                    <div class="col-md-12 title mt-2">
+                                                        <h3 class="row_heading">Other Details</h3>
+                                                    </div>
+                                                </div>
+                                                <!-- .....Prize..... -->
+                                                <div id="prizeDiv" style="display:none">
+                                                    <div class="row">
+                                                        <div class="col-md-12 detailsOthers">
+                                                            <div class="col-md-12">
+                                                                Details of any prizes or distinctions achieved during MBBS course ?
+                                                                <p id="prize"></p>
+                                                            </div>
+
+                                                            <div class="col-md-12 w81">
+                                                                <hr>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                                <!-- .....Present Employment..... -->
+                                                <div id="empDiv" style="display:none">
+                                                    <div class="row">
+                                                        <div class="col-md-12 detailsOthers">
+                                                            <div class="col-md-12 ">
+                                                                Present Employment ?
+                                                                <p id="employment"></p>
+                                                            </div>
+                                                            <div class="col-md-12 w81">
+                                                                <hr>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!--..... Medication..... -->
+                                                <div id="medicationDiv" style="display:none">
+                                                    <div class="row">
+                                                        <div class="col-md-12 detailsOthers">
+                                                            <div class="col-md-12 ">
+                                                                Have you ever taken a medication for any chronic,psychiatric / non psychiatric medical problem ?
+                                                                <p id="medication"></p>
+                                                            </div>
+                                                            <div class="col-md-12 w81">
+                                                                <hr>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- .....Life-threatening..... -->
+                                                <div id="threatDiv" style="display:none">
+                                                    <div class="row">
+                                                        <div class="col-md-12 detailsOthers">
+
+                                                            <div class="col-md-12 ">
+                                                                Have you ever done anything potentially life-threatening ?
+                                                                <p id="threat"></p>
+                                                            </div>
+                                                            <div class="col-md-11 w81">
+                                                                <hr>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- .....Alcohol..... -->
+                                                <div id="alcoholDiv" style="display:none">
+                                                    <div class="row">
+                                                        <div class="col-md-12 detailsOthers">
+                                                            <div class="col-md-12 ">
+                                                                Do you take alcohol or other drugs ?
+                                                                <p id="alcohol"></p>
+                                                            </div>
+                                                            <div class="col-md-11 w81">
+                                                                <hr>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- .....Debarred..... -->
+                                                <div id="txtbedabrtDiv" style="display:none">
+                                                    <div class="row">
+                                                        <div class="col-md-12 detailsOthers">
+                                                            <div class="col-md-12 ">
+                                                                Have you ever been debarred from any examination or rusticated by any university/Board or any orther educational Authority/Institution/Hostel?
+                                                                <p id="txtbedabrt"></p>
+                                                            </div>
+                                                            <div class="col-md-11 w81">
+                                                                <hr>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- .....Arrested..... -->
+                                                <div id="txtArrestedDiv" style="display:none">
+                                                    <div class="row">
+                                                        <div class="col-md-12 detailsOthers">
+                                                            <div class="col-md-12 ">
+                                                                Have you ever been Arrested/Posecuted/Kept under detention/Bound down ?
+                                                                <p id="txtArrested"></p>
+                                                            </div>
+                                                            <div class="col-md-11 w81">
+                                                                <hr>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+    <!--   Core JS Files   -->
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/StudentViewProfile.js"></script>
+    <script src="assets/js/core/jquery.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+    <script src="assets/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+    <script src="assets/js/paper-dashboard.min.js?v=2.0.0" type="text/javascript"></script>
+    <script>
+        var printReport = function () {
+            var divToPrint = document.getElementById('printMe');
+            var style = "<style>";
+            style = style + ".headtbl {margin-top: -17px;}";
+            style = style + "hr {border-top: 1px solid black;}";
+            style = style + ".file-section img {max-width: 100%;}";
+            style = style + ".table-bordered thead tr td {font-weight:550}";
+            style = style + ".title h4 {padding: 10px;background: #f0f0f0;}";
+            style = style + ".table-bordered {width:100%;border-collapse:collapse;}";
+            style = style + "h4,.h4 {font-size:1.5rem !important;font-weight:500!important;}";
+            style = style + ".file-manager {list-style-type:none;padding:0;margin:0;float:left;width:100%;}";
+            style = style + ".thead.thead {color:#f1f1f1!important;background-color:#1b5a90!important;font-size:16px!important;font-weight:bold!important;}";
+            style = style + ".table-bordered tr td {border: 1px solid #dee2e6;text-align: center;padding: 10px 5px;}";
+            style = style + ".file-manager li {padding: 11px;margin: 6px;float: left;width: 10%; background: #ededed;border-radius: 5px;box-shadow: 0 1px 5px 0 #f0f0f02e;text-align: center;cursor: pointer;}";
+            style = style + ".doctitle {font-size: 14px; font-weight: 600;}.file-section {padding: 15px;}.mt-2{margin-top: .5rem !important;}.breakHr {color: white;border-top:1px solid white;border-color:white;}";
+            style = style + "table thead tr td {font-weight:bold;color:black;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+        }
+    </script>
+</body>
+</html>
+
+
+
+<div class="row" style="display:none;">
+    <div class="col-md-12">
+        <table style="width:100%">
+            <!--Prize and Present Employment-->
+            <tr>
+                <td id="prizeDiv" style="width:50%;border-left:1px solid black;padding-left:15px!important;
+                                                                 display:none ">
+                    <strong> Details of any prizes or distinctions achieved during MBBS course ?</strong>
+                    <br /> <span id="prize"></span>
+                </td>
+                <td id="empDiv" style="width:50%;border-left:1px solid black;padding-left:15px!important;
+                                                                   display:none; ">
+                    <strong> Present Employment </strong><br />
+                    <span id="employment"></span>
+                </td>
+            </tr>
+            <!--Medication and Life-threatening-->
+            <tr>
+                <td id="medicationDiv" style="width:50%;border-left:1px solid black;
+                                                                  padding-left:15px!important;display:none; ">
+                    <strong>
+                        Have you ever taken a medication for any chronic,psychiatric / non psychiatric medical problem ?
+                    </strong>
+                    <p id="medication"></p>
+                </td>
+                <td id="threatDiv" style="width:50%;border-left:1px solid black;
+                                                                   padding-left:15px!important;display:none; ">
+                    <strong>
+                        Have you ever done anything potentially life-threatening ?
+                    </strong>
+                    <p id="threat"></p>
+                </td>
+            </tr>
+            <!--Alcohol and Life-threatening-->
+            <tr>
+                <td id="alcoholDiv" style="width:50%;border-left:1px solid black;
+                                                                     padding-left:15px!important;display:none; ">
+                    <strong>Do you take alcohol or other drugs ?</strong>
+                    <p id="alcohol"></p>
+                </td>
+                <td id="txtbedabrtDiv" style="width:50%;border-left:1px solid black;
+                                                                     padding-left:15px!important;display:none; ">
+                    <strong>Have you ever been debarred from any examination or rusticated by any university/Board or any orther educational Authority/Institution/Hostel?</strong>
+                    <p id="txtbedabrt"></p>
+                </td>
+            </tr>
+            <tr>
+                <td id="txtArrestedDiv" style="width:50%;border-left:1px solid black;
+                                                                     padding-left:15px!important;display:none; ">
+                    <strong>Have you ever been Arrested/Posecuted/Kept under detention/Bound down ?</strong>
+                    <p id="txtArrested"></p>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>

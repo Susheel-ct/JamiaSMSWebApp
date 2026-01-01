@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title> MANUAL ATTENDANCE APPROVAL REPORT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .loading-area {
+            display: grid;
+            place-items: center;
+            /*height: 100vh;*/
+        }
+
+        .loader div {
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: animate 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin: .5rem;
+        }
+
+            .loader div:nth-child(0) {
+                animation-delay: 0s;
+            }
+
+            .loader div:nth-child(1) {
+                animation-delay: 0.2s;
+            }
+
+            .loader div:nth-child(2) {
+                animation-delay: 0.4s;
+            }
+
+            .loader div:nth-child(3) {
+                animation-delay: 0.6s;
+            }
+
+            .loader div:nth-child(4) {
+                animation-delay: 0.8s;
+            }
+
+            .loader div:nth-child(5) {
+                animation-delay: 1s;
+            }
+
+            .loader div:nth-child(6) {
+                animation-delay: 1.2s;
+            }
+
+            .loader div:nth-child(7) {
+                animation-delay: 1.4s;
+            }
+
+        @keyframes animate {
+            0%, 100% {
+                transform: scale(0.2);
+                background-color: #BD0036;
+            }
+
+            40% {
+                transform: scale(1);
+                background-color: #F25330;
+            }
+
+            50% {
+                transform: scale(1);
+                background-color: #F2B900;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    MANUAL ATTENDANCE APPROVAL REPORT
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <input type="hidden" id="ddlId" />
+                            <strong>Session<span style="color:red">*</span></strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild" required></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" title="Course" onchange="getSemList();getgroupList();" class="col-md-12 inputFeild" required><option value="">Course</option></select>
+                        </div>
+
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getLectureList();"><option value="">Semester</option></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Class Group </strong>
+                            <select id="group" title="Group" class="col-md-12 inputFeild"> </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>From Date<span style="color:red">*</span> </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="fromdate" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>To Date<span style="color:red">*</span> </strong>
+                            <input type="date" class="col-md-12 inputFeild" id="todate" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong> Attendance Status </strong>
+                            <select class="col-md-12 inputFeild" id="ddlstatus">
+                                <option value="1">Approved</option>
+                                <option value="0">Reject</option>
+                                <option value="3">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="searchbtn1" id="btnSubmit" onclick="getSearchAttendanceReport()"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+            </div>
+
+        </form>
+
+        <div class="row">
+            <div id="printarea">
+                <div class="loading-area" id="loader" style="display:none">
+                    <div class="loader">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+ 
+                    <div class="col-md-12">
+                        <div class="just" style="justify-content:right;">
+                            <div class="btn disallowbtn" onclick="printReport()">Print <i class="fa fa-print"></i> </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <div class="table-responsive" style="height: 49rem; margin-top:2px;width:100%" id="printarea">
+                                <div id="printMe">
+                                    <table id="dtAttendenceList" class="table table-striped">
+                                        <thead>
+                                            <tr style="border-top: 2px solid white;border-left: 2px solid white;border-right: 2px solid white;">
+                                                <td class="thead_colspan" colspan="9" style="cursor: default;">
+                                                    <div class="head">
+                                                        <div class="report-heding" style="text-align:center;">
+                                                            <div class="p-2">
+                                                                <img style="margin-bottom: 10px;" src="../images/Eralogonew.png" id="logo">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="td_sno" style="cursor: default;">S.no</td>
+                                                <td class="td_punchingId" style="cursor: default;">Punching Id</td>
+                                                <td class="td_stdName" style="cursor: default;">Student Name</td>
+                                                <td class="td_applicationNo" style="cursor: default;">Application No</td>
+                                                <td class="td_date" style="cursor: default;">Date</td>
+                                                <td class="td_leacture" style="cursor: default;">Leacture</td>
+                                                <td class="td_actualInOutTime" style="cursor: default;">Actual In-Out Time</td>
+                                                <td class="td_editedInOutTime" style="cursor: default;"> Edited In-Out Time</td>
+                                                <td class="td_approvedRejectDate" style="cursor: default;">Approved/Reject Date</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/ManualAttendanceApprovalReport.js"></script>
+    <!--FOR PRINT BUTTON-->
+    <script type="text/javascript">
+        var printReport = function () {
+            var divToPrint = document.getElementById('printarea');
+            var style = "<style>";
+            style = style + "#dtAttendenceList {width: 100%;font: 0.7rem calibri;}";
+            style = style + "thead { font-weight:bold;}";
+            style = style + "#dtAttendenceList,tr ,td{border: solid 1px #ddd; border-collapse: collapse;";
+            style = style + "padding: 1px 3px;text-align: center;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+        }
+    </script>
+    <style>
+        .setDefaultCursor > tbody > tr > td, .setDefaultCursor > tbody > tr > th {
+            border-top: none;
+        }
+
+        #dtAttendenceList > thead > tr > td {
+            border-top: none;
+            font-size: 12px;
+        }
+
+        .textAlign {
+            padding-left: 2rem;
+        }
+    </style>
+</body>
+</html>
+

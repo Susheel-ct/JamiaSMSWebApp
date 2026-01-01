@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+       <title>Marksheet</title>
+       <link rel="stylesheet" href="css/custom.css">
+       <link rel="stylesheet" href="css/bootstrap.min.css">
+       <script src="js/bootstrap.min.js"></script>
+		<script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+      <script src="js/bscJs.js"></script>
+	 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>       
+
+	  <script>
+	  $(document).ready(function () {   
+			getStudentMarksDetails();   
+   
+		});
+	  </script>
+       
+    </head> 
+    <body class="bg"> 
+
+    	<div id='printMe' class="a4">
+
+    		<h4 id="college" style="text-align: center;font-weight: bold;margin-top: 15%"></h4>
+    	
+    		<p style="text-align: center;"><span id="course"></span> <span id="semester"></span> (Batch-<span class="batch"></span>) Examination of <span class="batch"></span> </p> 
+           <br/>
+
+            <table style="margin-left: 3%;width: 96%" class="personal_info">
+                <tr>
+                    <td style="width:25%">ENROLLMENT No.</td>
+                    <td style="width:2%">:</td>
+                    <td><div id="enrollNo"></div></td>
+                    <td style="width:20%">ROLL No.</td>
+                    <td style="width:2%">:</td>
+                    <td><div id="rollNo"></div></td>
+                </tr>
+                <tr>
+                    <td>NAME OF CANDIDATE</td>
+                    <td>:</td>
+                    <td><div id="name"></div></td>
+                    <td>FATHER'S NAME</td>
+                    <td>:</td>
+                    <td><div id="fatherName"></div></td>
+                </tr>
+            </table> 
+            <br/>
+
+            <table id="table" class="mark_head" style="width: 94%;margin-left: 3%;margin-top: 2px">
+
+			<thead>
+          <tr style="height: 35px;">
+            <td class="td_subject" style="font-size: 15px" rowspan="2">Name of Subjects</td>
+            <td style="font-size: 15px" colspan="5">Theory</td>
+            <td style="font-size: 15px" colspan="5">Practical</td>
+            <td style="font-size: 15px" rowspan="2">Total Marks</td>
+          </tr>
+          <tr style="border:1px solid">
+            <td>Th-Max.</td>
+            <td>Th-Obt.</td>
+            <td>IA-Max.</td>
+            <td>IA-Obt.</td>    
+			<td>Th-Total.</td>
+            <td>Pr-Max.</td>
+            <td>Pr-Obt.</td>
+            <td>IA-Max.</td>
+            <td>IA-Obt.</td> 
+			<td>Pr-Total.</td>
+          </tr>
+		  </thead>		 
+          
+		  </table>
+
+		  <table id="" class="mark_head" style="width: 94%;margin-left: 3%;margin-top: 4px">
+          <tr>
+            <td style="font-size: 14px;text-align: center;">Total </td>
+            <td id="td_words" style="font-size: 14px;text-align: center;" colspan="4"></td>
+            <td id="td_maxmarks" style="font-size: 14px;text-align: center;" colspan="4"></td>
+            <td id="td_obtmarks" style="font-size: 14px;text-align: center;"></td>
+          </tr>
+          <tr>
+            <td style="font-size: 14px;text-align: center;">Grand Total</td>
+            <td style="font-size: 14px;text-align: center;" colspan="4"><span id="obt"></span>/<span id="total"></span></td>
+            <td style="font-size: 14px;text-align: center;" colspan="3">Result</td>
+            <td id="td_result" style="font-size: 14px;text-align: center;" colspan="2"></td>
+          </tr>
+        </table>
+
+        <br>    
+    	
+            <table style="margin-top: 40px;width: 90%;margin-left: 5%;font-family: verdana;font-size: 10px">
+                        <tr>                          
+                            <td style="width: 30%"><strong>Office I/c Results</strong></td>
+                              <td style="width: 30%"><strong>Checked By</strong></td>
+
+                            <td style="width: 30%;padding-left: 10%;margin-top: -20px">                             
+                            <strong>Controller of Examinations</strong></td>
+                        </tr>
+                       
+                    </table><br/><br/>
+                   <div>
+                        <span style="font-size: 9px;margin-left: 5%;font-weight: bold">Result Declared vide notification no.Exam/EU/MLT/2018/01..........</span>
+
+                    <span style="font-size: 9px;float:right;margin-right: 10%;font-weight: bold">Date of Declaration</span>
+                   </div>
+
+                    <br/>
+
+                    <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 2px;margin-bottom: 0px">
+
+                    <table style="margin-left: 3%">
+                        <span style="font-weight: bold;font-size: 12px;margin-left: 3%"><u>NOTES :-</u>   </span>
+                        <tr>
+                        <td style="font-weight: bold;font-size: 10px">1. The marks as entered in the University Marks Register shall be final in case of any discrepancy, between the marks sheet issued and the
+University Marks Register</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;font-size: 10px">
+                            2. Abbreviations:A=Absent, Th=Theory,Max=Maximum , IA=Internal Assessment,Pr=Practical,Obt=Obtain Marks,Sem=Semester
+
+                        </td>
+                    </tr>
+                    </table>
+                    <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 2px;margin-bottom: 3px">
+                    <p style="font-weight: bold;font-size: 14px;margin-left: 3%">SARFARAZGANJ, HARDOI ROAD, LUCKNOW- 226003(U.P.) Website : <span style="font-size: 12px">www.erauniversity.in</span></p>    	
+			    
+    		
+    	</div>
+		
+    	
+ <script type="text/javascript">
+       	
+       	shortcut.add("ctrl+p", function() {
+
+       		var printContents = document.getElementById("printMe").innerHTML;
+			var originalContents = document.body.innerHTML;
+			document.body.innerHTML = printContents;
+			window.print();
+			document.body.innerHTML = originalContents;
+
+       		 });
+       </script>
+
+    </body> 
+</html>

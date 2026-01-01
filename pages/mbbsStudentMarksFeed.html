@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>MBBS STUDENT MARKS FEED</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    MBBS STUDENT MARKS FEED
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>Select Session</strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild"><option value="">Session*</option></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Select Course</strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()"><option value="">Course*</option></select>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Select Exam Type</strong>
+                            <select id="ddlExamType" class="col-md-12 inputFeild"><option value="">Exam Type*</option></select>
+                        </div>
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Select Semester</strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getExamLists()"><option value="">Semester*</option></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>From Date</strong>
+                            <input type="date" class="col-md-12 inputFeild" id="txtFromDate" onchange="getExamLists();" />
+                        </div>
+                        <div class="col-md-3">
+                            <strong>To Date</strong>
+                            <input type="date" class="col-md-12 inputFeild" id="txtToDate" onchange="getExamLists();" />
+
+                        </div>
+                        <div id="divProfessional">
+                            <div class="col-md-3">
+                                <strong>Select Exam</strong>
+                                <select id="ddlExam" class="col-md-12 inputFeild"><option value="">Exam*</option></select>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="btnss btn2">
+                        <div class="searchbtn1" id="btnSearch" onclick="getStudentMarksReport()"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+            </div>
+
+
+        </form>
+        <div id="studentMarksUpdate" style="display:none;">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl" style="max-height: 37vh;">
+                        <table id="dtStudentMarksUpdate" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td style="text-align:left;font-size:12px" class="td_sno">SNO.</td>
+                                    <td style="text-align:left;font-size:12px" id="name" class="td_name">STUDENT NAME</td>
+                                    <td style="text-align:left;font-size:12px" id="enroll" class="td_enroll">ENROLLMENT NO</td>
+                                    <td style="text-align:left;font-size:12px" id="roll" class="td_roll">ROLL NO</td>
+                                    <td style="text-align:left;font-size:12px;" id="barcodeHeading" class="td_barcode"></td>
+                                    <td style="text-align:left;font-size:12px" class="td_marks">MARKS</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class=" btnss" style="justify-content:center;">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="updateStudentMarks()" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/mbbsStudentMarksFeed.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+    <script>
+        $("input[type='radio']").click(function () {
+            var radio = $("input[name=ddlBarCode]:checked").val();
+            //alert(radio);
+            if (radio == "0") {
+
+                $('.td_barcode').hide();
+            }
+            if (radio == "1") {
+
+                $('.td_barcode').show();
+            }
+        });
+    </script>
+
+</body>
+</html>

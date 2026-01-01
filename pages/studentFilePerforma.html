@@ -1,0 +1,425 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Student File Performa</title>
+    <meta charset="utf-8">
+    <!--<meta name="viewport" content="width=device-width, initial-scale=1">-->
+    <meta name="chrome-print-page-count" content="true">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <link href="../stylesheet/studentFilePerforma.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <main id="page-content-wrapper_" role="main">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    <h1 style="float:left">STUDENT FILE PERFORMA</h1>
+                    <button style="float: right; margin-bottom: 10px;" onclick="printDiv('printMe')" class="btnadd1"> Print</button>
+                </div>
+                <!--<div class="col-md-4 col-sm-6 title mainh"><button style="float: right;margin-right:6%;" onclick="printDiv('printMe')" class="btnadd1"> Print</button></div>-->
+            </div>
+            <div class="row">
+                <div class="col-md-12" id='printMe'>
+                    <div class="fieldsec" >
+                        <!--===== Personal Details =====-->
+                        <h3>STUDENT FILE PERFORMA</h3>
+                        <!--..... Enrollment No. and Student Photo .....-->
+                        <div class="marginTop2Rem marginBottom6Rem">
+                            <div style="float:left;">
+                                <strong>Enrollment:</strong>
+                                <strong id="enrollmentNo" class="underLine"></strong>
+                            </div>
+                            <div style="float:right;">
+                                <strong>Passport Size Photograph: (Affix here)</strong>
+                            </div>
+                        </div>
+                        <div class="affixpicc marginTop2Rem" id="viewfilePhoto"></div>
+                        <!--..... For Basic Details .....-->
+                        <h4 class="topheading">PERSONAL DETAILS</h4>
+                        <table id="personalDetails marginTop1Rem" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="thead">Field</td>
+                                    <td class="tbody" id="">Details</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="thead">Student's Full Name</td>
+                                    <td class="tbody" id="studentName"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Date of Birth (DOB)</td>
+                                    <td class="tbody" id="dob"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Gender</td>
+                                    <td class="tbody" id="gender"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Nationality</td>
+                                    <td class="tbody" id="nationality"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Religion</td>
+                                    <td class="tbody" id="religion"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Blood Group</td>
+                                    <td class="tbody" id="bloodGroup"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Aadhaar No. / National ID</td>
+                                    <td class="tbody" id="aadharNo"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Father's Name</td>
+                                    <td class="tbody" id="fatherName"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Mother's Name</td>
+                                    <td class="tbody" id="motherName"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Guardian's Name (if applicable)</td>
+                                    <td class="tbody" id="guardianName"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Relationship with Guardian</td>
+                                    <td class="tbody" id="relation"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Student Contact Number</td>
+                                    <td class="tbody" id="mobileNo"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Student Email ID</td>
+                                    <td class="tbody" id="emailId"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Parent/Guardian Mobile 1</td>
+                                    <td class="tbody" id="guardianMobileNo1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Parent/Guardian Email ID 1</td>
+                                    <td class="tbody" id="guardianEmail1"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Parent/Guardian Mobile 2</td>
+                                    <td class="tbody" id="guardianMobileNo2"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Parent/Guardian Email ID 2</td>
+                                    <td class="tbody" id="guardianEmail2"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!-- Permanent Address -->
+                        <p class="section-title" style="margin-top:8px; margin-bottom:3px;">Permanent Address</p>
+                        <ul class="address-list">
+                            <li>House No./Street :<span class="underLine" id="per_houseNo" style="min-width: 400px;"></span></li>
+                            <li>Village/Town/City :<span class="underLine" id="per_city" style="min-width: 400px;"></span></li>
+                            <li>District : <span class="underLine" id="per_district" style="min-width: 461px;"></span></li>
+                            <li>State : <span class="underLine" id="per_state" style="min-width: 471px;"></span></li>
+                            <li>PIN Code :<span class="underLine" id="per_pinCode" style="min-width: 448px;"></span></li>
+                        </ul>
+                        <!-- Correspondence Address -->
+                        <p class="section-title" style="margin-top:8px; margin-bottom:3px;">Correspondence Address (if different)</p>
+                        <ul class="address-list">
+                            <li>House No./Street :<span class="underLine" id="cor_houseNo" style="min-width: 400px;"></span></li>
+                            <li>Village/Town/City :<span class="underLine" id="cor_city" style="min-width: 400px;"></span></li>
+                            <li>District : <span class="underLine" id="cor_district" style="min-width: 468px;"></span></li>
+                            <li>State : <span class="underLine" id="cor_state" style="min-width: 481px;"></span></li>
+                            <li>PIN Code :<span class="underLine" id="cor_pinCode" style="min-width: 461px;"></span></li>
+                        </ul>
+
+
+                        <!--===== Academic and Progress Details =====-->
+                        <h4 class="topheading">ACADEMIC DETAILS</h4>
+                        <p class="section-title">Admission Information</p>
+                        <!--..... Admission Information .....-->
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="thead">Field</td>
+                                    <td class="tbody" id="">Details</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="thead">Admission Year</td>
+                                    <td class="tbody" id="admissionYear"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Admission Mode</td>
+                                    <td class="tbody" id="admissionMode"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Entrance Exam Roll No.</td>
+                                    <td class="tbody" id="enterenceRollNO"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Rank / Score</td>
+                                    <td class="tbody" id="rank_score"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Course/Program Enrolled</td>
+                                    <td class="tbody" id="course"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Branch/Specialization</td>
+                                    <td class="tbody" id="branch"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Enrollment / Registration No.</td>
+                                    <td class="tbody" id="enrollment_registrationNo"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Student ID No.</td>
+                                    <td class="tbody" id="studentId"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!--..... Previous Academic Qualifications .....-->
+                        <p class="section-title">Previous Academic Qualifications</p>
+                        <table id="previousAcadamicQualification" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="qulification bold">Qualification</td>
+                                    <td class="board_university bold">Board/University</td>
+                                    <td class="passing_Year bold">Year of Passing</td>
+                                    <td class="percentage bold">Percentage/CGPA</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <!--..... Academic Progress .....-->
+                        <p class="section-title">Academic Progress (Year/Semester-wise)</p>
+                        <table id="academicProgress" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="acadamicYear bold">Academic Year / Semester</td>
+                                    <td class="acadamicPercentage bold">GPA / Percentage</td>
+                                    <td class="remark bold">Remarks</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+
+                        <!--===== Fee and Scholarship Details =====-->
+                        <h4 class="topheading">ADMINISTRATIVE & FINANCIAL DETAILS</h4>
+                        <!--..... Semester Wise Fee Details .....-->
+                        <p class="section-title">Fee Payment Records</p>
+                        <div id="feePaymentContainer"></div>
+                        <!--..... Scholarship Fee Details  .....-->
+                        <p class="section-title">Scholarship / Financial Aid</p>
+                        <table id="scholarshipFeeDetails" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="bold typeOfScholarship">Field</td>
+                                    <td class="bold feedetails" id="">Details</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <!--..... Attendance Record  .....-->
+                        <p class="section-title">Attendance Record</p>
+                        <table id="atthendanceRecord" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="bold acdemicYear">Academic Year</td>
+                                    <td class="bold attendancePercentage">Percentage</td>
+                                    <td class="bold attendanceRemark">Remarks</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        <!--..... Disciplinary Record  .....-->
+                        <p class="section-title">Disciplinary Record (if any)</p>
+                        <table id="disciplinaryRecord" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="disciplinaryDate bold">Date</td>
+                                    <td class="disciplinaryIncident bold">Nature of Incident</td>
+                                    <td class="disciplinaryAction bold">Action Taken</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+
+                        <!--===== Health and Emergency Information =====-->
+                        <h4 class="topheading">HEALTH & EMERGENCY INFORMATION</h4>
+                        <!--..... Medical Details .....-->
+                        <p class="section-title">Medical Details</p>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="thead">Field</td>
+                                    <td class="tbody">Details</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="thead">Known Medical Conditions / Allergies</td>
+                                    <td class="tbody" id="medicalConditions"></td>
+                                </tr>
+                                <tr>
+                                    <td class="thead">Medications (if any)</td>
+                                    <td class="tbody" id="medications"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!--..... Emergency Contact Details .....-->
+                        <p class="section-title">Emergency Contact Details</p>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="thead">Contact Person</td>
+                                    <td class="tbody" id="">Relationship with student</td>
+                                    <td class="tbody" id="">Contact Number</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td id="emergencyName"></td>
+                                    <td id="emergencyrelation"></td>
+                                    <td id="emergencyNumber"></td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+
+                        <!--===== Document Issued =====-->
+                        <h4 class="topheading">DOCUMENT ISSUED</h4>
+                        <table id="documentIssued" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="bold documentAcademicYear">Academic Year / Term</td>
+                                    <td class="bold documentNumber">Letter/ Certificate Number</td>
+                                    <td class="bold documentDate">Signature/ Date</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+
+                        <!--===== Remark and Notes =====-->
+                        <h4 class="topheading">REMARKS / NOTES</h4>
+                        <p class="remark_Notes">_______________________________________________________________________________________________________________________________________________________________________________________________________________</p>
+                        <p class="remark_Notes">_______________________________________________________________________________________________________________________________________________________________________________________________________________</p>
+                        <p class="remark_Notes">_______________________________________________________________________________________________________________________________________________________________________________________________________________</p>
+                        <p class="remark_Notes">_______________________________________________________________________________________________________________________________________________________________________________________________________________</p>
+                        <p class="remark_Notes">_______________________________________________________________________________________________________________________________________________________________________________________________________________</p>
+                        <p class="remark_Notes">_______________________________________________________________________________________________________________________________________________________________________________________________________________</p>
+                        <div class="print-page-number"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/studentFilePerforma.js"></script>
+    <script type="text/javascript">
+        function printDiv(divName) {
+            const originalContent = document.getElementById(divName).innerHTML;
+
+            const printWindow = window.open('', '', 'height=800,width=900');
+            printWindow.document.write('<html><head><title>Print Student File Performa</title>');
+
+            // External stylesheets
+            printWindow.document.write('<link href="../assets/css/bootstrap.min.css" rel="stylesheet" />');
+            printWindow.document.write('<link href="../stylesheet/studentFilePerforma.css" rel="stylesheet" />');
+
+            // Page number styles
+            printWindow.document.write(`
+        <style>
+            @page {
+                @bottom-right {
+                    content: "Page " counter(page) " of " counter(pages);
+                    font-size: 12px;
+                    color: black;
+                }
+            }
+
+            body {
+                counter-reset: page;
+                font-family: Arial, sans-serif;
+            }
+
+            @media print {
+                thead {
+                    display: table-row-group !important;
+                }
+            }
+
+            table, table td {
+                border: 1px solid black;
+                border-collapse: collapse;
+                font-size: 20px;
+            }
+
+            table td {
+                padding: 4px;
+            }
+
+            ul.address-list {
+                font-size: 20px;
+            }
+
+            .fieldsec strong {
+                font-size: 20px !important;
+            }
+
+            h3 {
+                font-size: 22px;
+            }
+
+            h4 {
+                font-size: 20px;
+            }
+
+            .section-title {
+                font-size: 20px;
+            }
+
+            thead tr td {
+                font-weight: bold;
+            }
+        </style>
+    `);
+
+            printWindow.document.write('</head><body>');
+            printWindow.document.write(`<div id="print-pages">${originalContent}</div>`);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+
+            printWindow.onload = function () {
+                printWindow.focus();
+                printWindow.print();
+
+                // Fallback to close window after 2 seconds
+                setTimeout(() => {
+                    printWindow.close();
+                }, 5000);
+            };
+        }
+    </script>
+</body>
+</html>
+
+
+

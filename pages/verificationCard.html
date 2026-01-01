@@ -1,0 +1,200 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Verification Card</title>
+    <link href='http://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet'  type='text/css'>
+<style type="text/css">
+     body {
+	font-family: 'PT Sans', sans-serif;
+       }
+    table.cards.veriCard {
+        border: 1px solid #9bb5e7;
+        background: #dfeaff8a;
+    }
+
+
+    table { page-break-inside:auto }
+    tr    { page-break-inside:avoid; page-break-after:auto }
+	/*@media screen{thead{display:none;}}*/
+    @media print {
+         .header {
+    display: block !important;
+  }
+        
+        thead img {
+            display: table-header-group;
+            margin-bottom: 2px;
+        }
+      
+
+        .table2 tr {
+            border-bottom: 1px solid green;
+        }
+
+        .table2 td {
+            height: 25px;
+            font-size: 11px;
+            vertical-align: middle;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 100%;
+        }
+
+       td {
+            padding: 2px;
+            padding-top: 5px;           
+        }
+    }
+    .td_subject > tr:last-of-type {
+            border-bottom: hsl(94, 20%, 93%);
+           
+        }
+   .header {
+    display: block ;
+  }
+   
+
+</style>
+</head>
+   
+
+    <script src="../javascript/script.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+   
+   <script>
+       var url_string = window.location.href;
+       var url = new URL(url_string);
+       var stuId = url.searchParams.get("data");
+       var objStu = {
+           userId: JSON.parse(localStorage.getItem('userDetails')).userId,
+           id: stuId
+       }
+      // alert(stuId);
+
+       $.ajax({
+           url: baseURL + "ExaminationForms/GetVerificationCard",
+           method: "POST",
+           data: (stuId),
+           contentType: "application/json; charset=utf-8",
+           headers: {
+               accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+           },
+           success: function (data, headers) {
+              console.log(data);
+
+               // alert(this.id);
+
+               if (data.statusCode == 1) {
+                   
+                   $("#cards tbody tr").remove();
+                   var row = $("#cards thead #clonedrow").clone();
+                   var cnt = 1;
+                  
+                   $.each(data.responseValue, function (i) {                       
+                                                                 
+                    
+                       $('.courseName').html((this.courseName).toUpperCase() + ' (' + this.semester + ') ');
+                       $('.examType').html((this.examType).toUpperCase());
+                       $('.ExamMonth').html(this.examMonth);
+                       $('.td_sr', row).html(cnt++);
+                       $('.td_roll', row).text(this.rollNumber);
+                       $('.td_name', row).text(this.studentName); //.css("text-align", "left");
+                       $('.td_photo', row).html('<img src="' + this.photo + '" alt="NA" target="_blank" height="55" width="60"><br/><img src="' + this.signature + '" alt="NA" target="_blank" height="25" width="65">');
+                       $('#logo').html('<img src="../images/eraLogo.png" height="52" style="margin:4px; border-radius:3px;float: left;"/>');
+                       abc = []; abc1 = []; abc2 = []; abc3 = [];
+                       $.each(this.tblSubject, function (k) {
+                          
+                           //alert(data.responseValue[i].tblSubject[k].subjectName);
+                           abc += ('<tr class="lastrow" style="height: 30px;border: none;border-bottom: 1px solid #9bb5e7;" ><td style="width:1%;text-align:left">' + data.responseValue[i].tblSubject[k].subjectName + '</td></tr>');
+                           abc1 += ('<tr style="height: 30px;border: none;border-bottom: 1px solid #9bb5e7;" ><td style="width:1%;color:red;font-weight: bold;">' + data.responseValue[i].tblSubject[k].detained + '</td></tr>');
+                           abc2 += ('<tr style="height: 30px;border: none;border-bottom: 1px solid #9bb5e7;" ><td style="width:1%"></td></tr>');
+                           abc3 += ('<tr style="height: 30px;border: none;border-bottom: 1px solid #9bb5e7;" ><td style="width:1%"></td></tr>');
+                           
+                          
+                       });
+                       $('.sublectlast tr:last').css("border-bottom", "none");
+                       $('.datelast tr:last').css("border-bottom", "none");
+                       $('.candidatelast tr:last').css("border-bottom", "none");
+                       $('.invigilast tr:last').css("border-bottom", "none");
+                      // alert(abc);
+                       $('.td_subject', row).html(abc);
+                       $('.td_candidate', row).html(abc1);
+                       $('.td_invigilator', row).html(abc2);
+                       $('.td_date', row).html(abc3);                      
+                      
+
+                       $("#cards tbody").append(row);
+                       row = $("#cards thead #clonedrow:last").clone();
+
+                   });
+                   setTimeout(
+                    function () {
+                        window.print();
+                    },
+                    8000);
+
+               }
+               else {
+                   $("#cards tbody tr").remove();
+                   $('#studentMarksReport').hide();
+               }
+
+
+
+           }, complete: function () {
+
+           }, error: function (error) {
+               alert(error.responseJSON);
+           }, failure: function (data) {
+               console.log(data);
+           }
+       });
+   </script>
+    
+
+   <body>
+
+
+
+
+<table id="cards" class="cards veriCard" style="width:100%;  border-collapse:collapse; " border="1">
+    
+<thead>
+    <tr style="text-align:center">
+   
+        <td colspan="8" style="font-size:14px;width:4%;">
+            <div id="logo" style="float:left; width:18%;"></div><span style="font-size:1.5em; font-weight:bold;">JAMIA HAMDARD Hamdard Nagar,New Delhi-110062
+</span>
+            <br /><span style="font-size:1.1em; font-weight:bold; ">VERIFICATION CARD</span> <br />
+            <span class="courseName" style="font-size:14px; "></span>&nbsp;- <span class="examType" style="font-size:14px; "></span> &nbsp;- <span class="ExamMonth" style="font-size:14px; "></span>
+        </td>    
+    </tr>
+
+<tr id="clonedrow" >
+<td class="td_sr" style="font-size:14px;width:1%;text-align: center;"><strong>SNO.</strong></td>
+<td class="td_roll" style="font-size:14px;width:6%;text-align: center;"><strong>ROLL NO.</strong></td>
+<td class="td_name" style="font-size:14px;width:11%;text-align: center;"><strong>CANDIDATE NAME</strong></td>
+<td class="td_photo" style="font-size:14px;width:9%;text-align: center;"><strong>PHOTO</strong></td>
+<td  class="td_subject sublectlast" style="font-size:13px;width:35%;text-align: center;"><strong>SUBJECT</strong></td>
+    <td class="td_date datelast" style="font-size:14px;width:13%;text-align: center;"><strong>DATE</strong></td>
+    <td class="td_candidate candidatelast" style="font-size:14px;width:13%;text-align: center;"><strong>CANDIDATE SIGN</strong></td>
+    <td class="td_invigilator invigilast" style="font-size:14px;width:13%;text-align: center;"><strong>INVIGILATOR SIGN</strong></td>
+
+    
+</tr>
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+    
+    <!--End of table -->
+
+
+</body>
+   
+    
+</html>

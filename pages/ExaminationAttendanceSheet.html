@@ -1,0 +1,536 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Examination Attendence Sheet</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="//rawgit.com/botmonster/jquery-bootpag/master/lib/jquery.bootpag.min.js"></script>
+    <style>
+        .table-row-height {
+            height: 30px;
+        }
+
+        img, select, tr {
+            cursor: pointer;
+        }
+
+        .flx-boxes {
+            display: flex;
+            border: 2px;
+        }
+
+        .flex-fill1 {
+            border: 1px solid black;
+            height: 20px;
+            width: 20px;
+            justify-content: center;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 55%;
+            margin-top: 5%;
+        }
+
+        .column {
+            float: left;
+            width: 50%;
+            padding: 5px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        .tabl-pdn td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .tabl-pdn th {
+            padding: 8px;
+            text-align: left;
+            text-decoration: solid;
+        }
+
+        .lblText {
+            font-family: sans-serif !important;
+            font-size: 12px !important;
+            font-weight: bold !important;
+            float: left;
+        }
+
+        #lblDiv {
+            line-height: 1px !important;
+            margin-top: -10px
+        }
+
+        .pagination {
+            margin-top: 3px;
+            margin-bottom: -20px;
+            margin-right: 10px;
+            margin-left: 30px;
+        }
+
+        .table, thead, tr, th {
+            font-size: 10px;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+        }
+    </style>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                width: 210mm;
+                height: 297mm;
+            }
+
+            .flex-fill1 {
+                border: 1px solid black;
+                height: 15px;
+                width: 20px;
+                justify-content: center;
+            }
+
+            #a4-paper {
+                width: 100%;
+                height: 100%;
+                background-color: white;
+            }
+        }
+
+        .div-content {
+            width: 210mm;
+            height: 297mm;
+            /*background-color: grey;*/
+            border: 1px solid;
+        }
+
+        .titleheading {
+            font-family: Verdana;
+            font-size: 1.6rem;
+            margin-top: 1rem;
+            font-weight: 600 !important;
+        }
+
+        table.vivatop tr td {
+            border: 1px solid white;
+            font-size: 14px !important;
+        }
+
+        span#bdrbtm {
+            border-bottom: 1px dashed;
+            display: inline-block;
+            font-size: 1.4rem !important;
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        td.td_rollNumber {
+            padding: 5px;
+        }
+
+        td.td_enrollmentNo {
+            padding: 5px;
+        }
+
+        td.td_name {
+            padding: 5px;
+        }
+
+        table tbody td {
+            font-size: 1.4rem !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                    <div class="col-md-12 title mainh">
+                        Examination Attendance Sheet
+                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>College <span style="color:red">*</span> </strong>
+                            <select id="ddlCollege" class="col-md-12 inputFeild" required="required" onchange="getCourseList1()"></select>
+                        </div>
+
+                        <div id="divBatch">
+                            <div class="col-md-3">
+                                <strong>Batch <span style="color:red">*</span> </strong>
+                                <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">Batch*</option></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Session <span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild" onchange="getSubjectList();"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse1" title="Course" class="col-md-12 inputFeild" required="required" onchange="getSemList();"><option value="">Course</option></select>
+                        </div>
+
+
+ 
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList();"><option value="">Semester</option></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Subject<span style="color:red">*</span></strong>
+                            <select id="ddlsubject" title="subject" class="col-md-12 inputFeild" required><option value="">Subject</option></select>
+                        </div>
+  
+                        <div class="col-md-3">
+                            <strong>Subject Sub Type<span style="color:red">*</span></strong>
+                            <select id="subjectSubType" class="col-md-12 inputFeild">
+                            </select>
+                        </div>
+ 
+                        <div class="col-md-3">
+                            <strong>Exam Type</strong>
+                            <select id="ddlExamType" class="col-md-12 inputFeild"></select>
+                        </div>
+
+
+                    </div>
+
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="searchbtn1" onclick="getAllSubjectMarks()" id="btnsearch"><i class="fa fa-search"></i>Search</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+
+                </div>
+                
+            </div>
+        </form>
+
+
+        <div id="showdata" style="display:none">
+            <div class="just">
+                <div id="displayrow">
+                    Displaying Rows : &nbsp;&nbsp;
+                    <select onchange="getAllSubjectMarks();" id="numofrows">
+                        <option value="20">20</option>
+                        <option value="50">50</option>
+                        <option value="75">75</option>
+                        <option value="100">100</option>
+                    </select>
+                </div>
+                <div class=""> <button class="btn btn-primary disallowbtn" onclick="printDiv('printMe')"> Print <i class="fa fa-print"></i></button></div>
+            </div>
+          
+            <div class="row">
+                    <div class="col-md-12">
+                        <div id="a4-paper" class="div-content" style="margin: auto;">
+                            <div class="row" id='printMe'>
+                                <div class="col-md-12">
+                                    <div class="col-md-12">
+                                        <div class="titleheading">
+                                            <center>
+                                                ERA UNIVERSITY,Lucknow
+                                                <p>
+                                                    EXAMINATION ATTENDANCE SHEET (Internal Assesment/ End Semester Examination)*<br />
+                                                    <span>(</span><span id="exampaperType"></span><span>)</span>* <br />
+                                                </p>
+                                            </center>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12" id="detail1">
+                                            <table class="vivatop" style="margin-left: 25px;">
+                                                <tr>
+                                                    <!--Exam Day and Date-->
+                                                    <td>
+                                                        Examination Day & Date:<span id="bdrbtm" class="spnExamDate" style="width:110px;">
+                                                        </span>
+                                                    </td>
+                                                    <td>Time :<span id="bdrbtm" style="width:50px;"></span></td>
+                                                    <td>To:<span id="bdrbtm" style="width:50px;"></span></td>
+                                                    <!--ESE code-->
+                                                    <td>
+                                                        <span style=" font-size: 1.4rem !important;font-weight: 500 !important;">ESE Paper Code :</span>
+                                                    </td>
+                                                    <td>
+                                                        <span>
+                                                            <span class="flx-boxes abc ">
+                                                                <span class="flex-fill1 "></span>
+                                                                <span class="flex-fill1 "></span>
+                                                                <span class="flex-fill1 "></span>
+                                                                <span class="flex-fill1 "></span>
+                                                                <span class="flex-fill1 "></span>
+                                                                <span class="flex-fill1 "></span>
+                                                                <span class="flex-fill1 "></span>
+                                                                <span class="flex-fill1 "></span>
+                                                            </span>
+                                                        </span>
+
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <!--College-->
+                                                    <td colspan="2">
+                                                        Faculty Of:<span id="bdrbtm" class="spncollege" style="width:290px;"></span>
+                                                    </td>
+                                                    <!--Course-->
+                                                    <td colspan="3">
+                                                        Course:<span id="bdrbtm" class="spnCoursId" style="width:300px;"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <!--Subject-->
+                                                    <td colspan="2">
+                                                        Year/Semester:<span id="bdrbtm" class="spnSemId" style="width:265px;">
+                                                        </span>
+                                                    </td>
+                                                    <td colspan="3">
+                                                        Subject<span id="bdrbtm" class="spnSubId" style="width:310px;"></span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <!--Subject Code-->
+                                                    <td colspan="2">
+                                                        Subject Code:<span id="bdrbtm" style="width:270px;"></span>
+                                                    </td>
+                                                    <td colspan="3">Paper no:<span id="bdrbtm" style="width:125px;"></span>Venue:<span id="bdrbtm" style="width:125px;"></span></td>
+                                                </tr>
+                                                <!--Tittleof the paper -->
+                                                <tr>
+                                                    <td colspan="5">Tittle Of Paper:<span id="bdrbtm" style="width:450px;"></span>Room No:<span id="bdrbtm" style="width:100px;"></span></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <!--Table Bind Here-->
+                                    <div id="studentMarksUpdate">
+                                        <div class="row">
+                                            <!--Table1-->
+                                            <div class="col-md-12" style="margin-top:1rem;margin-bottom:2rem">
+                                                <div class="col-md-12">
+                                                    <table id="subjectUpdate" style="width:100%;">
+                                                        <thead>
+                                                            <tr class="table-row-height">
+                                                                <td class="td_Srno">S.No</td>
+                                                                <td class="td_rollNumber">Roll No</td>
+                                                                <td class="td_enrollmentNo">Enrollment No</td>
+                                                                <td class="td_name" style="white-space: nowrap;">Candidate's Full Name</td>
+                                                                <td class="td_answer">Answer Book Serial No</td>
+                                                                <td class="td_noab">No. of "B"<br />'A/B used</td>
+                                                                <td class="td_candsing">Candidate's Signature</td>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody style="font-size:8px!important"></tbody>
+                                                    </table>
+                                                    <div id="loader" style="display:none" class="loader"></div>
+                                                </div>
+                                                <div id="pagination" class="pagination"></div>
+                                                <div id="content"></div>
+                                            </div>
+                                            <!--Table 2-->
+                                            <div class="col-md-12">
+                                                <div class="col-md-12">
+                                                    <div class="columna">
+                                                        <div class="tabl-pdn">
+                                                            <div class="table-responsive">
+                                                                <table style="width:100%">
+                                                                    <thead>
+                                                                        <tr>
+                                                                            <th>Number of Candidates</th>
+                                                                            <th>Enrolled</th>
+                                                                            <th>Present</th>
+                                                                            <th>Absent</th>
+                                                                            <th>Detained</th>
+                                                                            <th>Reported For UFM</th>
+                                                                            <th>Remarks</th>
+                                                                        </tr>
+                                                                    </thead>
+                                                                    <tbody>
+                                                                        <tr>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                            <td></td>
+                                                                        </tr>
+                                                                    </tbody>
+                                                                </table>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <!--Note-->
+                                            <div class="col-md-12" style="margin-bottom:-10px">
+                                                <p style="font-size:11px; margin-left:5px; font-weight: bold;padding-left: 22px;">
+                                                    NOTE : (1) Invigilators must write "Absent/Detained/UFM" in the "Candidate's Signature" cell of the candidate of these catagories and encircle their Roll.No preferbly in Red Ink. <b>(2)  Strike off Which is not applicable</b>
+                                                </p>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="column">
+                                                    <div class="tabl-pdn">
+                                                        <div class="table-responsive">
+                                                            <table style="width:100%">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Invigilator's Name</th>
+                                                                        <th>Signature & Date</th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <td></td>
+                                                                        <td></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td></td>
+                                                                        <td></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td></td>
+                                                                        <td></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td></td>
+                                                                        <td></td>
+
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <td></td>
+                                                                        <td></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="column">
+                                                    <div class="tabl-pdn">
+                                                        <div class="table-responsive">
+                                                            <table style="width:100%">
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th>Deputy Superintendernt's Name</th>
+                                                                        <th>Signature & Date</th>
+                                                                    </tr>
+                                                                </thead>
+                                                                <tr>
+                                                                    <td></td>
+                                                                    <td></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <th colspan="2" style="border-right:1px solid white;border-left: 1px solid white;padding:5px;">Superintendent/Head/Principal/Dean: </th>
+                                                                </tr>
+                                                                <thead>
+                                                                    <tr>
+                                                                        <th style="padding-left:6px;">Name</th>
+                                                                        <th style="padding-left:6px;">Signature & Date</th>
+
+                                                                    </tr>
+                                                                </thead>
+                                                                <tr>
+                                                                    <td></td>
+                                                                    <td></td>
+
+                                                                </tr>
+                                                                <!--</tbody>-->
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div class="col-md-6">
+                                                    <label style="font-family:Verdana;font-weight: bold;float:left;margin-top:1rem ; position:relative;">Total Number Of Pages:..........</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label style="font-family:Verdana;font-weight: bold;float:right;margin-top:1rem;position:relative;">Page No:<span id="pageFooter">...........</span></label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+            </div>
+        </div>
+   
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/ExaminationAttendenceSheet.js"></script>
+    <script type="text/javascript">
+        function printDiv(divName) {
+            /*$('#displayrow').hide();*/
+            $('#pagination').hide();
+            var printContents = document.getElementById(divName).innerHTML;
+            //alert(printContents);
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+           /* $('#displayrow').show();*/
+            $('#pagination').show();
+        }
+    </script>
+
+</body>
+</html>

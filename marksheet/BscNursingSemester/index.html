@@ -1,0 +1,357 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title></title>
+    <title>Marksheet BSC Nursing Semester</title>
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+   
+    <script src="js/bootstrap.min.js"></script>
+    <script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+    <script src="js/BscNursingSem.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    
+    <script>
+        $(document).ready(function () {
+            getStudentMarksDetails();
+        });
+    </script>
+    <style>
+        div.loading {
+            background-color: #f0f0f0;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .loading-area {
+            /* display: grid;
+            place-items: center;*/
+            /*display: flex;
+            justify-content: center;
+            align-items: center;*/
+            /*height: 100vh;*/
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .loader div {
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: animate 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin: .5rem;
+
+        }
+
+            .loader div:nth-child(0) {
+                animation-delay: 0s;
+            }
+
+            .loader div:nth-child(1) {
+                animation-delay: 0.2s;
+            }
+
+            .loader div:nth-child(2) {
+                animation-delay: 0.4s;
+            }
+
+            .loader div:nth-child(3) {
+                animation-delay: 0.6s;
+            }
+
+            .loader div:nth-child(4) {
+                animation-delay: 0.8s;
+            }
+
+            .loader div:nth-child(5) {
+                animation-delay: 1s;
+            }
+
+            .loader div:nth-child(6) {
+                animation-delay: 1.2s;
+            }
+
+            .loader div:nth-child(7) {
+                animation-delay: 1.4s;
+            }
+
+        @keyframes animate {
+            0%, 100% {
+                transform: scale(0.2);
+                background-color: #BD0036;
+            }
+
+            40% {
+                transform: scale(1);
+                background-color: #F25330;
+            }
+
+            50% {
+                transform: scale(1);
+                background-color: #F2B900;
+            }
+        }
+        #dtStudentMarksUpdate>tbody > tr > td {
+            padding: 3px !important;
+        }
+        #dtStudentMarksUpdate > thead > tr > td {
+            padding: 2px !important;
+        }
+    </style>
+</head>
+<body class="bg">
+    <button style="float: right;margin-top:5%;margin-right:6%;" onclick="finalConfirm()">Confirm Marksheet</button>
+    <button style="float: right;margin-top:5%;margin-right:1%;" onclick="printDiv('printMe')"><img src="../../images/print.png" alt="Print"> </button>
+    <div class="loading-area" id="loader" style="display:none">
+        <div class="loader">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    <div id='printMe' class="a4">
+        <h4 style="text-align: center;font-weight: bold;margin-top: 1%" id="college"></h4>
+        <h4 style="text-align: center;font-weight: bold;font-size: 16px;">Statement of Marks</h4>
+        <p style="text-align: center;font-weight:bold;font-size: 15px;"><span id="course"></span>  <span id="sem1"></span>  Examination <span id="batch"></span> </p>
+        <br />
+        <!--For Loader-->
+        <!--PERSONAL INFORMATION TABLE BIND HERE (START)-->
+        <table style="margin-left: 2%; width: 98% " class="personal_info">
+            <tr>
+                <td style="width:160px;">NAME OF CANDIDATE</td>
+                <td>:</td>
+                <td><div id="name"></div></td>
+                <td style="width:160px;">ENROLLMENT No. </td>
+                <td>:</td>
+                <td><div id="enrollNo"></div></td>
+            </tr>
+            <tr>
+                <td>FATHER'S NAME</td>
+                <td>:</td>
+                <td><div id="fatherName"></div></td>
+                <td>ROLL No.</td>
+                <td>:</td>
+                <td><div id="rollNo"></div></td>
+            </tr>
+            <tr>
+                <td>MOTHER'S NAME</td>
+                <td>:</td>
+                <td><div id="mothername"></div></td>
+                <td>Month/Year Of the Examination.</td>
+                <td>:</td>
+                <td><div id="ExamMonth"></div></td>
+            </tr>
+        </table>
+        <!--PERSONAL INFORMATION TABLE (END)-->
+        <!--<div class="row10">-->
+        <!--FIRST SEMESTER TABLE START HERE-->
+        <!--<div class="col-xs-6 col-sm-6" style="padding:0px; ">-->
+        <table id="table" class="table1 mark_head" style="width: 100%;margin-top:2px; ">
+            <thead>
+                <tr>
+                    <td colspan="2" style="font-size: 14px;border-right:none;" width="20px">
+                        <span class="first_sem"></span>
+                    </td>
+                    <td rowspan="3" style="width: 5.33%">Credits</td>
+                    <td colspan="3" style="width:15%">IA</td>
+                    <td colspan="3" style="width:15%">ESE</td>
+                    <td rowspan="3" style="width: 8.33% ;white-space: pre-line;">Final Marks (%)</td>
+                    <td colspan="2" style="width:8.33%">Grade</td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="width:35%;"><!--<span class="first_sem"></span> <br />--> COURSES  </td>
+                    <td rowspan="2">Max</td>
+                    <td rowspan="2">Min</td>
+                    <td rowspan="2">Obt</td>
+                    <td rowspan="2">Max</td>
+                    <td rowspan="2">Min</td>
+                    <td rowspan="2">Obt</td>
+                    <td rowspan="2">Letter</td>
+                    <td rowspan="2">Point</td>
+                </tr>
+
+                <tr style="height: 30px;">
+                    <td style="width: 9.5%"> Code</td>
+                    <td style="width: 27.5%">Title<br></td>
+
+                </tr>
+            </thead>
+        </table>
+        <!--.......For College Exam(Start Here).........-->
+        <div id="clgExam" style="display:none">
+            <span style="font-weight: bold;display:none ">*<span class="spnCollegeExam" style="font-weight: bold; "></span>-College Exam</span>
+        </div>
+        <!--.......For College Exam(End Here).........-->
+        <!--</div>-->
+        <!--FIRST SEMESTER TABLE END HERE-->
+        <!--</div>-->
+        <!--SECOND SEMESTER TABLE START HERE-->
+        <!--<div class="col-xs-6 col-sm-6" style="padding:0px;  ">-->
+        <table id="table1" class="table2 mark_head" style="width: 100%;margin-top:15px;">
+            <thead>
+                <tr>
+                    <td colspan="2" style="font-size: 14px;border-right:none;" width="20px">
+                        <span class="second_sem"></span>
+                    </td>
+                    <td rowspan="3" style="width: 5.33%">Credits</td>
+                    <td colspan="3" style="width:15%">IA</td>
+                    <td colspan="3" style="width:15%">ESE</td>
+                    <td rowspan="3" style="width: 8.33% ;white-space: pre-line;">Final Marks (%)</td>
+                    <td colspan="2" style="width:8.33%">Grade</td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="width:35%;"><!--<span class="first_sem"></span> <br />--> COURSES  </td>
+                    <td rowspan="2">Max</td>
+                    <td rowspan="2">Min</td>
+                    <td rowspan="2">Obt</td>
+                    <td rowspan="2">Max</td>
+                    <td rowspan="2">Min</td>
+                    <td rowspan="2">Obt</td>
+                    <td rowspan="2">Letter</td>
+                    <td rowspan="2">Point</td>
+                </tr>
+
+                <tr style="height: 30px;">
+                    <td style="width: 9.5%"> Code</td>
+                    <td style="width: 27.5%">Title<br></td>
+
+                </tr>
+
+            </thead>
+        </table>
+        <!--.......For College Exam(Start Here).........-->
+        <div id="clgExam1" style="display:none">
+            <span style="font-weight: bold; display:none">*<span class="spnCollegeExam1" style="font-weight: bold;"></span>-College Exam</span>
+        </div>
+        <!--.......For College Exam(End Here).........-->
+        <!--</div>-->
+        <!--SECOND SEMESTER TABLE END HERE-->
+        <table id="dtStudentMarksUpdate" class="table" style="width:80%;margin: auto;margin-top:5px;font-weight: bold;">
+            <thead>
+                <tr style="font-size: 12px;" id="head">  </tr>
+
+            </thead>
+            <tbody>
+                <tr style="font-size: 12px;" id="heading">  </tr>
+                <tr style="font-size: 12px;" id="totalMarks"></tr>
+                <tr style="font-size: 12px;" id="tr_sgpa"></tr>
+                <tr style="font-size: 12px;" id="grandResult">  </tr>
+            </tbody>
+        </table>
+
+
+        <table style="margin-top: 40px;width: 90%;margin-left: 5%;font-family: verdana;font-size: 10px">
+            <tr>
+                <td style="width: 30%"><strong>Checked By</strong></td>
+                <td style="width: 30%"><strong>Officer I/c Results</strong></td>
+                <td style="width: 30%;padding-left: 10%;margin-top: -20px">
+                    <strong>Controller of Examinations</strong>
+                </td>
+            </tr>
+
+        </table>
+        <span style="font-size: 9px;margin-left: 3%;font-weight: bold">Dated - <span id="resultDate"></span></span>
+        <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 2px;margin-bottom: 1px">
+        <table style="margin-left: 3%">
+            <tr>
+                <td style="font-weight: bold;font-size: 10px"><u>NOTES :-</u>	1. In case of any discrepancy the marks as entered in the University Marks Register shall be final.</td>
+            </tr>
+            <tr>
+                <td style="font-weight: bold;font-size: 10px">
+                    2. Abbreviations:A=Absent,D=Detained,NA=Not Applicable,T=Theory,Max=Maximum Marks ,IA=Internal Assessment,P=Practical/Practicum,Obt=Marks Obtain,PCP=Promoted with Carry Paper,PWG=Paas with Grace<br />
+                    3. Minimum passing marks is 50% in theory & practical examination seperately in each subject.<br />
+                    <span id="yearFirst" style="display:none">4.Minimum passing marks is 40% in Communicative English & Elective  and Marks are not added for calculating SGPA. </span>
+                    <span id="yearSecond" style="display:none">4.#PROF-College exam,passing marks is 50%,#Elective 1-College exam,pass marks is 40% and both the marks are not added for calculating SGPA. </span>
+                    <span id="yearThird" style="display:none">4.#N-FORN320-College exam, and the marks are not added for calculating SGPA. </span>
+                </td>
+            </tr>
+        </table>
+        <hr style="border-top: 2px solid black;margin-right: 2%;margin-left: 2%;margin-top: 1px;margin-bottom: 0px">
+        <p style="font-weight: bold;font-size: 14px;margin-left: 3%">SARFARAZGANJ, HARDOI ROAD, LUCKNOW- 226003(U.P.) Webstie : <span style="font-size: 11px">www.erauniversity.in</span></p>
+    </div>
+
+</body>
+</html>
+<!--FOR PRINT BUTTON-->
+<script type="text/javascript">
+    function printDiv(divName) {
+       var printContents = document.getElementById(divName).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+</script>
+<script type="text/javascript">
+    shortcut.add("ctrl+p", function () {
+        var printContents = document.getElementById("printMe").innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        return false;
+        document.body.innerHTML = originalContents;
+    });
+</script>
+<script>
+
+    function confirmation(question) {
+        var defer = $.Deferred();
+        $('<div></div>')
+            .html(question)
+            .dialog({
+                autoOpen: true,
+                modal: true,
+                title: 'Confirmation',
+                dialogClass: "no-close",
+                buttons: {
+                    'Yes': function () {
+                        defer.resolve(true);
+                        $(this).dialog('close');
+                    },
+                    'No': function () {
+                        defer.resolve(false);
+                        $(this).dialog('close');
+                    }
+                },
+                open: function (event, ui) {
+                    $('.no-close .ui-dialog-titlebar-close')
+                        .css('display', 'none');
+                },
+                close: function () {
+                    $(this).dialog('destroy').remove();
+                }
+            });
+        return defer.promise();
+    }
+
+    //var question = "Before taking the final print, be sure that all data is correct; otherwise, we will not be responsible for any inconvenience.";
+
+    //confirmation(question).then(function (answer) {
+    //    if (answer) {
+    //        // Call the printDiv function when the user confirms
+    //        printDiv('printMe');
+    //    }
+    //});
+    function confirmPrint() {
+        var question = "Before taking the final print, be sure that all data is correct; otherwise, we will not be responsible for any inconvenience. Do you want to proceed?";
+           confirmation(question).then(function (answer) {
+               if (answer) {
+                   // Call the printDiv function when the user confirms
+                   printDiv('printMe');
+               }
+               else {
+
+               }
+         });
+    }
+</script>
+
+
+

@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT DETAILS</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <input type="hidden" id="hdnId" />
+    <div class="row">
+        <div class="col-md-12">
+            <div class="col-md-2"></div>
+            <div class="col-md-9 title">
+                Student Details
+                <div class="title-border"></div>
+            </div>
+        </div>
+    </div><!---End of row-->
+    <div class="row">        
+        <div class="col-md-12" style="margin-top: 1.5rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <div class="input-group">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                    <div class="input-group-btn">
+                        <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                    </div>
+                </div>
+                <div class="table-responsive" style="height: 40rem; margin-top:2px;">
+                    <table id="dtStudentInfoList" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="info">
+                                <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_enrollment" onclick="sortData(1)">Enrollment<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_session" onclick="sortData(2)">Session<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_course" onclick="sortData(4)">Course<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_semester" onclick="sortData(5)">Semester<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_professional" onclick="sortData(3)">Professional<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_admissionBy" onclick="sortData(6)">Admission By<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_name" onclick="sortData(7)">Name<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_studentCode" onclick="sortData(8)">Code<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_password" onclick="sortData(9)">Password<i class="fa fa-fw fa-sort"></i></td>
+                                <td class="td_action" style="width:16rem;">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    <!-- MODAL POPUP FOR STUDENT PERSONAL INFORMATION -->
+    <div id="modalStudentInfo" class="modal" style="max-width: 113rem; position: relative;  left:5rem;">
+        <p style="font-weight: bold; text-align: center; font-size: small;">Student Personal Details</p>
+        <div class="table-responsive">
+            <table id="dtStudentAllInfoList" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr class="info">
+                        <td class="td_Father">Father</td>
+                        <td class="td_Mother">Mother</td>
+                        <td class="td_Email">Email</td>
+                        <td class="td_Religion">Religion</td>
+                        <td class="td_Category">Category</td>
+                        <td class="td_Gender">Gender</td>
+                        <td class="td_Mobile">Mobile</td>
+                        <td class="td_Country">Country</td>
+                        <td class="td_State">State</td>
+                        <td class="td_City">City</td>
+                        <td class="td_DOB">DOB</td>
+                        <td class="td_PermanentAddress">Permanent Address</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <a href="#" rel="modal:close" class="btn btn-danger btn-xs">Close</a>
+    </div>
+    <!-- MODAL POPUP FOR STUDENT EDUCATIONAL INFORMATION -->
+    <div id="modalStudentEduDetails" class="modal" style="max-width: 113rem; position: relative;  left:5rem;">
+        <p style="font-weight: bold; text-align: center; font-size: small;">Student Educational Information</p>
+        <div class="table-responsive" style="max-height:50rem;">
+            <table id="dtEducationalInfo" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr class="info">
+                        <td class="td_Degree">Degree</td>
+                        <td class="td_Board">Board</td>
+                        <td class="td_Subject">Subject</td>
+                        <td class="td_PassingYear">Year</td>
+                        <td class="td_TotalPercentage">Total Percentage</td>
+                        <td class="td_MinMarks">Min Marks</td>
+                        <td class="td_MaxMarks">Max Marks</td>
+                        <td class="td_Action">Action</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <!-- ADD EDUCATIONAL INFORMATION -->
+        <form id="frmEducationalInfo">
+            <div class="row">
+                <div class="col-md-2">
+                    <label for="forDegree" style="font-family: Verdana; font-size: 1.2rem; float: left; margin-top: 1rem">Degree <span style="color: red">*</span></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtDegree" placeholder="Degree Name" required="" />
+                </div>
+                <div class="col-md-1">
+                    <label for="forBoard" style="font-family: Verdana; font-size: 1.2rem; float: left; margin-top: 1rem">Board <span style="color: red">*</span></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtBoard" placeholder="Board Name" required="" />
+                </div>
+                <div class="col-md-2">
+                    <label for="forSubject" style="font-family: Verdana; font-size: 1.2rem; float: left; margin-top: 1rem">Subject<span style="color: red">*</span></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtSubject" placeholder="Subject" required="" />
+                </div>
+                <div class="col-md-1">
+                    <label for="forPassingYear" style="font-family: Verdana; font-size: 1.2rem; float: left; margin-top: 1rem">Year<span style="color: red">*</span></label>
+                    <input type="number" class="col-md-12 inputFeild" id="txtPassingYear" placeholder="Year" required="" />
+                </div>
+                <div class="col-md-1">
+                    <label for="forTotalPer" style="font-family: Verdana; font-size: 1.2rem; float: left; margin-top: 1rem">% <span style="color: red">*</span></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtTotPer" maxlength="5" placeholder="%" required="" />
+                </div>
+                <div class="col-md-2">
+                    <label for="forMinMarks" style="font-family: Verdana; font-size: 1.2rem; float: left; margin-top: 1rem">Min.Marks <span style="color: red">*</span></label>
+                    <input type="number" class="col-md-12 inputFeild" id="txtMinMarks" maxlength="5" placeholder="Min Marks" required="" />
+                </div>
+                <div class="col-md-2">
+                    <label for="forMaxMarks" style="font-family: Verdana; font-size: 1.2rem; float: left; margin-top: 1rem">Max.Marks <span style="color: red">*</span></label>
+                    <input type="number" class="col-md-12 inputFeild" id="txtMaxMarks" maxlength="5" placeholder="Max Marks" required="" />
+                </div>
+                <div class="col-md-1">
+                    <label for="forAddButton" style="font-family: Verdana; font-size: 1.2rem; float: left; margin-top: 1rem">&nbsp;</label>
+                    <button type="button" class="btn btn-danger btn-xs" onclick="addEducationalInfo()" style="margin-top:4rem;">Add</button>
+                </div>
+            </div>
+        </form>
+        <div class="table-responsive">
+            <table id="dtEducationalInfo1" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr class="info">
+                        <td class="td_Degree1">Degree</td>
+                        <td class="td_Board1">Board</td>
+                        <td class="td_Subject1">Subject</td>
+                        <td class="td_passingYear">Year</td>
+                        <td class="td_TotalPercentage1">Total Percentage</td>
+                        <td class="td_MinMarks1">Min Marks</td>
+                        <td class="td_MaxMarks1">Max Marks</td>
+                        <td class="td_Action1">Action</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <a href="#" rel="modal:close" class="btn btn-danger btn-xs">Close</a>&nbsp; &nbsp;
+        <button class="btn btn-success btn-xs" id="btnSave" onclick="saveEducationInfo()">Save</button>
+    </div>
+
+    <!-- MODAL POPUP FOR STUDENT ATTACHMENT INFORMATION -->
+    <div id="modalStudentAttachment" class="modal" style="max-width: 113rem; position: relative; top:14.2rem; left:5rem; overflow:scroll;">
+        <p style="font-weight: bold; text-align: center; font-size: small;">Student Attachment Information</p>
+        <div class="table-responsive">
+            <table id="dtAttachmentInfo" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr class="info">
+                        <td class="td_DocumentName">Document Name</td>
+                        <td class="td_Attachment">Attachment</td>
+                        <td class="td_Action">Action</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <!-- ADD STUDENT ATTACHMENT INFORMATION -->
+        <div class="table-responsive">
+            <table id="dtAttachmentList" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr id="trAttachment" class="info">
+                        <td class="td_DocumentTypeId" style="display: none"></td>
+                        <td class="td_DocumentType">Document Name</td>
+                        <td class="td_Attachment">Attachment</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <a href="#" rel="modal:close" class="btn btn-danger btn-xs">Close</a>&nbsp;&nbsp;
+        <button id="btnSaveAttachment" onclick="saveAttachmentInfo()" class="btn btn-success btn-xs">Save</button>
+    </div>
+    <!-- MODAL POPUP FOR STUDENT PERSONAL DETAILS UPDATION ON CLICK EDIT BUTTON -->
+    <div id="modalUpdatePersonalInfo" class="modal" style="max-width: 113rem; position: relative; left:5rem;">        
+        <div class="row">
+            <div class="col-md-12 title">
+                Update Student Personal Information
+                <div class="title-border"></div>
+            </div>
+        </div>
+        <div class="row" style="margin-top:1rem;">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <label for="forAdmissionBy" style="font-family: Verdana; font-size: 1.2rem;"><b>Admission By</b></label>
+                    <select id="ddlAdmissionBy" class="col-md-12 inputFeild" required="required"></select>
+                </div>
+                <div class="col-md-3">
+                    <label for="forCollege" style="font-family: Verdana; font-size: 1.2rem;"><b>College</b></label>
+                    <select id="ddlCollege" class="col-md-12 inputFeild" required="required"></select>
+                </div>
+                <div class="col-md-3">
+                    <label for="forCourse" style="font-family: Verdana; font-size: 1.2rem;"><b>Course</b></label>
+                    <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getProfessional()" required="required"></select>
+                </div>
+                <div id="divSemester">
+                    <div class="col-md-3">
+                        <label for="forSemester" style="font-family: Verdana; font-size: 1.2rem;"><b>Semester</b></label>
+                        <select id="ddlSemester" class="col-md-12 inputFeild" required="required"></select>
+                    </div>
+                </div>
+                <div id="divProfessional" style="display:none">
+                    <div class="col-md-3">
+                        <label for="forProfessional" style="font-family: Verdana; font-size: 1.2rem;"><b>Professional</b></label>
+                        <select id="ddlProfessional" class="col-md-12 inputFeild"></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <label for="forName" style="font-family: Verdana; font-size: 1.2rem;"><b>Name</b></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtName" required="" />
+                </div>
+                <div class="col-md-3">
+                    <label for="forFather" style="font-family: Verdana; font-size: 1.2rem;"><b>Father</b></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtFather" required="" />
+                </div>
+                <div class="col-md-3">
+                    <label for="forMother" style="font-family: Verdana; font-size: 1.2rem;"><b>Mother</b></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtMother" required="" />
+                </div>
+                <div class="col-md-3">
+                    <label for="forDOB" style="font-family: Verdana; font-size: 1.2rem;"><b>DOB</b></label>
+                    <input type="date" class="col-md-12 inputFeild" id="txtDOB" required="" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <label for="forMobile" style="font-family: Verdana; font-size: 1.2rem;"><b>Mobile No</b></label>
+                    <input type="number" class="col-md-12 inputFeild" id="txtMobile" required="" />
+                </div>
+                <div class="col-md-3">
+                    <label for="forEmail" style="font-family: Verdana; font-size: 1.2rem;"><b>Email</b></label>
+                    <input type="email" class="col-md-12 inputFeild" id="txtEmail" required="" />
+                </div>
+                <div class="col-md-3">
+                    <label for="forCountry" style="font-family: Verdana; font-size: 1.2rem;"><b>Country</b></label>
+                    <select id="ddlCountry" class="col-md-12 inputFeild" onchange="getStateList()" required=""></select>
+                </div>
+                <div class="col-md-3">
+                    <label for="forState" style="font-family: Verdana; font-size: 1.2rem;"><b>State</b></label>
+                    <select id="ddlState" class="col-md-12 inputFeild" onchange="getCityList()" required=""></select>
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <label for="forCity" style="font-family: Verdana; font-size: 1.2rem;"><b>City</b></label>
+                    <select id="ddlCity" class="col-md-12 inputFeild" required=""></select>
+                </div>
+                <div class="col-md-3">
+                    <label for="forCurrentAdd" style="font-family: Verdana; font-size: 1.2rem;"><b>Current Address</b></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtCurrentAdd" required="" />
+                </div>
+                <div class="col-md-3">
+                    <label for="forPermanentAdd" style="font-family: Verdana; font-size: 1.2rem;"><b>Permanent Address</b></label>
+                    <input type="text" class="col-md-12 inputFeild" id="txtPermanentAdd" required="" />
+                </div>
+                <div class="col-md-3">
+                    <label for="forPhoto" style="font-family: Verdana; font-size: 1.2rem;"><b>Photo</b></label>
+                    <input type="file" class="col-md-12 inputFeild" id="studentPhoto" required="" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <label for="forReligion" style="font-family: Verdana; font-size: 1.2rem;"><b>Religion</b></label>
+                    <select id="ddlReligion" class="col-md-12 inputFeild">
+                        <option value="0">Select Religion</option>
+                        <option value="Islam">Islam</option>
+                        <option value="Hinduism">Hinduism</option>
+                        <option value="Christianity">Christianity</option>
+                        <option value="Sikhism">Sikhism</option>
+                        <option value="Jainism">Jainism</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="forCategory" style="font-family: Verdana; font-size: 1.2rem;"><b>Category</b></label>
+                    <select id="ddlCategory" class="col-md-12 inputFeild" required=""></select>
+                </div>
+                <div class="col-md-3">
+                    <label for="forSign" style="font-family: Verdana; font-size: 1.2rem;"><b>Sign</b></label>
+                    <input type="file" class="col-md-12 inputFeild" id="studentSign" required="" />
+                </div>
+                <div class="col-md-3">
+                    <label for="forGender" style="font-family: Verdana; font-size: 1.2rem;"><b>Gender</b></label>
+                    <select id="ddlGender" class="col-md-12 inputFeild">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                    
+                </div>
+            </div>
+        </div>
+        <div class="row"  style="margin-top:2rem;">
+            <div class="col-md-12">
+                <div class="col-md-3">
+                    <button type="button" onclick="UpdateStudentMaster()" class="btn btn-success btn-xs" id="btnUpdate">Update</button>
+                    <a href="#" rel="modal:close" class="btn btn-danger btn-xs">Close</a>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/StudentDetails.js"></script>
+    
+</body>
+</html>

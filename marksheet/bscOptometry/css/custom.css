@@ -1,0 +1,40 @@
+
+.bg {
+	background-color: #525659
+}
+.a4 {
+	width: 297mm;height: 235mm;background-color: white;border:1px solid;margin-left: 14%;margin-top: 2%;margin-bottom: 2%;font-family: verdana;margin-right: 17%;
+}
+.custom_border td {
+    border: none;
+    font-size: 12px;
+    font-weight: bold;
+    border-right: 1px solid;   
+}
+.custom_borderheading td {
+    
+    font-size: 12px;
+    font-weight: bold;
+    border-right: 1px solid;
+    border-top: 1px solid;
+}
+thead td {
+    border-right: 1px solid;
+}
+body {
+	font-family: monospace;
+}
+.personal_info td {
+	font-family: unset;font-size: 12px;font-weight: bold;padding-left: 15px;
+}
+.mark_head {
+	border:1px solid black;font-size: 12px;padding:0px;font-weight: bold;text-align: center;
+}
+.marks td {
+	font-size: 12px;padding:0px;text-align: center;border: none;
+   /*padding: 10px*/
+}
+
+.result td {
+	font-size: 12px;border:1px solid;padding: 7px;
+}

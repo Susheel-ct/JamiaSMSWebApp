@@ -1,0 +1,308 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Biometric & Camera Count Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .loading-area {
+            display: grid;
+            place-items: center;
+            /*height: 100vh;*/
+        }
+
+        .loader div {
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: animate 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin: .5rem;
+        }
+
+            .loader div:nth-child(0) {
+                animation-delay: 0s;
+            }
+
+            .loader div:nth-child(1) {
+                animation-delay: 0.2s;
+            }
+
+            .loader div:nth-child(2) {
+                animation-delay: 0.4s;
+            }
+
+            .loader div:nth-child(3) {
+                animation-delay: 0.6s;
+            }
+
+            .loader div:nth-child(4) {
+                animation-delay: 0.8s;
+            }
+
+            .loader div:nth-child(5) {
+                animation-delay: 1s;
+            }
+
+            .loader div:nth-child(6) {
+                animation-delay: 1.2s;
+            }
+
+            .loader div:nth-child(7) {
+                animation-delay: 1.4s;
+            }
+
+        @keyframes animate {
+            0%, 100% {
+                transform: scale(0.2);
+                background-color: #BD0036;
+            }
+
+            40% {
+                transform: scale(1);
+                background-color: #F25330;
+            }
+
+            50% {
+                transform: scale(1);
+                background-color: #F2B900;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <!--Form Start Here-->
+        <form id="frmStudentcameraAttendance">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh" style="margin-bottom:2rem;">
+                        Biometric & Camera Count Report
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12">
+                            <div class="fieldsec">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <!--Form Date-->
+                                        <div class="col-md-3">
+                                            <span style="font-family:Verdana;font-size:1.3rem; float:left;">Date From<span style="color:red">*</span></span>
+                                            <input type="date" id="dateFrom" class="col-md-12 inputFeild" required />
+                                        </div>
+                                        <!--To Date-->
+                                        <div class="col-md-3">
+                                            <span style="font-family: Verdana;font-size:1.3rem;float:left;margin-top:1rem">Date To<span style="color:red">*</span></span>
+                                            <input type="date" id="dateTo" class="col-md-12 inputFeild" required />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+                <!--For Button-->
+                <div class="col-md-12" style="margin:1.5rem 0;">
+                    <div class="col-md-12 btnss" >
+                        <div> <img id="btnSubmit" onclick="getcameraCount()" src="../images/Search.png" /></div>
+                        <div> <img onclick="clearAllControls()" id="btnReset" src="../images/reset_btn.png" /></div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <!--For Print ,Export to Excel ,Export to Pdf-->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-12">
+                    <button style="margin-top:1rem;width:6%;float:right;font-size:15px;" onclick="printReport()"
+                            class="btn btn-primary btn-sm">
+                        Print <i class="fa fa-print" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!--Form End Here-->
+        <div id="printarea">
+            <div class="loading-area" id="loader" style="display:none">
+                <div class="loader">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+            <div id="studentBiometricAndCameraCountReport">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-12">
+                            <br />
+                            <!--Data Table Bind Here-->
+                            <div class="table-responsive" style="margin-top:-15px;">
+                                <h3 style="text-align: center;">Biometric & Camera Count Report</h3>
+                                <table id="mergedTable" class="table">
+                                    <thead>
+                                        <tr style="border:1px solid black;border-collapse:collapse;">
+                                            <th class="text-center">Lecture Date</th>
+                                            <th class="text-center">Lecture Start Time</th>
+                                            <th class="text-center">Class Group Name</th>
+                                            <th class="text-center">Subject Name</th>
+                                            <th class="text-center">In Time</th>
+                                            <th class="text-center">Out Time</th>
+                                            <th class="text-center">In/Out Present</th>
+                                            <th class="text-center">Camera Count</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Table rows will be populated here -->
+                                    </tbody>
+                                </table>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <!--FOR PRINT BUTTON-->
+    <script type="text/javascript">
+        var printReport = function () {
+            var divToPrint = document.getElementById('printarea');
+            var style = "<style>";
+            style = style + "#mergedTable {width: 100%;font: 0.7rem calibri;border-collapse: collapse;}";
+            style = style + "#mergedTable thead tr th {border:1px solid black;border-collapse:collapse;text-align: center;}";
+            style = style + "#mergedTable tbody tr td {border:1px solid black;border-collapse:collapse;text-align: center;}";
+            style = style + "thead { font-weight:bold;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+            $('#td_tfoot').hide();
+        }
+    </script>
+    <script type="text/javascript">
+      var getcameraCount = function () {
+              // Function to fetch data from the first API with input parameters
+        async function fetchFirstAPI(fromDate, toDate) {
+            const response = await fetch('http://182.156.200.179:711/API/AttendanceLogReport/GetBioMetricAttendanceData', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ fromdate: fromDate, todate: toDate })
+            });
+            const data = await response.json();
+            return data.responseValue.studentList;
+        }
+
+        //   Function to fetch data from the second API with input parameters
+        //async function fetchSecondAPI(fromDate, toDate) {
+        //    const queryParams = new URLSearchParams({ fromdate: fromDate, todate: toDate }).toString();
+        //    const response = await fetch(`http://172.16.61.9:7000/ltapp/attendancereport/?${queryParams}`);
+        //    const data = await response.json();
+        //    return data.AllCount;
+        //}
+        // Function to fetch data from the second API with input parameters
+        async function fetchSecondAPI(fromDate, toDate) {
+            const response = await fetch('http://172.16.61.9:7000/ltapp/attendancereport/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ fromdate: fromDate, todate: toDate })
+            });
+            const data = await response.json();
+            return data.AllCount;
+        }
+
+        // Function to merge data based on Timeid
+        async function mergeData(fromDate, toDate) {
+            const firstData = await fetchFirstAPI(fromDate, toDate);
+            const secondData = await fetchSecondAPI(fromDate, toDate);
+
+            const mergedData = [];
+
+            firstData.forEach(firstItem => {
+                const secondItem = secondData.find(item => item.Timeid === firstItem.time_id);
+                if (secondItem) {
+                    mergedData.push({
+                        ...firstItem,
+                        AvgCount: secondItem.AvgCount
+                    });
+                }
+            });
+
+            return mergedData;
+        }
+
+        // Function to populate existing HTML table with merged data
+        function populateHTMLTable(mergedData) {
+            const tableBody = document.querySelector('#mergedTable tbody');
+            tableBody.innerHTML = ''; // Clear existing table rows
+
+            mergedData.forEach(item => {
+                const row = tableBody.insertRow();
+                const values = [formatDateOnlyDate(item.lectureDate), item.lectureStartTime, item.class_Group_Name.trim(), item.subject_Name, formatDateWithTime(item.in_Time), formatDateWithTime(item.out_Time), item.totalPresent, item.AvgCount];
+
+                values.forEach(value => {
+                    const cell = row.insertCell();
+                    cell.textContent = value;
+                });
+            });
+        }
+
+        // Call the mergeData function with input parameters and handle the result
+        //const fromDate = '2024-03-05'; // Example fromDate
+        //const toDate = '2024-03-05'; // Example toDate
+
+          const fromDate = $('#dateFrom').val();
+          const toDate = $('#dateTo').val();
+
+        mergeData(fromDate, toDate)
+            .then(mergedData => {
+                populateHTMLTable(mergedData);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+
+
+        function formatDateWithTime(dateString) {
+            const date = new Date(dateString);
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true };
+            return date.toLocaleDateString('en-GB', options);
+        }
+
+        function formatDateOnlyDate(dateString) {
+            const date = new Date(dateString);
+            const options = { day: '2-digit', month: '2-digit', year: 'numeric' };
+            return date.toLocaleDateString('en-GB', options);
+        }
+      }
+        
+    </script>
+</body>
+</html>
+
+
+

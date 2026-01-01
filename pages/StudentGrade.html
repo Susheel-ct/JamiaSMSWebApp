@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT GRADE REPORT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentGradeReport">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    STUDENT GRADE REPORT
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <strong>Session</strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-2">
+                            <strong>Course</strong>
+                            <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList()"></select>
+
+                        </div>
+
+                        <div class="col-md-2">
+                            <strong>Semester</strong>
+                            <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList()"><option value="">--</option></select>
+
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Subject</strong>
+                            <select id="ddlSubjectss" class="col-md-12 inputFeild"><option value="">--</option></select>
+                        </div>
+                        <div class="col-md-2">
+                            <strong>Subject Sub Type</strong>
+                            <select id="ddlSubjectSubType" class="col-md-12 inputFeild"><option value="">--</option></select>
+                        </div>
+                    </div>
+
+                    <div class="btnss btn2">
+                        <div class="searchbtn1" onclick="getStudentMarksReport()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </form>
+
+        <div id="studentGrade" style="display:none;">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl" style="max-height:40vh;">
+                        <table id="dtStudentGradeReport" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_id" style="display:none"></td>
+                                    <td class="td_sno">SNo</td>
+                                    <td class="td_EnrollmentNo">Enrollment No</td>
+                                    <td class="td_StudentId">Roll No</td>
+                                    <td style="display:none" class="td_StudentIdText">Student Id textbox</td>
+                                    <td class="td_Name">Name</td>
+                                    <td class="td_creditHour">Credit Hour</td>
+                                    <td id="barcode" class="td_Grade">Grade</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class=" btnss" style="justify-content:center;">
+                        <div class="savebtn1" onclick="insertStudentGrade();" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/StudentGrade.js"></script>
+
+
+
+</body>
+</html>

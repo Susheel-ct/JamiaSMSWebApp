@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>FACULTY ASSIGN SUBJECT REPORT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style type="text/css">
+        .mytable table, thead, tr, td {
+            border: 1px solid black !important;
+        }
+
+        @media print {
+
+            .mytable table, thead, tr, td {
+                border: 1px solid black !important;
+            }
+
+            #dtTeacherInfoList {
+                border-collapse: collapse;
+                width: 100%;
+            }
+
+                #dtTeacherInfoList td {
+                    padding: 2px 3px;
+                }
+
+                #dtTeacherInfoList td {
+                    border: 1px solid black !important;
+                }
+
+            * {
+                -webkit-print-color-adjust: exact;
+            }
+
+            #printMe {
+                display: block;
+            }
+
+            a[href]:after {
+                content: none !important;
+            }
+
+            #section-to-print {
+                position: absolute;
+                left: 10px;
+                top: 0px;
+            }
+
+            .print_area {
+                width: 99%;
+                border: 1px solid;
+                margin-left: 0;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            .bg_pattern {
+                background: url('../images/eraLogo.png') repeat
+            }
+
+            .watermark {
+                margin-top: 10%;
+            }
+
+            #padding td {
+                padding: 3px
+            }
+
+            .bg {
+                background-color: #525659
+            }
+
+            .a4 {
+                width: 210mm;
+                height: auto;
+                background-color: white;
+                border: 1px solid;
+                margin-left: 20%;
+                margin-top: 2%;
+                margin-bottom: 2%;
+                font-family: verdana;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+
+
+    <div class="mid">
+        <input type="hidden" id="hdnId" />
+
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    FACULTY ASSIGN SUBJECT REPORT
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>College <span style="color:red">*</span> </strong>
+                            <select id="ddlCollege" class="col-md-12 inputFeild" required="required" onclick="getCourseList1();"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Session <span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse1" title="Course" class="col-md-12 inputFeild" required="required" onchange="getSemList();"><option value="">Course</option></select>
+                        </div>
+
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild"><option value="">Semester</option></select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" id="btnSubmit" onclick="getTeacherReport();"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                    <div> <button onclick="printReport()" class="btn btn-primary disallowbtn"> Print <i class="fa fa-print" aria-hidden="true"></i> </button></div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                    <div id="printarea">
+                        <div class="table-responsive mytable" style="height: 40rem;">
+                            <table id="dtTeacherInfoList" class="table table-striped ">
+                                <thead>
+                                    <tr>
+                                        <td class="thead_colspan" colspan="15">
+                                            <div class="head">
+                                                <div class="report-heding" style="text-align:center;">
+                                                    <div class="p-2">
+                                                        <img style="margin-left:0px;" src="../images/Eralogonew.png" id="logo" />
+                                                        <hr style="border-top: 2px solid darkgray;width:278px;">
+                                                    </div>
+                                                    <div class="p-2">
+                                                        <h4 style="font-weight: bold;font-size:20px;text-align:center;
+                                                         margin-top: 0px;">
+                                                            Faculty Assign Subject Report
+                                                        </h4>
+                                                        <h4 style="font-weight: bold;font-size:14px;float:left;
+                                                         text-align:left;padding-left: 10px;">
+                                                            College <span id="college"></span>
+                                                            <br />
+                                                            Section :<span id="section"></span>
+                                                        </h4>
+                                                        <h4 style="font-weight: bold;font-size:14px;float:right;
+                                                         text-align:left;padding-right: 10px;">
+                                                            Course :<span id="coursename"></span>
+                                                            <br />
+                                                            Semester:<span id="semester"></span>
+                                                        </h4>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="td_srno" style="border: 1px solid black;">SNo</td>
+                                        <td class="td_course" style="border: 1px solid black;">Course</td>
+                                        <td class="td_semester" style="border: 1px solid black;">Semester</td>
+                                        <td class="td_subject" style="border: 1px solid black;">Subject</td>
+                                        <td class="td_subjectCode" style="border: 1px solid black;">Subject Code</td>
+                                        <td class="td_subjectSubType" style="border: 1px solid black;">Subject Sub Type</td>
+                                        <td class="td_Name" style="border: 1px solid black;">Faculty</td>
+
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/facultyAssignedSubject.js"></script>
+</body>
+</html>
+<!--FOR PRINT BUTTON-->
+<script type="text/javascript">
+    var printReport = function () {
+        var divToPrint = document.getElementById('printarea');
+        var style = "<style>";
+        //style = style + ".mytable table,tr, td {border: 1px solid black !important;border-collapse: collapse;}";
+        style = style + "#dtTeacherInfoList {width: 100%;font: 0.8rem calibri;border-collapse: collapse;text-align: center;}";
+        style = style + "thead { font-weight:bold;}";
+        style = style + "</style>";
+        var newWin = window.open('', 'Print-Window');
+        newWin.document.open();
+        newWin.document.write(style);
+        newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+        newWin.document.close();
+    }
+</script>

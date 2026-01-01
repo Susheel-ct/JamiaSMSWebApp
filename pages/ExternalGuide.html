@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>External Guide</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .btn {
+            background-color: #483815;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmExternalGuide">
+            <input type="hidden" id="hdid" />
+            <!--heading-->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh">
+                        EXTERNAL GUIDE
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec-in">
+                        <div class="fieldsec">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-md-4">
+                                        <strong>Department <span style="color:red">*</span></strong>
+                                        <select style="height:32px;font-size:13px;" class="col-md-12 form-control" id="ddlDept"><option value="">Select</option></select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <strong>Faculty <span style="color:red">*</span></strong>
+                                        <input type="text" class="col-md-12 inputFeild" id="facultyName" required placeholder="Enter Faculty Name" />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <strong>Institute Name <span style="color:red">*</span></strong>
+                                        <input type="text" class="col-md-12 inputFeild" id="instituteName" required placeholder="Enter Institute Name" />
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+
+                        </div>
+                    </div>
+            </div>
+            <div class="col-md-12">
+                <div class=" btnss">
+                    <div><img onclick="clearAllControls()" id="btnReset" src="../images/reset_btn.png" class="resetbtn" /></div>
+                    <div><img onclick="submitExternalGuide()" id="btnSubmit" src="../images/submit_btn.png" class="savebtn" /></div>
+                </div>
+            </div>
+        </form>
+        <!--Table to display details-->
+        <div id="externalGuideBind">
+            <div class="row">
+                <div class="col-md-12" style="margin-top:4rem;">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table id="externalGuide" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_id">SNo</td>
+                                        <td class="td_department">Department</td>
+                                        <td class="td_facultyName">Guide</td>
+                                        <td class="td_institueName">Institute</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/ExternalGuide.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>FEE MASTER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+
+        .feeAmount {
+            border: 1px dashed #007d4440;
+        }
+
+        .buttonCreate {
+            text-align: right;
+            margin-top: 3rem;
+            margin-right: 20px;
+            float: right;
+            font-size: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="buttonCreate">
+        <button id="backButton" style="background-color: #7397f9; color: white; display: none;">Back</button>
+    </div>   
+    <section id="createAndUpdate" style="display:none">
+        <div class="mid">
+            <form id="frmFeeMaster">
+                <input type="hidden" id="hdnId" />
+                <div class="row">
+                    <div class="col-md-12  mainh" style="font-family: Verdana">
+                        Add Fee Master
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="fieldsec">
+                            <!--..... Batch List .....-->
+                            <div class="col-md-3">
+                                <strong>Batch<span style="color:red">*</span> </strong>
+                                <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">--Selct--</option></select>
+                            </div>
+                            <!--..... Session List .....-->
+                            <div class="col-md-3">
+                                <strong>Session<span style="color:red">*</span></strong>
+                                <select id="ddlSession" title="Session" class="col-md-12 inputFeild" required><option value="">--Selct--</option></select>
+                            </div>
+                            <!--..... Course List .....-->
+                            <div class="col-md-3">
+                                <strong>Course<span style="color:red">*</span></strong>
+                                <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required><option value="">--Selct--</option></select>
+                            </div>
+                            <!--..... Currency List .....-->
+                            <div class="col-md-3">
+                                <strong>Currency<span style="color:red">*</span></strong>
+                                <select id="ddlcurrency" title="Currency" class="col-md-12 inputFeild" required onclick="feeList();"><option value="">--Selct--</option></select>
+                            </div>
+                            <!--..... Is yearWise / SemesterWise .....-->
+                            <div class="col-md-2" style="display:none;">
+                                <strong>Is yearWise<span style="color:red">*</span></strong>
+                                <select id="ddlyear_semesterWise" title="Course" class="col-md-12 inputFeild" required>
+                                    <option value="" disabled selected>--Selct--</option>
+                                    <option value="1">Yes</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                            <!--..... Semester List .....-->
+                            <div class="col-md-3" id="semesterDiv" style="display:none;">
+                                <strong>Year</strong>
+                                <select id="ddlyear" class="col-md-12 inputFeild"><option value="">--Selct--</option></select>
+                            </div>
+                        </div>
+                        <!--.....Submit and Reset Button .....-->
+                        <div class=" btnss">
+                            <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                            <div class="savebtn1" onclick="saveFee()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                            <div class="savebtn1" onclick="UpdateFee()" style="display:none;"><i class="fa fa-check-circle-o"></i>Update</div>
+                            <div style="display:none" id="btnSave">Save</div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top: 1rem">
+                    <div class="col-md-3"></div>
+                    <!--For Submit-->
+                    <div class="col-md-7">
+                        <div class="table-responsive commontbl" id="tableDiv">
+                            <table id="dtFeeMasterList" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_srno">S.No</td>
+                                        <td class="td_feeType">Fee Type</td>
+                                        <td class="td_feeTypeId" style="display:none;">Fee Type</td>
+                                        <td class="td_fee">Fee</td>
+                                        <td class="td_isRefundable">Is Refundable</td>
+                                        <td class="td_isAnnually">Is Annually</td>
+                                        <td class="td_selectAll">
+                                            Action
+                                            <!--<input name="radio" value="Select All" type="checkbox" id='checkall' onclick="checkall()" />
+                                            Select All-->
+                                        </td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    <section id="report">
+        <div class="mid">
+            <div class="row">
+                <div class="col-md-12" style="font-family: Verdana;">
+                    <div class="col-md-5"></div>
+                    <div class="col-md-6 title mainh">
+                        Fee Master Report
+                    </div>
+                    <div class="col-md-1" style="margin-top: 2rem;font-size: 15px;font-weight:bold;">
+                        <button id="createButton" style="background-color: #7397f9; color: white;">Create</button>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl">
+                        <table id="dtFeeMasterListDetails" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">S.No</td>
+                                    <td class="td_batch">Batch</td>
+                                    <td class="td_id" style="display:none;">id</td>
+                                    <td class="td_sessionName">Session</td>
+                                    <td class="td_courseName">Course</td>
+                                    <td class="td_isSemesterWise" style="display:none;">Is YearWise</td>
+                                    <td class="td_semesterName" style="display:none;">Year</td>
+                                    <td class="td_currencyName">Currency</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal printable autoprint" id="feeReceipt" style=" max-width: 900px;">
+                <div class="butnn-top" style="margin-top:-15px;">
+                    <a href="javascript" style="font-weight:900;font-size:17px;margin-right:-47px;" rel="modal:close">X</a>
+                </div>
+                <div>
+                    <table id="dtFeeAmountMasterListDetails" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.No</td>
+                                <td class="td_id" style="display:none;">id</td>
+                                <td class="td_feeType">Fee Type</td>
+                                <td class="td_feeTypeId" style="display:none;">Fee Type Id</td>
+                                <td class="td_feeId" style="display:none;">feeId</td>
+                                <td class="td_feeAmount">Fee Amount</td>
+                                <td class="td_isRefundable">Is Refundable </td>
+                                <td class="td_isAnnually">Is Annually</td>
+                                <td class="td_Allselect" style="text-align:center;position: sticky;">Action</td>
+                                <td class="td_action" style="display:none;">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div class="savebtn1" onclick="UpdateFee()" style="width:12%;float:right;"><i class="fa fa-check-circle-o"></i>Update</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/FeeMaster.js"></script>
+   
+    <script>
+        const createButton = document.getElementById('createButton');
+        const backButton = document.getElementById('backButton');
+        const createAndUpdateSection = document.getElementById('createAndUpdate');
+        const reportSection = document.getElementById('report');
+        const tblDiv = document.getElementById('tableDiv');
+        createButton.addEventListener('click', function () {
+            backButton.style.display = 'block';
+            createAndUpdateSection.style.display = 'block';
+            reportSection.style.display = 'none';
+            createButton.style.display = 'none';
+            tblDiv.style.display = 'none';
+        });
+        backButton.addEventListener('click', function () {
+            createAndUpdateSection.style.display = 'none';
+            reportSection.style.display = 'block';
+            backButton.style.display = 'none';
+            createButton.style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>

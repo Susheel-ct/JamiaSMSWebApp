@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intern Master</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <div class="custom_container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh">
+                        Intern Details
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-3">
+                        <span class="forr-mting" style="padding-right:10px;">Student Code/Name</span>
+                        <input type="text" class=" inputFeild" id="txtStudentCodeSearch" placeholder="Search Student Code or Name" onchange="getAutoCompleteList(); getStudentDetails();" />
+                    </div>
+                </div>
+            </div>
+            <div id="u">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class=" fieldsec-in">
+                            <div class=" fieldsec">
+                                <div class="row" style="margin-top: 12px;">
+                                    <div class="col-md-12">
+                                        <div class="col-md-2">
+                                            <strong>Name</strong>
+                                            <input name="txtempname" type="text" id="txtempname" class="form-control" placeholder="Name">
+
+                                        </div>
+
+                                        <div class="col-md-1">
+                                            <strong>Employee ID</strong>
+                                            <input name="txtempid" type="text" id="txtempid" class="form-control" placeholder="Emp ID">
+                                        </div>
+                                        <div class="col-md-1">
+                                            <strong>PunchId</strong>
+                                            <input name="txtPunchID" type="text" id="txtPunchID" class="form-control" placeholder="Punch ID">
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <strong>DOJ</strong>
+                                            <input name="txtdoj" type="date" id="txtdoj" class="form-control" placeholder="dd/MM/yyyy">
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <strong>Department</strong>
+                                            <select name="ddldepartment" id="ddldepartment" class="form-control">
+                                            </select>
+
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <strong>Designation</strong>
+                                            <select name="ddldesignation" id="ddldesignation" class="form-control">
+                                            </select>
+
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <strong>Location Center</strong>
+                                            <select name="ddllccenterid" id="ddllccenterid" class="form-control">
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <strong>Mobile No</strong>
+                                            <input name="txtmobno1" type="text" autocomplete="off" maxlength="10" id="txtmobno1" title="Mobile Number(1)" class="form-control">
+                                        </div>
+
+                                        <div class="col-md-2">
+                                            <strong>Alternate Mobile No.</strong>
+                                            <input name="txtmobno2" type="text" autocomplete="off" maxlength="10" id="txtmobno2" tabindex="10" title="Mobile Number(2)" class="form-control">
+                                        </div>
+                                        <div class="col-md-2">
+                                            <strong>Email ID</strong>
+                                            <input name="txtemailid" type="text" id="txtemailid" title="Official Email Id" class="form-control">
+
+                                        </div>
+
+
+                                        <div class="col-md-2">
+                                            <strong>Shift Fixed</strong>
+                                            <select name="ddlshiftfixed" id="ddlshiftfixed" class="form-control" onchange="isFiexed()">
+                                                <option value="">--Select--</option>
+                                                <option value="Y"> Yes</option>
+                                                <option value="N"> No</option>
+
+                                            </select>
+
+                                        </div>
+                                        <div class="col-md-2 isFixed" style="display:none">
+                                            <strong>
+                                                <span>Shift Timing</span>
+                                            </strong>
+                                            <select name="shifttiming" id="ddlshifttiming" class="form-control">
+                                            </select>
+                                        </div>
+
+
+                                        <div class="col-md-2 isFixed" style="display:none">
+                                            <strong>
+                                                <span id="weekoff">weekoff</span>
+                                            </strong>
+                                            <select name="ddlweekoff" id="ddlweekoff" class="form-control">
+                                            </select>
+                                        </div>
+
+
+
+                                        <div class="row">
+                                            <h3 style="text-align: center">
+                                                <span id="lblmsg"></span>
+                                            </h3>
+                                        </div>
+                                        <div class="clearfix"></div>
+
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-12 btnss">
+                            <img style="width: 16vh;" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png" />
+                            <img style="width: 16vh;" onclick="submitStudentDetails()" id="" src="../images/submit_btn.png" />
+                            <!--<input id="btnExport" value="Export" type="button" class="btn btn-default" style="width: 80px" onclick="fnExcelReport()">-->
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="fieldsec-in">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <input type="text" id="txtname" style="width: 100%; height: 40px; margin-top:20px" class="form-control" onkeyup="myFunction()" placeholder="Search for names.." title="Type in a name">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12" style="margin-top: 10px">
+
+                            <table class="table table-striped" id="tblAllInterndetails">
+                                <thead>
+                                    <tr>
+                                        <th class="td_Sno">Sno</th>
+                                        <th class="td_EmpId">EmpID</th>
+                                        <th class="td_PunchId">PunchID</th>
+                                        <th class="td_EmpName">EmpName</th>
+                                        <th class="td_Department">Department</th>
+                                        <th class="td_Designation">Designation</th>
+                                        <th class="td_Doj">DOJ</th>
+                                        <th class="td_Location">Location Center </th>
+                                        <th class="td_ShiftFixed">ShiftFixed</th>
+                                        <th class="td_Mobile">Mobile No</th>
+                                        <th class="td_Action">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/InternMaster.js"></script>
+</body>
+</html>

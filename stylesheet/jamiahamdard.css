@@ -1,0 +1,177 @@
+﻿* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.mainflx {
+    display: flex;
+    gap: 30px;
+    width: 100%;
+}
+
+.addreddinfo {
+    text-align: center;
+    margin: 0 10px;
+}
+
+
+    .addreddinfo h3 {
+        font-size: 26px !important;
+        text-transform: uppercase;
+        font-weight: bolder;
+        color: black;
+        margin-bottom: 0;
+        padding-bottom: 0;
+        word-spacing: 2px;
+        letter-spacing: 5px;
+        text-align: center;
+        font-family: sans-serif;
+    }
+
+
+    .addreddinfo h4 {
+        font-size: 14px !important;
+        text-transform: uppercase;
+        font-weight: 400;
+        letter-spacing: 1px;
+        word-spacing: 1px;
+        padding-bottom: 10px;
+        margin-top: 0;
+        font-family: sans-serif;
+    }
+
+    .addreddinfo h6 {
+        font-size: 16px !important;
+        font-weight: 400;
+        word-spacing: 2px;
+        margin-top: 10px;
+        margin-bottom: 0px;
+        color: black;
+        font-family: sans-serif;
+    }
+
+.affixpicc h3 {
+    font-size: 14px;
+    font-weight: 500;
+    font-family: sans-serif;
+    margin-bottom: 0;
+    margin-top: 0;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.affixpicc {
+    border: 1px solid black;
+    width: 136px;
+    height: 145px;
+    margin: auto;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.anualform table {
+    border: transparent;
+}
+
+    .anualform table tr td {
+        font-size: 12px;
+        font-weight: 400;
+        border: none;
+    }
+
+.rollnobox {
+    border: 1px solid;
+    padding: 10px 10px;
+    width: 65%;
+}
+
+.signatrcandiate {
+    text-align: right;
+    padding-top: 20px;
+}
+
+.certificate1 {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.request-para {
+    text-align: left;
+    font-size: 14px;
+    word-spacing: 2px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.certificate-paragrph p {
+    text-align: justify;
+    font-size: 14px;
+    word-spacing: 2px;
+    font-weight: 600;
+}
+
+.controler {
+    padding-top: 0px;
+}
+
+.rollnobox div {
+    font-size: 13px;
+}
+
+.topbordr {
+    border-top: 1px solid;
+    padding: 5px 0;
+    display: flex;
+    gap: 10px;
+}
+
+    .topbordr p {
+        font-size: 13px;
+        word-spacing: 4px;
+        text-align: justify;
+    }
+
+.certificate-paragrph {
+    padding-bottom: 10px;
+}
+
+.child {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .child th,
+    .child td {
+        border: 1px solid black;
+        text-align: center;
+    }
+
+table.child tr td {
+    border: 1px solid;
+}
+
+.details {
+    font-size: 13px;
+    font-weight: 500;
+    font-family: sans-serif;
+}
+
+.particular-txt {
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: sans-serif;
+}
+
+.datemain {
+    font-weight: 600;
+}
+
+.addrs {
+    line-height: 1.8;
+}

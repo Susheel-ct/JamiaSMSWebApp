@@ -1,0 +1,253 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>EXAMINATION FORM</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        hr { display: block;margin-top: 0.5em;margin-bottom: 0.5em;margin-left: auto;margin-right: auto;border-style: inset;border-width: 1px;color: green; }
+         .backGroundColor { background:#80808026 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!--Header-->
+    <div id="header"></div>
+    <form id="frmExaminationForm">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Examination Form
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div><!---End of row-->
+        <div class="row" style="margin-top:0.5rem;">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-6">
+                    <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">Student Name / Enrollment No</span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtEnrollmentNo" placeholder="Enrollment No / Student Name" required="" onchange="getAutoCompleteList()" />
+                </div>
+                <div class="col-md-4">
+                    <button type="button" class="btn btn-info btn-sm" onclick="getStudentInfo()" id="btnSearch" style="margin-top:3.0rem;">Search</button>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <form id="frmExaminationInfo">
+        <div id="examinationInfo" style="display:none;">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Student Name </span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtStudentName" readonly="readonly" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Father's Name</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtFatherName" readonly="readonly" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Mother's Name</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtMotherName" readonly="readonly" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="top: -1rem;">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Mobile No</span>
+                        <input type="number" class="col-md-12 inputFeild backGroundColor" id="txtMobileNo" readonly="readonly" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Date-of-Birth</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtDOB" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Gender</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtGender" readonly="readonly" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="top: -2rem;">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Category</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtCategory" readonly="readonly" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Religion</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtReligion" readonly="readonly" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Course</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtCourse" readonly="readonly" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12" style="top: -3rem;">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Current Professional</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtCurrentProfessional" readonly="readonly" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Current Semester</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtCurrentSemester" readonly="readonly" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left;margin-top: 1rem;">Session</span>
+                        <input type="text" class="col-md-12 inputFeild backGroundColor" id="txtSession" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12" style="top:-2.5rem;">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left;">Alloted Roll No <span style="color: red">*</span></span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtAllotedRollNo" required="required" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold;">Photo</span>
+                        <div id="studentPhoto"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold;">Signature</span>
+                        <div id="studentSignature"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Student Type</span>
+                        <select id="ddlExamType" class="col-md-12 inputFeild" required="required">
+                            <option value="1">Main</option>
+                            <option value="2">Supplementary</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3" >
+                        <div id="dvCheckBoxListControl" class="checkboxes"></div>
+                        <!--<span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Subject</span>-->
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9">
+                        <span style="font-family:Verdana;font-size:1.5rem;font-weight:bold;color:#2ac12aab;">DETAILS OF PREVIOUS EXAMINATION</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Examination Name</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtExaminationName" placeholder="Examination Name" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Passing Year</span>
+                        <input type="number" class="col-md-12 inputFeild" id="txtPassingYear" placeholder="Passing Year" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Board/University</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtBoardUniversity" placeholder="Board / University" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Roll No</span>
+                        <input type="number" class="col-md-12 inputFeild" id="txtRollNo" placeholder="Roll No" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Marks Obtained</span>
+                        <input type="number" class="col-md-12 inputFeild" id="txtMarksObtained" placeholder="Marks Obtained" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Max Marks</span>
+                        <input type="number" class="col-md-12 inputFeild" id="txtMaxMarks" placeholder="Max Marks" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9">
+                        <span style="font-family:Verdana;font-size:1.5rem;font-weight:bold;color:#2ac12aab;">CANDIDATE'S MAILING ADDRESS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">House No</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtHouseNo" placeholder="House No" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Street / Village</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtStreetVillage" placeholder="Street / Village" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Post Office</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtPostOffice" placeholder="Post Office" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">District</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtDistrict" placeholder="District" />
+                    </div>
+                    <div class="col-md-3">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">State</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtState" placeholder="State" />
+                    </div>
+                    <div class="col-md-3">
+                        <button type="button" id="btnSubmit" class="btn btn-success btn-sm" style="margin-top: 3rem;" onclick="submitExaminationForm()">Submit</button>
+                        <button type="button" id="btnReset" class="btn btn-warning btn-sm" style="margin-top: 3rem;" onclick="clearAllControls()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </form>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/examination.js"></script>
+</body>
+</html>

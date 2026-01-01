@@ -1,0 +1,361 @@
+﻿<html>
+<head>
+    <meta charset="utf-8">
+    <title>E-log Book  Report</title>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet">
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet">
+    <link href="../stylesheet/style.css" rel="stylesheet">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <style type="text/css">
+        @media print {
+            * {
+                -webkit-print-color-adjust: exact;
+            }
+            #divstudentactivityDetails tbody tr td {
+                padding: 20px;
+                font-size: 12px;
+            }
+
+            table thead tr {
+                border: 1px solid black !important;
+                font-weight: bold;
+            }
+
+            .main-table {
+                border: 1px solid black !important;
+            }
+
+            .stdDetails td {
+                border: 1px solid black;
+                padding: 22px;
+                font-weight: bold;
+            }
+
+        .pageheading h3 {
+            font-weight: bold;
+            font-size: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+            #dtstudentactivityDetails tbody tr td {
+                padding: 15px;
+            }
+
+            #printMe {
+                display: block;
+            }
+
+            a[href]:after {
+                content: none !important;
+            }
+
+            #section-to-print {
+                position: absolute;
+                left: 10px;
+                top: 0px;
+            }
+
+            .print_area {
+                width: 99%;
+                border: 1px solid;
+                margin-left: 0;
+                margin-top: 0;
+                margin-bottom: 0;
+            }
+
+            .bg_pattern {
+                background: url('../images/eraLogo.png') repeat
+            }
+
+            .watermark {
+                margin-top: 10%;
+            }
+        }
+        #padding td {
+            padding: 3px
+        }
+        .bg {
+            background-color: #525659
+        }
+        .a4 {
+            width: 210mm;
+            height: auto;
+            background-color: white;
+            border: 1px solid;
+            margin-left: 20%;
+            margin-top: 2%;
+            margin-bottom: 2%;
+            font-family: verdana;
+        }
+        table tbody td {
+            font-size: 1.2rem !important;
+        }
+        .flxaa {
+            display: flex;
+            justify-content: space-between;
+        }
+        table thead tr td {
+            border: 1px solid black !important;
+        }
+    </style>
+    <style type="text/css">
+        #padding td {
+            padding: 3px
+        }
+        table thead tr td {
+            border: 1px solid black !important;
+        }
+        #divstudentactivityDetails tbody tr td {
+            padding: 20px;
+            font-size: 12px;
+        }
+        table thead tr {
+            border: 1px solid black !important;
+            font-weight: bold;
+        }
+        .main-table {
+            border: 1px solid black !important;
+        }
+        .stdDetails td {
+            border: 1px solid black;
+            padding: 22px;
+            font-weight: bold;
+        }
+        .pageheading h3 {
+            font-weight: bold;
+            font-size: 30px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        #dtstudentactivityDetails tbody tr td {
+            padding: 15px;
+        }
+        .actdetail {
+            position: inherit;
+            position: inherit;
+        }
+    </style>
+</head>
+<body class="bg">
+    <button style="float: right;margin-top:5%;margin-right:6%;" onclick="printReport()"><img src="../images/print.png" alt="Print"> </button>
+    <div id="printarea" class="a4">
+        <!--Page 1-->
+        <div id="divstudentactivityDetailsPage1" class="main-table" style="max-width:900px;margin: auto;height:1000px;border: 1px solid black !important;">
+            <div style="text-align:center;margin-top:60px;"><img style="height:200px" src="../images/HIMSRLogo1.png" /></div>
+          
+            <div class="pageheading"><h3 style="font-weight: bold; font-size: 30px; text-align: center; margin-top: 40px; text-transform: uppercase;" class="course"></h3></div>
+            <div class="pageheading"><h3>LOGBOOK</h3></div>
+            <div class="pageheading"><h3>BATCH -<span class="stdbatch" style="font-weight: bold !important;font-size: smaller !important;"></span></h3></div>
+            <div class="pageheading">
+                <!--<h3>Faculty Of Medicine</h3>-->
+                <h3>HAMDARD INSTITUTE OF MEDICAL <br />SCIENCES & RESEARCH</h3>
+                <h3>HAMDARD NAGAR, NEW DELHI-110062</h3>
+            </div>
+        </div>
+        <!--Page 2-->
+        <div id="divstudentactivityDetailsPage2" class="main-table" style=" max-width:900px;margin: auto;height:1000px;border:1px solid black;">
+            <div style="text-align:center;margin-top:50px;"><img style="height:200px" src="../images/HIMSRLogo1.png" /></div>
+            <div>
+                <h3 style="font-weight: bold;font-size: 30px;text-align: center;margin-top: 40px;">
+                    STUDENT'S PERSONAL DETAILS
+                </h3>
+            </div>
+            <table style=" width: 90%; margin-top: 40px;border-collapse: collapse;margin-left: 45px;">
+                <tbody>
+                    <tr class="stdDetails" style=" border: 1px solid black;">
+                        <td>
+                            Name of Candidate
+                        </td>
+                        <td style="border:1px solid black;" class="stdName"></td>
+                    </tr>
+                    <tr class="stdDetails">
+                        <td>
+                            Batch
+                        </td>
+                        <td style="border: 1px solid black;" class="stdbatch"></td>
+                    </tr>
+                    <tr class="stdDetails">
+                        <td>
+                            Date of Admission
+                        </td>
+                        <td style="border:1px solid black;" class="stdadmission"></td>
+                    </tr>
+                    <tr class="stdDetails">
+                        <td>
+                            Date of beginning of the Session
+                        </td>
+                        <td style="border:1px solid black;" class="stdstartdate"></td>
+                    </tr>
+                    <tr class="stdDetails">
+                        <td>
+                            Biometric Id
+                        </td>
+                        <td style="border:1px solid black;" class="punchId"></td>
+                    </tr>
+                    <tr class="stdDetails">
+                        <td>
+                            University Enrollment no
+                        </td>
+                        <td style="border:1px solid black;" class="enrollmentNo"></td>
+                    </tr>
+                    <tr class="stdDetails">
+                        <td>
+                            Complete Permanent Address
+                        </td>
+                        <td style="border:1px solid black;" class="address"></td>
+                    </tr>
+                    <tr class="stdDetails">
+                        <td>
+                            E mail ID (in capital letters)
+                        </td>
+                        <td style="border: 1px solid black;" class="email"></td>
+                    </tr>
+                    <tr class="stdDetails">
+                        <td>
+                            Mobile No
+                        </td>
+                        <td style="border:1px solid black;" class="mobileNo"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!--Page 3-->
+        <div id="divstudentactivityDetailsPage3" class="main-table" style=" max-width:900px;margin: auto;height: 1000px;border:1px solid black;">
+            <table style="width:100%;margin-top: 60px;padding: 30px;" id="personal_info">
+                <tbody>
+                    <tr>
+
+                        <td>
+                            <h3 style="font-weight: bold;font-size: 30px;text-align:center;">GENERAL INSTRUCTIONS</h3>
+                            <div style="width:43rem"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><h2 style="font-size:20px;font-weight: 500 !important;"> 1)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The Logbook is a record of the academic / co-curricular activities of the designated student , who would be respnsible for maintainining his / her logbook.</h2></td>
+                    </tr>
+                    <tr>
+                        <td><h2 style="font-size:20px;font-weight: 500 !important;"> 2)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The Student is responsible for filling all the entries in the logbook duly verified by the Faculty Incharge.</h2></td>
+                    </tr>
+                    <tr>
+                        <td><h2 style="font-size:20px;font-weight: 500 !important;"> 3 )&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Entries in the logbook will be reflect the activities undertaken in the department &  have to be scrutinized by the Head and PG Co-ordinator of the concerned department..</h2></td>
+                    </tr>
+                    <tr>
+                        <td><h2 style="font-size:20px;font-weight: 500 !important;"> 4 )&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The Logbook is a record of various activities by the student like :.</h2></td>
+
+                    </tr>
+                    <tr>
+                        <td>
+                            <ul style="font-size:20px;font-weight: 500 !important;">
+                                <li><h2 style="font-size:19px;font-weight: 500 !important;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Overall participation & performance</h2> </li>
+                                <li><h2 style="font-size:19px;font-weight: 500 !important;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Participation in academic sessions</h2></li>
+                                <li><h2 style="font-size:19px;font-weight: 500 !important;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Record of completion of pre-determined activities.</h2></li>
+                                <li><h2 style="font-size:19px;font-weight: 500 !important;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Acquisition of desired compentencies</h2></li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><h2 style="font-size:20px;font-weight: 500 !important;"> 5 )&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;The Logbook is a record of work done by the candidate in that department / specialty and should be varified by the University before submitting the application of the students for the University examination .</h2></td>
+                    </tr>
+                    <tr>
+                        <td><h2 style="font-size:20px;font-weight: 500 !important;"> 6 )&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Logbook shall be maintained for each acadamic year / session.</h2></td>
+                    </tr>
+                    <tr>
+                        <td><h2 style="font-size:20px;font-weight: 500 !important;"> 7 )&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Additional pages (as per need) can be used by students, and shall be maintained in spiral bound form.</h2></td>
+                    </tr>
+                    <tr>
+                        <td><h2 style="font-size:20px;font-weight: 500 !important;"> 8 )&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Logbook shall be submitted, along with the practical manual during the university Practical and Viva-Voce in the department.</h2></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <!--Page 4-->
+        <div>
+            <table id="dtstudentactivityDetails" style="max-width: 900px; margin: auto;height: auto;border-collapse:collapse;border:1px solid black;">
+                <thead class="actdetail">
+                    <tr>
+                        <td colspan="5" style="text-align:center;">
+                            <div>
+                                <h5 style="font-size: 20px; font-weight: bold;" class="course">
+                                </h5>
+                                <h5 style="font-size: 20px; font-weight: bold;" class="stdbatch">
+                                </h5>
+                                <h6 style="font-weight: bold;font-size:17px;">Details of participation of M.D student in various academic activities like Seminar / Journal Club / Case presentation / postings / Teaching / assignment etc.</h6>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr style="text-align: center;">
+                        <td class="td_Srno" style="display:none;border:1px solid black;">S.No</td>
+                        <td class="td_date" style="padding:20px;border:1px solid black;font-weight: bold;">Date</td>
+                        <td class="td_activity" style="padding:20px;border:1px solid black;font-weight: bold;">Activity</td>
+                        <td class="td_details" style="padding:20px;border:1px solid black;font-weight: bold;">Details</td>
+                        <td class="td_signature" style="padding:20px;border:1px solid black;font-weight: bold;">Faculty Signature</td>
+                    </tr>
+                </thead>
+                <tbody style="font-size: 12px !important;"></tbody>
+                <tfoot id="td_tfoot" style="border-bottom:1px solid white;border-right:1px solid white;border-left:1px solid white;">
+                    <tr>
+                        <td colspan="1" style="padding: 25px;">
+                            <div>
+                                <div style="text-align:center;font-weight:bold;font-size:15px">Signature</div>
+                                <div style="text-align:center;font-weight:600;font-size:17px">Student</div>
+                            </div>
+                        </td>
+                        <td colspan="2" style="padding: 25px;">
+                            <div>
+                                <div style="text-align:center;font-weight:bold;font-size:15px">Signature</div>
+                                <div style="text-align: center; font-weight: 600; font-size: 17px">PG Coordinator</div>
+                            </div>
+                        </td>
+                        <td colspan="1" style="padding: 25px;">
+                            <div>
+                                <div style="text-align:center;font-weight:bold;font-size:15px">Signature</div>
+                                <div style="text-align:center;font-weight:600;font-size:17px">Head of Department</div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="4">
+                            <div style="float: right;"><p> Page no ..............</p></div>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+    <br>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/studentElogBookreport.js"></script>
+    <script type="text/javascript">
+        var printReport = function () {
+            var divToPrint = document.getElementById('printarea');
+            var style = "<style>";
+            style = style + ".pageheading h3 {font-weight: bold;font-size: 30px;text-align: center;margin-top: 40px;}";
+            style = style + ".stdDetails td {border: 1px solid black;padding: 22px;font-weight: bold;}";
+            style = style + ".course {font-weight: bold;font-size: 30px;text-align:center;margin-top:40px;}";
+            style = style + "</style>";
+            var newWin = window.open('', 'Print-Window');
+            newWin.document.open();
+            newWin.document.write(style);
+            newWin.document.write('<html><body onload="window.print()">' + divToPrint.innerHTML + '</body></html>');
+            newWin.document.close();
+            //$('#td_tfoot').hide();
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var url_string = window.location.href;
+            var url = new URL(url_string);
+            var userId = url.searchParams.get("userId");
+            studentActivityDetail(userId);
+            showpersonalDetail(userId)
+        });
+        $(".setDefaultCursor").off("mouseover");
+    </script>
+</body>
+</html>

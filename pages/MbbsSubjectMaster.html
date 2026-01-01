@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>COURSE SUBJECTS MIN & MAX MARKS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    COURSE SUBJECTS MIN & MAX MARKS
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+
+
+                        <input type="hidden" id="ddlId" />
+                        <div class="col-md-3">
+                            <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSemList();getPaperType();"><option value="">Course*</option></select>
+                        </div>
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <select id="ddlSemester" class="col-md-12 inputFeild"><option value="">Semester*</option></select>
+                            </div>
+                        </div>
+                        <div id="divBatch">
+                            <div class="col-md-3">
+                                <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">Bacth*</option></select>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select id="ddlSubjectss" class="col-md-12 inputFeild"><option value="">Subject*</option></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <select id="ddlPaperType" class="col-md-12 inputFeild"><option value="">Paper Type*</option></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="number" class="col-md-12 inputFeild" id="minMarks" placeholder="Min Marks" />
+                        </div>
+
+                        <div class="col-md-3">
+                            <input type="number" class="col-md-12 inputFeild" id="maxMarks" placeholder="Max Marks" />
+                        </div>
+
+                    </div>
+
+                    <div class=" btnss btn2">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="submitSubject()" id="btnSubmit"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div style="display: none;" class="savebtn1" onclick="updateSubject()" id="btnupdate"><i class="fa fa-check-circle-o"></i>Update</div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+
+        <div id="studentMarksUpdate">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="table-responsive commontbl" style="max-height:46vh;">
+                        <table id="mbbssubjectUpdate" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_id">id</td>
+                                    <td class="td_course">Course</td>
+                                    <td class="td_semester">Semester</td>
+                                    <td class="td_subject">Subject</td>
+                                    <td class="td_papertype">Paper Type</td>
+                                    <td class="td_min">Min Marks</td>
+                                    <td class="td_max">Max Marks</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/MbbsSubjectMaster.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+    <script>
+        $("input[type='radio']").click(function () {
+            var radio = $("input[name=ddlBarCode]:checked").val();
+            //alert(radio);
+            if (radio == "0") {
+
+                $('.td_barcode').hide();
+            }
+            if (radio == "1") {
+
+                $('.td_barcode').show();
+            }
+        });
+    </script>
+
+</body>
+</html>

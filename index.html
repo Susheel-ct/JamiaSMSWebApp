@@ -1,0 +1,660 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link href="stylesheet/style.css" rel="stylesheet" />
+    <link href="stylesheet/login.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+        .closebtn a {
+            padding: 6px 20px !important;
+            border-radius: 20px !important;
+            width: 100%;
+            background: #b0584f !important;
+            border: solid 1px #9b3e34 !important;
+            color: #fff;
+            display: inline-block;
+        }
+
+        .sub button {
+            padding: 6px 20px !important;
+            border-radius: 20px !important;
+            width: 100%;
+            background: #00a160 !important;
+            border: solid 1px #076a42 !important;
+            color: #fff;
+        }
+
+        .forgotc {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        a#btnclose {
+            /*position: absolute;*/
+            /* z-index: 1050; */
+            /*right: 32px;
+                   bottom: 65px;
+                   padding: 6px 12px;*/
+        }
+
+        .col-md-3.mob-number {
+            font-size: 1.6rem !important;
+        }
+
+        .login-area .headtitle {
+            font-size: 22px !important;
+            line-height: 25px !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #009e59;
+            /*text-shadow: 0px 1px 2px;*/
+        }
+
+        .login-area .subtitle {
+            font-size: 20px !important;
+            line-height: 27px;
+            color: #bc524b;
+            font-weight: bold;
+            /* text-shadow: -1px 0px 0px; */
+            margin-top: 10px;
+        }
+
+        .login-area {
+            background: none;
+        }
+
+            .login-area .fieldsection {
+                padding: 0 0px;
+                max-width: 300px;
+                margin: auto;
+            }
+
+            .login-area .formfield {
+                border-radius: 5px;
+                border: 1px solid #EDEDED !important;
+                background: #F4F4F4 !important;
+                text-align: center;
+                font-size: 16px;
+                height: 34px;
+            }
+
+        button#btnForgetPassword {
+            color: #171A53;
+            background: transparent;
+            border: none;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .login-area .submitbtn {
+            border-radius: 20px;
+            font-size: 18px;
+            width: 100%;
+            background: #4D6AEB;
+            border: solid 1px #6480fd;
+            max-width: 180px;
+        }
+        .loginBg {
+           /* background-position: inherit !important;*/
+        }
+        .login-form-section {
+            padding: 37% 0 0 !important;
+        }
+
+        .login-bg {
+            /*  background: #3992eff2;*/
+            padding: 0px 20px 10px;
+            border-radius: 5px;
+            box-shadow: 1px 10px 30px 1px;
+            background: #ffffff;
+        }
+
+        .login-area {
+            margin-top: 0px;
+        }
+
+        .login-bg {
+           /* height: 56vh;*/
+        }
+
+        .loginlogo {
+            margin-top: 20px;
+        }
+
+        .row.log0-ro img {
+            height: 14rem;
+            border-radius: 19rem;
+            margin-bottom: 10px;
+            width: auto;
+        }
+        .powered {
+            margin-top: 10px;
+        }
+
+        .glow {
+            animation: blinker 1.4s linear infinite;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: sans-serif;
+            background: black;
+        }
+
+
+        .glow {
+            animation: blinker 1.4s linear infinite;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            font-family: sans-serif;
+        }
+
+
+
+
+        @keyframes blinker {
+            0% {
+                opacity: 0;
+            }
+        }
+        /*.glow {
+         font-size: 24px;
+         color: #fff;
+         text-align: center;
+         -webkit-animation: glow 1s ease-in-out infinite alternate;
+         -moz-animation: glow 1s ease-in-out infinite alternate;
+         animation: glow 1s ease-in-out infinite alternate;
+        }*/
+
+        @-webkit-keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 30px #fff, 0 0 30px #e60073, 0 0 40px #e60073, 0 0 50px #e60073, 0 0 60px #e60073, 0 0 70px #e60073;
+            }
+
+            to {
+                text-shadow: 0 0 30px #fff, 0 0 40px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6, 0 0 60px #ff4da6, 0 0 70px #ff4da6, 0 0 80px #ff4da6;
+            }
+        }
+
+        @media (max-width: 990px) {
+
+            .col-md-3.mob-number {
+                margin-top: -4%;
+                font-size: 4rem !important;
+                margin-top: -5% !important;
+            }
+
+            p#heading2 {
+                /*  font-size: 5rem !important;*/
+            }
+
+            .row.log0-ro img {
+                height: 12rem;
+                /*border-radius: 19rem;
+                       width: 35rem;*/
+            }
+
+            a#btnclose {
+                /*float: right;
+                       margin-top: 20px;
+                       margin-right: 25px;
+                       position: absolute;
+                       bottom: 7px;*/
+            }
+
+            input#enrollmentNo {
+                /*width: 94rem !important;
+                       margin-left: 9px;
+                       height: 7rem;
+                       font-size: 4rem;
+                       border-radius: 20rem;*/
+            }
+
+            .sds1 {
+                padding: 10px !important;
+            }
+
+            input#mobileNo {
+                /* width: 94rem !important;
+                       margin-left: -9px;
+                       height: 7rem;
+                       font-size: 4rem;
+                       border-radius: 20rem;*/
+            }
+
+            .modal {
+                /*position: fixed;
+                       top: 70rem;
+                       right: 29px;
+                       bottom: 0;
+                       left: 80px;
+                       z-index: 1050;
+                       display: none;
+                       overflow: hidden;
+                       -webkit-overflow-scrolling: touch;
+                       outline: 0;
+                       height: 450px !important;
+                       background-color: whitesmoke;*/
+                /*   display: block;*/
+                /*max-width: 85% !important;
+                       height: 300px;
+                       position: center;
+                       left: 9rem !important;
+                       margin-top: 0px;*/
+            }
+
+            .glow {
+                animation: blinker 1.4s linear infinite;
+                color: #fff;
+                font-size: 30px;
+                font-weight: bold;
+                font-family: sans-serif;
+                background: black;
+            }
+
+
+            .row.log0-ro {
+                /*margin-top: 230px !important;*/
+            }
+
+            .login-area .subtitle {
+                /*font-size: 57px;
+                       line-height: 2;
+                       color: #ff0707;
+                       font-family: system-ui;
+                       font-weight: bold;
+                       text-shadow: -1px -2px 0px;*/
+            }
+
+            button#btnForgetPassword {
+                margin-top: 15px;
+                /* background: #091f6a !important;
+                    border: solid 1px #ffffff57 !important;
+                    color: white;
+                    width: 87%;
+                    height: 12rem;
+                    border-radius: 58px;
+                    border-radius: 64px !important;
+                    font-size: 6rem;*/
+            }
+
+            .login-bg {
+                max-width: 500px;
+                margin: auto;
+            }
+
+            .login-area {
+                /*text-align: center;
+                       background: none;
+                       padding: 0px;*/
+            }
+
+            .container.logn-frm-student {
+                width: 100%;
+            }
+
+            .login-bg {
+                /* background: none;
+                       padding: 20px 20px 0;*/
+            }
+
+            .login-respo {
+                margin-top: 28rem !important;
+            }
+
+            .row.login-respo {
+                margin-top: 5rem !important;
+            }
+
+            .login-bg img {
+                /*HEIGHT: 266PX;
+                       WIDTH: 266PX;
+                       BORDER-RADIUS: 156PX;*/
+            }
+
+            .login-area .headtitle {
+                font-size: 16px !important;
+                line-height: 16px !important;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #10814a; /*#091f6a;*/
+                /*text-shadow: 11px 1px 0px;*/
+            }
+
+            .login-area .subtitle {
+                font-size: 18px !important;
+                line-height: 15px;
+            }
+
+            .login-area .formfield {
+                /*display: block;
+                       width: 100%;
+                       line-height: 30px;
+                       margin: 5px 0;
+                       color: #ada5a5;
+                       font-size: 44px;
+                       height: 110px;
+                       BORDER-RADIUS: 13rem;
+                       margin-bottom: 42px;*/
+            }
+
+            .form-control {
+               /* padding: 22px 33px;*/
+            }
+
+            .login-area .submitbtn {
+                /*border-radius: 52px;
+                    font-size: 58px;
+                    width: 87% !important;
+                    background: #009e59;
+                    border: solid 1px #ffffff70;
+                    HEIGHT: 12REM;
+                    MARGIN-TOP: 33PX;*/
+            }
+
+            .loginTextFooter {
+                font-size: 5.3rem;
+            }
+
+            .col-md-3.enrollment-no {
+                /* font-size: 5rem !important;
+                       font-family: revert;
+                       margin-top: -1% !important;*/
+            }
+
+            bg-dark-over {
+                background: #00000014;
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                padding: 5% 0;
+                margin-top: 36%;
+            }
+
+            .row.login-respo {
+                margin-top: 28rem;
+            }
+
+            .row.log0-ro {
+                /*margin-top: 230px;
+                       width: 100%;*/
+            }
+
+            .btn-xs {
+                padding: 0px 35px !important;
+                font-size: 34px !important;
+                line-height: 1.5 !important;
+                border-radius: 3px !important;
+            }
+        }
+
+        .toggle-password {
+            cursor: pointer;
+            font-size: 18px;
+            position: absolute;
+            right: 30px;
+            top: 15px;
+        }
+
+        .closebtn a:hover {
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        p.txtpoph {
+            text-align: center;
+            margin-bottom: 0 !important;
+            background: #b75751;
+            padding: 5px 10px;
+            font-size: 16px;
+            color: #fff;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .sds1 label {
+            font-size: 16px !important;
+            color: #5a1210;
+        }
+
+        .sds1 input {
+            border: 1px dashed #ddd !important;
+            background: #fff !important;
+            font-size: 13px;
+        }
+
+        .sds1 {
+            padding: 20px;
+        }
+
+        .custommodal {
+            /*            max-width: 800px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);*/
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0px 2px 10px #ddd;
+            padding-bottom: 15px;
+            max-width: 500px;
+            margin: 200px auto 200px;
+            width: 100%;
+        }
+
+        .bg-dark-over1 {
+            background: #000000b5;
+        }
+
+        .sds {
+            display: inline-block;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="loginBg">
+        <section class="fullHeight  ng-scope">
+
+
+            <div class="container logn-frm-student">
+                <div class="ffgfgfg">
+                    <div class="row login-respo">
+                    
+
+                        <!--<div class="col-md-3 col-xs-3"></div>
+                        <div class="col-md-3 col-xs-9"></div>-->
+                        <div class="col-md-5 col-xs-12" style=" margin-top: 11px;">
+                        <div class="login-form-section">
+                            <div class="login-area">
+                                <div class="login-bg">
+                                    <div class="row log0-ro">
+                                        <div class="col-md-12 col-xs-12 loginlogo" id="log-imp-clo">
+                                            <img src="images/HIMSRLogo1.png" />
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <div class="titlesection">
+                                                <span class="headtitle">Hamdard Institute of Medical Sciences & Research</span><br>
+                                                <span class="subtitle">Student Management System</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="fieldsection">
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <!--<select id="ddlLoginType" class="form-control formfield" required="">
+                            <option>Select Login Type</option>
+                            <option value="Admin">Admin</option>
+                            <option value="User">User</option>
+                            <option value="Teacher">Teacher</option>
+                            <option value="Student">Student</option>
+                            </select>-->
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <input type="text" class="col-md-12 col-xs-12 form-control formfield" placeholder="StudentId/Enrollment No." id="username" required="" autocomplete="off" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <input type="password" class="col-md-12 form-control formfield" placeholder="Password" id="password" required="" autocomplete="off" />
+					
+						<i class="toggle-password fa fa-fw fa-eye-slash"></i>
+					
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 col-xs-12">
+                                            <!--<h4 class="forgotpass">Forgot Password?</h4>-->
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin-top:10px">
+
+                                        <div class="col-md-12" style="font-size:18px">
+                                            <button type="button" id="btnForgetPassword" onclick="ForgetPassword()">Forgot Password ?</button>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <button type="button" id="btnLogin" onclick="login()" class="btn btn-warning submitbtn">Sign In</button>
+                                        </div>
+
+                                        <div class="col-sm-12">
+                                            <div class="powered">Powered by <span>Criterion Tech Pvt Ltd</span></div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-12" style=" margin-top: 5rem;display:none" ><a class="glow" style="background-color: darkred;border-radius:17px;font-family: cursive;cursor: pointer;text-decoration:none;" target="_blank" href="studentFeedback1.html">&nbsp;&nbsp;&nbsp;Student Feedback&nbsp;&nbsp;&nbsp;</a></div>
+                                    <div class="row">
+                                        <!--<div class="col-md-12 col-xs-12">
+                                            <div class="footersection">
+                            <h4 class="loginTextFooter">
+                                We respect your privacy<br />
+                                We hate spam as much as you do.
+                            </h4>
+                        </div>
+                                        </div>-->
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="col-md-7 col-xs-12">&nbsp;</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <!--MODAL POPUP-->
+            <div id="modalStudentInfo" class="modal  bg-dark-over1" style="padding: 20px;">
+                <div class="custommodal">
+                    <p id="heading2" style="display:none;" class="txtpoph">Forget Password</p>
+                    <div class="sds" id="dtCancelForm" class="table table-bordered table-striped table-hover">
+                        <div class="sds1">
+                            <div class="row">
+                                <div class="col-md-4 enrollment-no"><label>Enrollment No.</label></div>
+                                <div class="col-md-8">
+                                    <input type="text" class="col-md-12 inputFeild" placeholder="Enrollment No." id="enrollmentNo" required="" autocomplete="off" />
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4 mob-number"><label>Mobile No.</label></div>
+                                <div class="col-md-8">
+                                    <input type="number" class="col-md-12 inputFeild" placeholder="Mobile No." id="mobileNo" required="" autocomplete="off" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="bn-submit forgotc">
+                                <div class="sub"> <button type="button" id="btnSubmit" onclick="getPassword()" class="btn btn-danger submitbtn">Submit</button></div>
+                                <div class="closebtn"> <a id="btnclose" onclick="Close()" rel="modal:close">Close</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                </div>
+
+
+
+
+            <!---->
+        </section>
+    </div>
+
+    <!--<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>-->
+    <!-- <script src="assets/js/jquery.min.js"></script>-->
+    <script src="javascript/Login.js"></script>
+    <!--<style>
+        @media only screen and (max-width: 600px) {
+            .login-respo {
+                MARGIN-TOP: 28REM;
+            }
+
+            .login-bg img {
+                HEIGHT: 266PX;
+                WIDTH: 266PX;
+                BORDER-RADIUS: 156PX;
+            }
+
+            .login-area .headtitle {
+                font-size: 35px;
+                font-weight: 700;
+                text-transform: uppercase;
+                color: #fefefd;
+            }
+
+            .login-area .formfield {
+                display: block;
+                width: 100%;
+                line-height: 30px;
+                margin: 5px 0;
+                color: #ada5a5;
+                font-size: 44px;
+                height: 110px;
+                BORDER-RADIUS: 36PX;
+                margin-bottom: 42px;
+            }
+
+            .form-control {
+                 padding: 22px 33px;
+            }
+            .login-area .submitbtn {
+                border-radius: 52px;
+                font-size: 58px;
+                width: 87%;
+                background: #091f6a;
+                border: solid 1px #000;
+                HEIGHT: 12REM;
+                MARGIN-TOP: 33PX;
+            }
+            .loginTextFooter {
+                font-size: 5.3rem;
+            }
+        }
+    </style>-->
+<script>
+$(".toggle-password").click(function() {
+    $(this).toggleClass("fa-eye fa-eye-slash");
+    input = $(this).parent().find("input");
+    if (input.attr("type") == "password") {
+        input.attr("type", "text");
+    } else {
+        input.attr("type", "password");
+    }
+});
+</script>
+</body>
+
+</html>

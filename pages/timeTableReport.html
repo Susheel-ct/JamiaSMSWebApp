@@ -1,0 +1,191 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Time Table Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--<link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">-->
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 54%;
+            margin-top: 3%;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh">
+                        TIME TABLE REPORT
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="margin-top:2rem">
+                <div class="col-md-12">
+                    <div class="col-md-12">
+                        <div class="fieldsec">
+                            <!--Course List-->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem;float:left;margin-top:1rem"> Course</span>
+                                <select id="ddlCourse" class="col-md-12 inputFeild" onchange="getSubjectByCourseId()"></select>
+                            </div>
+                            <!--Subject List-->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Subject</span>
+                                <select id="ddlSubjectss" class="col-md-12 inputFeild"><option value="">--select--</option></select>
+                            </div>
+                            <!--Subject Type-->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Subject Type</span>
+                                <select id="subjectType" class="col-md-12 inputFeild" required="required"><option value="">Select</option></select>
+                            </div>
+                            <!--Teacher List-->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Teacher</span>
+                                <select id="txtTeacherCode" class="col-md-12 inputFeild"><option>--select--</option></select>
+                            </div>
+                            <!--From Date-->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Date From<sup style="color:red">*</sup></span>
+                                <input type="date" id="dateFrom" class="col-md-12 inputFeild" />
+                            </div>
+                            <!--To Date-->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem; float:left;margin-top:1rem">Date To<sup style="color:red">*</sup></span>
+                                <input type="date" id="dateTo" class="col-md-12 inputFeild" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--Button-->
+                <div class="col-md-12">
+                    <div class="col-md-12 btnss" style="margin-top:10px;">
+                        <div>
+                            <label class="btn btn-sm" style="background: #14a983; color: white; padding: 4px; border-radius: 5px; ">
+                                <input type="checkbox" id="check_id">&nbsp;Completed Lecture only
+                            </label>
+                        </div>
+                        <div>  <button type="button" id="submit" onclick="getAllReport()" class="btn" style="background:#F7941D;color:white;border-radius: 5px;">Search</button></div>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+        <button style="float: right;margin-top:0%;margin-right:1%;" onclick="printDiv('printMe')"><img src="../images/print.png" alt="Print Report"> </button>
+        <div id='printMe'>
+            <div id="studentMarksUpdate">
+                <div class="row">
+                    <div class="col-md-12" style="margin-top:20px">
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                <table id="lectureReport" class="table table-striped" style="width: 100%;height:auto">
+                                    <thead>
+                                        <tr>
+                                            <td class="td_id" style="display:none;">id</td>
+                                            <td class="td_sno">S.No</td>
+                                            <td class="td_subject">Subject</td>
+                                            <td class="td_teacher">Teacher</td>
+                                            <td class="td_topic">Topic Name</td>
+                                            <td class="td_date">Date</td>
+                                            <td class="td_intime">InTime</td>
+                                            <td class="td_outtime">OutTime</td>
+                                            <td class="td_punchIn">PunchIn</td>
+                                            <td class="td_punchOut">PunchOut</td>
+                                            <td class="td_lecturetime">Lecture Time</td>
+                                            <td class="td_action">Action</td>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        <div id="error" style="display:none;color:red">No data to display</div>
+                                        <div id="loader" style="display:none" class="loader"></div>
+                                    </tbody>
+
+                                </table>
+                                <div id="totalTimehr" style="font-weight:bold;margin-left: 20%;display:none;font-size: 15px;margin-left:20%;margin-bottom:5%">Total Lecture Time(hrs) -  <span id="totalTime"></span> &nbsp;&nbsp;&nbsp;&nbsp; Total Lecture Done -  <span id="lectureDone"></span> </div>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/timeTableReport.js"></script>
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+
+    <script type="text/javascript">
+        function printDiv(divName) {
+            
+            var printContents = document.getElementById(divName).innerHTML;
+            //alert(printContents);
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+        }
+       </script>
+       <script type="text/javascript">
+           shortcut.add("ctrl+p", function () {
+               //alert();
+              
+               var printContents = document.getElementById("printMe").innerHTML;
+              // $('table').attr('overflow','none');
+               var originalContents = document.body.innerHTML;
+               document.body.innerHTML = printContents;
+               window.print();
+               return false;
+               document.body.innerHTML = originalContents;
+           });
+       </script>
+	
+
+</body>
+</html>

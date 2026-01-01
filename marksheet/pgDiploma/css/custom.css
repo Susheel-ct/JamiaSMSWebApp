@@ -1,0 +1,23 @@
+
+.bg {
+	background-color: #525659
+}
+.a4 {
+	width: 210mm;height: 297mm;background-color: white;border:1px solid;margin-left: 20%;margin-top: 2%;margin-bottom: 2%;font-family: verdana;
+}
+body {
+	font-family: monospace;
+}
+.personal_info td {
+	font-family: unset;font-size: 12.5px;font-weight: bold;padding-left: 15px;
+}
+.mark_head td {
+	border:1px solid;font-size: 14px;padding:5px;font-weight: bold;text-align: center;
+}
+.marks td {
+	border:1px solid;font-size: 13px;padding:5px;border-right: 1px solid black;text-align: center;padding: 7px;
+}
+
+.result td {
+	font-size: 14px;border:1px solid;padding: 7px;
+}

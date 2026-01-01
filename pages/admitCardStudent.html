@@ -1,0 +1,144 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>Admit Card</title></head>
+	<style type="text/css">
+		#ul-list{margin: 0;font-size: 10px;padding: 0;margin-left: 10px;margin-top: 1px;}
+		.container
+		{width: 100%;box-sizing: border-box;height: auto;font-family: 'Arial Rounded MT Bold', Arial, Helvetica, sans-serif;padding-top: 5%;}
+		.content{width: 100%; box-sizing: border-box;height: auto;border: 1px solid green;background: #edf1ea;}
+		.prop-name{width: 100%;box-sizing: border-box;background: green;color: white;}
+		.img-content{width: 15%;box-sizing: border-box;float: left;padding: 2px 0 0 2px;}
+		.img-content img{width: 83px; border-radius: 2px;}
+		.pro-heading{width: 85%;box-sizing: border-box;float: left;text-align: center;}
+		.clear-fix{content: "";display: table;clear: both;}
+		.head-font{font-size: 22px;font-weight:600;}
+		.stu-detail{width: 100%; box-sizing: border-box;}
+		.tbl-stu-detail{width: 100%;}
+		 .td1{font-size: 10px;font-weight: bold;padding: 2px;}
+		 .td2{font-size: 10px;padding: 2px;}
+		.center-photo-sign{width: 100%;box-sizing: border-box; border-top: 1px solid green;}
+		.exam-center{width: 73%;box-sizing: border-box;float: left;}
+		.left-studing{width: 70%;box-sizing: border-box;float: left; border-right: 1px solid green;}/* ---- */
+		.right-time
+		{width: 30%;box-sizing: border-box;float: left; text-align: center;padding: 1px 0 2px 0;font-size: 13px;}/* ---- */
+		.photo-sign{width: 27%;box-sizing: border-box;border-left:1px solid green;float: left;text-align: center;padding: 2.5px;padding-bottom: 10px;}
+		.photo-sign .img{width: 130px; height: 100px;border-radius: 2px;}
+		.photo-sign .sign{width: 130px; height: 28px;border-radius: 2px;}		
+		.clg-std{border-bottom: 1px solid green;}/* ---- */	
+		.exm-cntr .cntrl-sign{width: 130px;margin-top: 2px;height: 28px;}
+		.subject{width: 100%; box-sizing: border-box;padding: 5px 0 3px 2px;}
+		#ol-subject{margin: 0;padding: 0;margin-left: 20px; padding-top: 3px;list-style: number;}
+		#ol-subject li{font-size: 10px; font-weight:400; font: 'Arial Rounded MT Bold', Arial, Helvetica, sans-serif;letter-spacing: 1px;padding-top: 1px;}
+		.note{font-size: 12px;margin-top: 5px;}
+		.stu-info{font-weight: bold;font-size: 13px;}
+	</style>
+    <style>
+        @media print  
+{
+    div{
+        page-break-inside: avoid;
+        
+       
+    }
+    
+}
+
+    </style>
+    <style>
+        .td2 {text-transform: uppercase;
+        }
+    </style>
+
+</head>
+    
+    <script src="../javascript/script.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script>
+        var url_string = window.location.href;
+        var url = new URL(url_string);
+        var stuId = url.searchParams.get("data");
+        var objStu = {
+            userId: JSON.parse(localStorage.getItem('userDetails')).userId,
+            id: stuId
+        }
+        // alert(stuId);
+
+        $.ajax({
+            url: baseURL + "ExaminationForms/GetExaminationFormDetailsById",
+            method: "POST",
+            data: stuId,
+            contentType: "application/json; charset=utf-8",
+            headers: {
+                accessToken: JSON.parse(localStorage.getItem('userDetails')).accessToken
+            },
+            success: function (data, headers) {
+              
+                if (data.status == 1) {                    
+                  
+                    $.each(data.responseValue.examinationFormDetails, function (i) {
+                       
+                        abc = [];
+                        $.each(data.responseValue.subjectList, function (k) {
+                            abc += ('<ul><li>' + data.responseValue.subjectList[k].subjectName + '</li></ul>');
+                        });
+
+                        
+                        console.log(data);
+                        var gender = (data.responseValue.examinationFormDetails[0].gender).toUpperCase();
+
+                        $('.htmlcode').append('<div class="container"><div class="content"><div class="prop-name"><div class="img-content"><img src="https://www.erauniversity.in/exam/admin/images/logo1.png"></div><div class="pro-heading"><div class="head-font">ERA UNIVERSITY, LUCKNOW (UP)</div><label><b>ADMIT CARD</b></label></div><div class="clear-fix"></div></div><div class="stu-detail"><table class="tbl-stu-detail"><tr><td class="td1">ENROLLMENT NO.</td><td class="td2">' + this.enrollmentNo + '</td> <td class="td1">ROLL NO.</td><td class="td2" style="font-weight:bold">' + this.rollNumber + '</td></tr><tr><td class="td1">NAME OF THE CANDIDATE</td><td  class="td2">' + this.name + '</td> <td class="td1">FATHERS NAME </td><td class="td2">' + this.fatherName + '</td></tr><tr><td class="td1">GENDER</td><td  class="td2">' + gender + '</td>  <td class="td1">STUDENT TYPE</td><td class="td2">' + this.examType + '</td></tr><tr><td class="td1">COURSE</td><td class="td2">' + this.courseName + '&nbsp;(' + this.semester + ')' + '</td> <td class="td1">MONTH OF EXAMINATION</td><td class="td2">'+this.examMonth+'</td></tr></table></div><div class="center-photo-sign"><div class="exam-center"><div class="" style="border-bottom:1px solid green;"><div class="left-studing"><div class="clg-std td1">COLLEGE STUDYING : <div style="font-weight: 200;padding-top: 5px;">' + this.collegeName.toUpperCase() + ', SARFARZGANJ HARDOI RD, LUCKNOW' + '</div></div><div class="td1">CENTRE OF EXAMINATION/MODE : <div style="font-weight: 200;padding-top: 5px;">'+this.examCenter+'</div></div></div><div class="right-time td1"> TIMING OF EXAMINATION<BR><BR>'+this.examTime+'<span style="font-size: 14PX;"></span><br></div><div class="clear-fix"></div></div><div class="subject td1"><div>SUBJECTS :</div>' + abc + '<div class="subjects"></div></div></div><div class="photo-sign"><div class="td1">CANDIDATE PHOTO & SIGNATURE</div><div><img src="' + this.photo + '" alt="NA" target="_blank"  class="img"><br/><img src="' + this.signature + '" alt="NA" target="_blank" class="sign"></div><div class="exm-cntr td1"><img src="https://www.erauniversity.in/exam/admin/images/exam-control.jpg"  class="cntrl-sign"><br><span style="margin-top: 5px;">CONTROLLER OF EXAMINATION</span></div></div><div class="clear-fix"></div></div></div><div class="note"><b>Note:</b> Candidates should bring this admit card for appearing in the examination, failing which they will not be allowed to appear in the examination. The result shall be declared subject to eligibility of the candidate.</div><div  class="stu-info">अभ्यर्थियों के लिए आवश्यक  सूचना</div><ol id="ul-list"><li>अभ्यर्थी को केन्द्राध्यक्ष, सहायक केन्द्राध्यक्ष एवं कक्ष निरीक्षकों के निर्देषो का सर्वथा अनुपालन करना होगा।</li><li>उत्तर पुस्तिका के आवरण पृष्ठ पर वांछित सूचनाओं के अतिरिक्त अन्य किसी पृष्ठ पर नाम, अनुक्रमांक या अन्य चिन्ह अंकित करना अनुचित साधन के प्रयोग की श्रेणी में माना जायेगा।</li><li>अभ्यर्थी अपनी उत्तर पुस्तिका कक्ष निरीक्षक के हाथ में सौंपे बिना परीक्षा कक्ष से बाहर नहीं जा सकेगा।</li><li>परीक्षा कक्ष में किसी प्रकार की पाठ्य पुस्तक/सहायक पुस्तक/मोबाईल/केलकुलेटर/नोट्स इत्यादि नहीं लाई जा सकती है। ऐसा पाये जाने पर  छात्र के विरूद्ध नियमानुसार कार्यवाही की जाएगी।</li><li>परीक्षा कक्ष में अशान्ति उत्पन्न करने वाले अभ्यर्थी नियमानुसार दंड के भागी होंगे। परीक्षा बहिश्कार करने/छूट जाने पर परीक्षा को पुनः सम्पन्न कराने का विश्वविद्यालय का कोई दायित्व नहीं होगा।</li></ol></div>'); //September
+
+
+                        //ERA COLLEGE OF PHARMACY,SARFARZGANJ HARDOI RD, LUCKNOW
+
+
+                        //$('.htmlcode').append('<div class="container"><div class="content"><div class="prop-name"><div class="img-content"><img src="https://www.erauniversity.in/exam/admin/images/logo1.png"></div><div class="pro-heading"><div class="head-font">ERA UNIVERSITY, LUCKNOW (UP)</div><label><b>ADMIT CARD</b></label></div><div class="clear-fix"></div></div><div class="stu-detail"><table class="tbl-stu-detail"><tr><td class="td1">ENROLLMENT NO.</td><td class="td2">' + data.responseValue.examinationFormDetails[0].enrollmentNo + '</td> <td class="td1">ROLL NO.</td><td class="td2" style="font-weight:bold">' + data.responseValue.examinationFormDetails[0].rollNumber + '</td></tr><tr><td class="td1">NAME OF THE CANDIDATE</td><td  class="td2">' + data.responseValue.examinationFormDetails[0].name + '</td> <td class="td1">FATHERS NAME </td><td class="td2">' + data.responseValue.examinationFormDetails[0].fatherName + '</td></tr><tr><td class="td1">GENDER</td><td  class="td2">' + gender + '</td>  <td class="td1">STUDENT TYPE</td><td class="td2">' + data.responseValue.examinationFormDetails[0].examType + '</td></tr><tr><td class="td1">COURSE</td><td class="td2">' + data.responseValue.examinationFormDetails[0].courseName + '&nbsp;(' + data.responseValue.examinationFormDetails[0].semester + ')' + '</td> <td class="td1">MONTH OF EXAMINATION</td><td class="td2">JULY - 2020</td></tr></table></div><div class="center-photo-sign"><div class="exam-center"><div class="" style="border-bottom:1px solid green;"><div class="left-studing"><div class="clg-std td1">COLLEGE STUDYING : <div style="font-weight: 200;padding-top: 5px;">ERA COLLEGE OF PHARMACY, SARFARZGANJ HARDOI ROAD, LUCKNOW' + '</div></div><div class="td1">CENTRE OF EXAMINATION : <div style="font-weight: 200;padding-top: 5px;">ONLINE EXAM</div></div></div><div class="right-time td1">TIMING OF EXAMINATION <BR><BR> <span style="font-size: 14PX;">10:00 AM TO 12:00 PM</span><br></div><div class="clear-fix"></div></div><div class="subject td1"><div>SUBJECTS :</div>' + abc + '<div class="subjects"></div></div></div><div class="photo-sign"><div class="td1">CANDIDATE PHOTO & SIGNATURE</div><div><img src="' + data.responseValue.examinationFormDetails[0].photo + '" alt="NA" target="_blank"  class="img"><br/><img src="' + data.responseValue.examinationFormDetails[0].signature + '" alt="NA" target="_blank" class="sign"></div><div class="exm-cntr td1"><img src="https://www.erauniversity.in/exam/admin/images/exam-control.jpg"  class="cntrl-sign"><br><span style="margin-top: 5px;">CONTROLLER OF EXAMINATION</span></div></div><div class="clear-fix"></div></div></div><div class="note"><b>Note:</b> Candidates should bring this admit card for appearing in the examination, failing which they will not be allowed to appear in the examination. The result shall be declared subject to eligibility of the candidate.</div><div  class="stu-info">अभ्यर्थियों के लिए आवश्यक  सूचना</div><ol id="ul-list"><li>अभ्यर्थी को केन्द्राध्यक्ष, सहायक केन्द्राध्यक्ष एवं कक्ष निरीक्षकों के निर्देषो का सर्वथा अनुपालन करना होगा।</li><li>उत्तर पुस्तिका के आवरण पृष्ठ पर वांछित सूचनाओं के अतिरिक्त अन्य किसी पृष्ठ पर नाम, अनुक्रमांक या अन्य चिन्ह अंकित करना अनुचित साधन के प्रयोग की श्रेणी में माना जायेगा।</li><li>अभ्यर्थी अपनी उत्तर पुस्तिका कक्ष निरीक्षक के हाथ में सौंपे बिना परीक्षा कक्ष से बाहर नहीं जा सकेगा।</li><li>परीक्षा कक्ष में किसी प्रकार की पाठ्य पुस्तक/सहायक पुस्तक/मोबाईल/केलकुलेटर/नोट्स इत्यादि नहीं लाई जा सकती है। ऐसा पाये जाने पर  छात्र के विरूद्ध नियमानुसार कार्यवाही की जाएगी।</li><li>परीक्षा कक्ष में अशान्ति उत्पन्न करने वाले अभ्यर्थी नियमानुसार दंड के भागी होंगे। परीक्षा बहिश्कार करने/छूट जाने पर परीक्षा को पुनः सम्पन्न कराने का विश्वविद्यालय का कोई दायित्व नहीं होगा।</li></ol></div>');
+
+                    });
+
+
+                    //$('.htmlcode').append('<div class="container"><div class="content"><div class="prop-name"><div class="img-content"><img src="https://www.erauniversity.in/exam/admin/images/logo1.png"></div><div class="pro-heading"><div class="head-font">ERA UNIVERSITY, LUCKNOW (UP)</div><label><b>ADMIT CARD</b></label></div><div class="clear-fix"></div></div><div class="stu-detail"><table class="tbl-stu-detail"><tr><td class="td1">ENROLLMENT NO.</td><td class="td2">' + data.responseValue.examinationFormDetails[0].enrollmentNo + '</td> <td class="td1">ROLL NO.</td><td class="td2" style="font-weight:bold">' + data.responseValue.examinationFormDetails[0].rollNumber + '</td></tr><tr><td class="td1">NAME OF THE CANDIDATE</td><td  class="td2">' + data.responseValue.examinationFormDetails[0].name + '</td> <td class="td1">FATHERS NAME </td><td class="td2">' + data.responseValue.examinationFormDetails[0].fatherName + '</td></tr><tr><td class="td1">GENDER</td><td  class="td2">' + gender + '</td>  <td class="td1">STUDENT TYPE</td><td class="td2">' + data.responseValue.examinationFormDetails[0].examType + '</td></tr><tr><td class="td1">COURSE</td><td class="td2">' + data.responseValue.examinationFormDetails[0].courseName + '&nbsp;(' + data.responseValue.examinationFormDetails[0].semester + ')' + '</td> <td class="td1">MONTH OF EXAMINATION</td><td class="td2">JULY - 2020</td></tr></table></div><div class="center-photo-sign"><div class="exam-center"><div class="" style="border-bottom:1px solid green;"><div class="left-studing"><div class="clg-std td1">COLLEGE STUDYING : <div style="font-weight: 200;padding-top: 5px;">ERA COLLEGE OF PHARMACY, SARFARZGANJ HARDOI ROAD, LUCKNOW' + '</div></div><div class="td1">CENTRE OF EXAMINATION : <div style="font-weight: 200;padding-top: 5px;">ONLINE EXAM</div></div></div><div class="right-time td1">TIMING OF EXAMINATION <BR><BR> <span style="font-size: 14PX;">10:00 AM TO 12:00 PM</span><br></div><div class="clear-fix"></div></div><div class="subject td1"><div>SUBJECTS :</div>' + abc + '<div class="subjects"></div></div></div><div class="photo-sign"><div class="td1">CANDIDATE PHOTO & SIGNATURE</div><div><img src="' + data.responseValue.examinationFormDetails[0].photo + '" alt="NA" target="_blank"  class="img"><br/><img src="' + data.responseValue.examinationFormDetails[0].signature + '" alt="NA" target="_blank" class="sign"></div><div class="exm-cntr td1"><img src="https://www.erauniversity.in/exam/admin/images/exam-control.jpg"  class="cntrl-sign"><br><span style="margin-top: 5px;">CONTROLLER OF EXAMINATION</span></div></div><div class="clear-fix"></div></div></div><div class="note"><b>Note:</b> Candidates should bring this admit card for appearing in the examination, failing which they will not be allowed to appear in the examination. The result shall be declared subject to eligibility of the candidate.</div><div  class="stu-info">अभ्यर्थियों के लिए आवश्यक  सूचना</div><ol id="ul-list"><li>अभ्यर्थी को केन्द्राध्यक्ष, सहायक केन्द्राध्यक्ष एवं कक्ष निरीक्षकों के निर्देषो का सर्वथा अनुपालन करना होगा।</li><li>उत्तर पुस्तिका के आवरण पृष्ठ पर वांछित सूचनाओं के अतिरिक्त अन्य किसी पृष्ठ पर नाम, अनुक्रमांक या अन्य चिन्ह अंकित करना अनुचित साधन के प्रयोग की श्रेणी में माना जायेगा।</li><li>अभ्यर्थी अपनी उत्तर पुस्तिका कक्ष निरीक्षक के हाथ में सौंपे बिना परीक्षा कक्ष से बाहर नहीं जा सकेगा।</li><li>परीक्षा कक्ष में किसी प्रकार की पाठ्य पुस्तक/सहायक पुस्तक/मोबाईल/केलकुलेटर/नोट्स इत्यादि नहीं लाई जा सकती है। ऐसा पाये जाने पर  छात्र के विरूद्ध नियमानुसार कार्यवाही की जाएगी।</li><li>परीक्षा कक्ष में अशान्ति उत्पन्न करने वाले अभ्यर्थी नियमानुसार दंड के भागी होंगे। परीक्षा बहिश्कार करने/छूट जाने पर परीक्षा को पुनः सम्पन्न कराने का विश्वविद्यालय का कोई दायित्व नहीं होगा।</li></ol></div>');
+                    //EXAMINATION HALL, 5<sup>th</sup> FLOOR, AUDITORIUM BUILDING, ELMCH, SARFARZGANJ HARDOI RD, LUCKNOW
+                    //ERA`S LUCKNOW MEDICAL COLLEGE & HOSPITAL, SARFARZGANJ HARDOI RD, LUCKNOW
+                    //ERA COLLEGE OF PHARMACY, SARFARZGANJ HARDOI ROAD, LUCKNOW
+                    //ERA INSTITUTE OF ALLIED HEALTH SCIENCES, SARFARZGANJ HARDOI ROAD, LUCKNOW
+                    //FACULTY OF BASIC MEDICAL SCIENCES, ERA UNIVERSITY, LUCKNOW
+                    //A.P HALL, COLLEGE BUILDING, ELMCH, LUCKNOW
+                    //ERA`S LUCKNOW MEDICAL COLLEGE & HOSPITAL, SARFARZGANJ HARDOI RD, LUCKNOW
+                    //' + this.collegeName + '
+                    //(2<sup>nd</sup> sem)
+                    //setTimeout(
+                    //function () {
+                    //    window.print();
+                    //},
+                    //10000);
+
+
+                }
+                else {
+                    $("#cards tbody tr").remove();
+                    $('#studentMarksReport').hide();
+                }
+
+
+            }, complete: function () {
+
+            }, error: function (error) {
+                alert(error.responseJSON);
+            }, failure: function (data) {
+                console.log(data);
+            }
+        });
+   </script>
+    <!--onload="print();"-->
+<body >
+
+	<!--- End of Container --->
+    <div class="htmlcode"></div>
+
+</body>
+</html>

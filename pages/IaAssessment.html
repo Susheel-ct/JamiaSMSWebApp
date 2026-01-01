@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>IA Exam Type MASTER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+        <div id="header"></div>
+    <div class="mid">
+        <form id="frmSemesterMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh">
+                       ADD IA EXAM TYPE MASTER
+                    </div>
+                </div>
+            </div><!---End of row-->
+            <div class="row">
+                <div class="col-md-12" style="margin-top:3rem">               
+                  
+              <div class="col-md-12"> 
+                <div class="fieldsec">   
+                    <div class="col-md-4">
+                        <select id="assessment" title="Assessment Type" class="col-md-12 inputFeild" required="required"></select>
+                    </div>
+					
+                    <div class="col-md-4">
+                        <input type="text" class="form-control inputFeild" title="IA Exam Type" id="examType"  placeholder="IA Exam Type*" />
+                    </div>
+					
+                    <div class="col-md-4">
+                        <input type="text" class="form-control inputFeild" title="Enter Description" id="txtDescription"  placeholder="Enter Description" />
+                    </div>
+                   
+                </div>
+             </div>
+                </div>  
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-3 btnss">
+                        <!--<button type="button" onclick="saveExam()" class="btn btn-success btn-sm" id="">Save</button>
+                        <button type="button" onclick="clearControls()" class="btn btn-warning btn-sm">Reset</button>-->
+                        <div> <img style="width: 16vh;" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png" class="resetbtn"/> </div>
+                        <div><img style="width: 16vh;" onclick="saveExam()" id="" src="../images/submit_btn.png" class="savebtn" /></div>
+
+                             <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+                </div>           
+        </form>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-12">
+                      
+                        <div class="input-group" style="width:50%;margin-left:auto; margin-bottom:10px;">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                        <div class="table-responsive" style="height:40rem;margin-top:2px;">
+                            <table id="dtExamTypeList" class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <td class="td_srno">SNo</td>
+                                        <td class="td_assessment">Assessment Type</td>
+                                        <td class="td_examtype">IA Exam Type</td>                                       
+                                        <td class="td_Description">Description</td>
+                                        <td class="td_action">Action</td>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+            </div>
+        </div>
+            <script src="../javascript/script.js"></script>
+            <script src="../javascript/IaAssessment.js"></script>
+            
+</body>
+</html>

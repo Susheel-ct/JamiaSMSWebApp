@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmSessionMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    ADD SESSION MASTER
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <!--..... From date .....-->
+                        <div class="col-md-3">
+                            <strong>From date</strong>
+                            <input type="date"   id="txtFromDate" class="col-md-12 form-control" required="required" />
+                        </div>
+                        <!--..... To date .....-->
+                        <div class="col-md-3">
+                            <strong>To date<span style="color:red">*</span></strong>
+                            <input type="date" title="To date (DD/MM/YYYY)" placeholder="To date (DD/MM/YYYY)" id="txtToDate" class="col-md-12 form-control" />
+                        </div>
+                        <!--..... Save & Reset Button .....-->
+                        <div class=" btnss col-md-4" style="margin-top:24px;">
+                            <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                            <div onclick="saveSessionMaster()" class="savebtn1"><i class="fa fa-check-circle-o"></i>Submit</div>
+                            <div style="display:none" id="btnSave">Save</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="just">
+                    <div class="subheadtbl">List of Session</div>
+                    <div class="input-group">
+                        <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Data Table Bind Here -->
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:55vh;">
+                    <table id="dtSessionList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno">S.No</td>
+                                <td class="td_from">From</td>
+                                <td class="td_to">To</td>
+                                <td class="td_Session">Session</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/SessionMaster.js"></script>
+</body>
+</html>

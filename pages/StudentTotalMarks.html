@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Student Total Marks</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+
+    <style>
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 55%;
+            margin-top: 5%;
+        }
+
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+
+<body>
+    <div id="header"></div>
+
+    <div class="mid">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12 title mainh">
+                STUDENT TOTAL MARKS
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="fieldsec">
+                    <div class="col-md-12">
+                        <label style="margin-top:6px">Search By:</label>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select title="Session" required id="ddlSession" onchange="" class="col-md-12 inputFeild"></select>
+                    </div>
+
+                    <div id="divBatch">
+                        <div class="col-md-3">
+                            <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">Bacth*</option></select>
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <select title="Course" required id="ddlCourse" onchange="getSemList()" class="col-md-12 inputFeild"></select>
+                    </div>
+                    <div class="col-md-3">
+                        <select required title="Semester" id="ddlSemester" onchange="getAllStudentResult()" class="col-md-12 inputFeild"><option value="" disabled selected>Semester*</option></select>
+                    </div>
+                    <div class="col-md-3">
+                        <select title="Order By" id="ddlOrderby" onchange="getAllStudentResult()" class="col-md-12 inputFeild">
+                            <option value="desc">Top to Bottom</option>
+                            <option value="asc">Bottom to Top</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input id="quantity" onkeyup="getAllStudentResult()" title="Display Rows (e.g 10)" placeholder="Display Rows (e.g 10)" type="text" class="col-md-12 inputFeild" />
+                    </div>
+                    <div class="col-md-3">
+                        <select required id="ddlExamType" title="Exam Type" onchange="getAllStudentResult()" class="col-md-12 inputFeild">
+                            <option value="1">Main</option>
+                            <option value="2">Supplement</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+                <div class="col-md-12">
+                    <div class="just" style="justify-content:right;">
+                        <div class="input-group">
+                            <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                            <div class="input-group-btn">
+                                <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive" style="max-height: 50rem;">
+                        <table id="dtStudentResult" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">SNo</td>
+                                    <td class="td_enrol">Enrollment No</td>
+                                    <td class="td_name">Name</td>
+                                    <td class="td_studentCode">Student Code</td>
+                                    <td class="td_RollNo">Roll No</td>
+                                    <td class="td_totalmarks">Total marks</td>
+                                    <td class="td_obtmarks">Obtained marks</td>
+
+                                </tr>
+                            </thead>
+                            <tbody id="dtStudentInfoListValue"></tbody>
+                        </table>
+                        <div id="loader" style="display:none" class="loader"></div>
+                    </div>
+                </div>
+        </div>
+    </div>
+
+
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/StudentTotalMarks.js"></script>
+
+</body>
+</html>

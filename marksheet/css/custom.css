@@ -1,0 +1,32 @@
+
+
+.bg {
+	height:auto;width: 100%;background-color: #525659;position: absolute;
+}
+
+.header {
+	margin-left: 20%;font-family: 'Source Serif Pro', serif;font-weight: bold
+}
+
+.print_area {
+	height:auto;width: 96%;border:1px solid;margin-left: 2%;margin-top: 2%;margin-bottom: 2%
+}
+
+.border {
+	border:1px solid;font-size: 13px;border-bottom: none;border-top: none;font-family: 'Source Serif Pro', serif;
+}
+.border1 {
+	border:none;border-right: 1px solid;font-size: 11px;font-family: 'Source Serif Pro', serif;	
+}
+.border2 {
+	font-size: 11px;font-family: 'Source Serif Pro', serif;	
+}
+.bold {
+	font-weight: bold;
+}
+.earned_hrs td {
+	border: 1px solid;padding: 1px;font-family: 'Source Serif Pro', serif;font-weight: bold
+}
+.earned_hrs1 td {
+	border: 1px solid;padding: 1px;font-family: 'Source Serif Pro', serif;font-weight: bold;border-left: none;
+}

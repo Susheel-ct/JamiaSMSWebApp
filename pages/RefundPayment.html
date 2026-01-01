@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>REFUND PAYMENT</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        hr { display: block;margin-top: 0.5em;margin-bottom: 0.5em;margin-left: auto;margin-right: auto;border-style: inset;border-width: 1px;color: green; }
+    </style>
+</head>
+
+<body>
+    <!--Header-->
+    <div id="header"></div>
+    <form id="frmRefundPayment">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Refund Payment
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div><!---End of row-->
+        <div class="row" style="margin-top:2rem;">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-4">
+                    <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">Student Name / Enrollment No</span>
+                    <input type="text" class="col-md-12 inputFeild" id="txtEnrollmentNo" placeholder="Enrollment No / Student Name" required="" onchange="getAutoCompleteList()" />
+                </div>
+                <div class="col-md-4">
+                    <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">Session</span>
+                    <select class="col-md-12 inputFeild" id="ddlSession" required="required"><option value="">--Select Session--</option></select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-info btn-xs" onclick="getCancelAdmissionList()" id="btnSearch" style="margin-top:3.3rem;">Search</button>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9"><hr style="margin-top:0rem;" /></div>
+            </div>
+        </div>
+    </form>
+
+    <div class="row">
+        <div class="col-md-12" style="margin-top: 1rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <div class="table-responsive" style="height: 40rem; margin-top: 2px;">
+                    <table id="dtCancelAdmissionList" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="info">
+                                <td class="td_srno">SNo</td>
+                                <td class="td_studentFeeMasterId" style="display:none;"></td>
+                                <td class="td_name">Name</td>
+                                <td class="td_studentCode">Code</td>
+                                <td class="td_enrollmentNo">Enroll No</td>
+                                <td class="td_session">Session</td>
+                                <td class="td_receiveType">Receive Type</td>
+                                <td class="td_cancelDate">Cancel Date</td>
+                                <td class="td_cancelReason">Cancel Reason</td>
+                                <td class="td_admissionDate">Ad Date</td>
+                                <td class="td_totalFee">Total Fee</td>
+                                <td class="td_discount">Discount</td>
+                                <td class="td_paidAmount">Paid Amt</td>
+                                <td class="td_balanceAmount">Bal Amt</td>
+                                <td class="td_action" style="width:7rem;">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+
+    <div id="modalRefundPayment" class="modal" style="max-width: 113rem; position: relative; left: 5rem; top:-12rem;">
+        <p style="font-weight: bold; text-align: center; font-size: small;">Refund Payment</p>
+        <div class="row">
+            <div class="col-md-12">
+                <hr style="margin-top: 0rem;" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-4">
+                    <span id="Span1" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Paid Amount</span>
+                    <input type="number" class="col-md-12 inputFeild" id="txtPaidAmount" required="" />
+                </div>
+                <div class="col-md-4">
+                    <span id="Span2" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Payment Date</span>
+                    <input type="date" class="col-md-12 inputFeild" id="txtPaymentDate" required="" />
+                </div>
+                <div class="col-md-4">
+                    <span id="Span3" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Payment Date</span>
+                    <select id="ddlPaymentMode" class="col-md-12 inputFeild" onchange="showHideDiv()" required="required">
+                        <option value="Cash">Cash</option>
+                        <option value="Cheque">Cheque</option>
+                        <option value="NEFT">NEFT</option>
+                        <option value="RTGS">RTGS</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div id="divPaymentMode" style="display: none">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <span id="chequeNo" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Cheque No</span>
+                        <input type="number" class="col-md-12 inputFeild" id="txtChequeNo" required="required" />
+                    </div>
+                    <div class="col-md-4">
+                        <span id="chequeName" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Cheque Name</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtChequeName" required="required" />
+                    </div>
+                    <div class="col-md-4">
+                        <span id="chequeDate" style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Cheque Date</span>
+                        <input type="date" class="col-md-12 inputFeild" id="txtChequeDate" required="required" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-4">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Bank Name</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtBankName" required="required" />
+                    </div>
+                    <div class="col-md-4">
+                        <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; float: left; margin-top: 1rem">Branch Name</span>
+                        <input type="text" class="col-md-12 inputFeild" id="txtBranchName" required="required" />
+                       
+                    </div>
+                    <div class="col-md-4"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-4"></div>
+                <div class="col-md-4" style="top:0.5rem;">
+                    <a href="#" rel="modal:close" class="btn btn-danger btn-sm">Close</a>&nbsp; &nbsp;
+                    <button class="btn btn-success btn-sm" id="btnSubmit" onclick="refundPayment()">Submit</button>
+                </div>
+                <div class="col-md-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalRefundHistory" class="modal" style="max-width: 113rem; position: relative; top: -20rem; left: 5rem;">
+        <p style="font-weight: bold; text-align: center; font-size: small;">Refund History</p>
+        <div class="table-responsive">
+            <table id="dtRefundHistory" class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr class="info">
+                        <td class="td_paidAmount">Paid Amount</td>
+                        <td class="td_paymentDate">Payment Date</td>
+                        <td class="td_paymentMode">Payment Mode</td>
+                        <td class="td_chequeNo">Cheque No</td>
+                        <td class="td_chequeDate">Cheque Date</td>
+                        <td class="td_chequeName">Cheque Name</td>
+                        <td class="td_bankName">Bank Name</td>
+                        <td class="td_bankBranch">Bank Branch</td>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <a href="#" rel="modal:close" class="btn btn-danger btn-xs" style="margin-top:-2rem;">Close</a>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/RefundPayment.js"></script>
+    
+</body>
+</html>

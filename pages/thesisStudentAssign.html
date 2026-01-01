@@ -1,0 +1,177 @@
+﻿<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta charset="utf-8" />
+    <title>Assign Thesis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js" crossorigin="anonymous"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .btn {
+            background-color: #483815;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmAssignThesis" runat="server">
+            <input type="hidden" />
+             
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-12 title mainh">
+                        P.G. STUDENT THESIS ASSIGN
+                    </div>
+                </div>
+
+
+                <div class="col-md-12">
+
+                    <div class="fieldsec-in">
+                        <div class="fieldsec">
+                            <!--Student Name Row-->
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem; float:left;">Student Name</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="col-md-12 inputFeild" id="studentName" placeholder="Search Student Code or Name" required="" onchange="getStudentList()" />
+                                </div>
+                            </div>
+                            <!---Guide Row-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Guide</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="col-md-12 inputFeild" id="GuideName" placeholder="Search Guide Name" required onchange="getFacultyList()" />
+                                </div>
+                            </div>
+                            <!--CoGuide Row-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Co-Guide</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="col-md-12 inputFeild" id="CoGuideName" placeholder="Search CoGuide Name" required onchange="getCoFacultyList()" />
+                                </div>
+                            </div>
+                            <!--ListBox-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4"></div>
+                                <div class="col-md-4">
+                                    <select class="col-md-10 inputfield" id="CoGuideList" style="width:100%;height:60px" multiple="multiple"></select>
+                                </div>
+                                <div class="col-md-4" style="margin-top:1rem;">
+                                    <button class="btn-danger btn-sm" onclick="removeList()" id="btnRemove"><span class="glyphicon glyphicon-remove "></span>Remove</button>
+                                </div>
+                            </div>
+                            <!--Thesis Title-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Thesis Title</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="col-md-12 inputFeild" id="ThesisTitle" placeholder="Enter Thesis Title" required />
+                                </div>
+                            </div>
+                            <!--Duration-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Duration(In Months)</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <select class="col-md-12 inputFeild" id="Durationddl" onchange="addDurationInStartDate()">
+                                        <option value="">Select</option>
+                                        <option value="3">3 months</option>
+                                        <option value="6">6 months</option>
+                                        <option value="12">12 months</option>
+                                        <option value="18">18 months</option>
+                                        <option value="24">24 months</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!--Start Date-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Start Date</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="date" class="col-md-12 inputFeild" id="startDate" onchange="addDurationInStartDate()" />
+                                </div>
+                            </div>
+                            <!--Submission Date-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Submission Date</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="date" class="col-md-12 inputFeild" id="submissionDate" />
+                                </div>
+                            </div>
+                            <!--Ethical Committe Recomendation-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Ethical Committe Recomendation</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <select class="col-md-12 inputFeild" id="EcCommRecddl">
+                                        <option value="0">Select</option>
+                                        <option value="1">Approved</option>
+                                        <option value="2">Exempted</option>
+                                        <option value="3">Not Required</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <!--Total Sample---->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Total Sample</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="col-md-12 inputFeild" id="totalSample" required placeholder="Enter Total Number Of Sample" />
+                                </div>
+                            </div>
+                            <!--Sample type-->
+                            <div class="row" style="margin-top:1rem;">
+                                <div class="col-md-4">
+                                    <span style="font-family:Verdana;font-size:1.3rem;float:left;">Sample Type</span>
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="col-md-12 inputFeild" id="sampleType" required placeholder="Enter Sample Type" />
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--Buttons-->
+                
+                    <div class="col-md-12">
+                        <div class="col-md-12 btnss">
+                            <div> <img onclick="clearAllControls()" id="btnReset" src="../images/reset_btn.png" class="resetbtn" /></div>
+                            <div> <img onclick="submitStudentThesis()" id="btnSubmit" src="../images/submit_btn.png" class="savebtn" /></div>
+                            <div> <img style="display:none" " onclick="updateThesis()" id="btnUpdate" src="../images/update.png" class="savebtn" /></div>
+                        </div>
+                    </div>
+                 
+                </div>
+        </form>
+    </div>
+    <script src="../javascript/thesisStudentAssign.js"></script>
+    <script src="../javascript/script.js"></script>
+    </body>
+    </html>

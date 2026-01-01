@@ -1,0 +1,296 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Internal Marks Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <script src="../assets/js/jquery.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="//rawgit.com/botmonster/jquery-bootpag/master/lib/jquery.bootpag.min.js"></script>
+    <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+    <style>
+        .table-row-height {
+            height: 30px;
+        }
+
+        img, select, tr {
+            cursor: pointer;
+        }
+
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;
+            width: 35px;
+            height: 35px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 55%;
+            margin-top: 5%;
+        }
+
+        .column {
+            float: left;
+            width: 50%;
+            padding: 5px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .tabl-pdn td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        .aa td {
+            padding: 2px;
+            text-align: left;
+        }
+
+        .tabl-pdn th {
+            padding: 8px;
+            text-align: left;
+            text-decoration: solid;
+        }
+
+        .pagination {
+            margin-top: 3px;
+            margin-bottom: 2px;
+            margin-right: 10px;
+            margin-left: 30px;
+        }
+        /*.table, thead, tr, th {
+            font-size: 13px;
+        }*/
+
+        .lblText {
+            font-family: sans-serif !important;
+            font-size: 15px !important;
+            font-weight: bold !important;
+            float: left;
+            /*margin-top: 8px !important*/
+        }
+    </style>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            .pagebreak {
+                clear: both;
+                page-break-after: always;
+            }
+
+            body {
+                width: 210mm;
+                height: 297mm;
+            }
+
+
+            #a4-paper {
+                width: 100%;
+                height: 100%;
+                background-color: white;
+            }
+
+            .tbl1 {
+                margin-bottom: 20px;
+            }
+        }
+
+        .div-content {
+            width: 210mm;
+            height: 297mm;
+            /*background-color: grey;*/
+            border: 1px solid;
+        }
+
+        .titleheading {
+            font-family: Verdana;
+            font-size: 1.6rem;
+            margin-top: 1rem;
+            font-weight: 600 !important;
+            margin-bottom: 2rem;
+        }
+
+        table.vivatop tr td {
+            border: 1px solid white;
+        }
+
+        span#bdrbtm {
+            border-bottom: 1px dashed;
+            display: inline-block;
+            font-size: 1.4rem !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+
+        <form id="frmStudentMarksUpdate">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Internal Marks Report
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-3">
+                            <strong>College <span style="color:red">*</span> </strong>
+                            <select id="ddlCollege" class="col-md-12 inputFeild" required="required" onchange="getCourseList1()"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Session <span style="color:red">*</span> </strong>
+                            <select id="ddlSession" class="col-md-12 inputFeild" onchange="getSubjectList();"></select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse1" title="Course" class="col-md-12 inputFeild" required="required" onchange="getSemList(); bscMedicalScience(); getPaperType();"><option value="">Course</option></select>
+                        </div>
+
+                        <div id="divSemester">
+                            <div class="col-md-3">
+                                <strong>Semester<span style="color:red">*</span> </strong>
+                                <select id="ddlSemester" class="col-md-12 inputFeild" onchange="getSubjectList();"><option value="">Semester</option></select>
+                            </div>
+                        </div>
+
+
+                        <div class="col-md-3">
+                            <strong>Subject<span style="color:red">*</span></strong>
+                            <select id="ddlsubject" title="subject" class="col-md-12 inputFeild" required><option value="">Subject</option></select>
+                        </div>
+
+                        <div class="col-md-3 ">
+                            <strong>Subject Sub Type<span style="color:red">*</span></strong>
+                            <select id="ddlPaperType" class="col-md-12 inputFeild">
+                            </select>
+                        </div>
+
+                        <div class="col-md-3">
+                            <strong>Exam Type</strong>
+                            <select id="ddlExamType" class="col-md-12 inputFeild"></select>
+                        </div>
+                    </div>
+                    <div class="btnss btn2">
+                        <div class="resetbtn1" onclick="clearAllControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="searchbtn1" onclick="getAllSubjectMarksReport()" id="btnSubmit"><i class="fa fa-search"></i>Search</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+
+                </div>
+            </div>
+        </form>
+
+
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="table-responsive commontbl" style="max-height:40rem;">
+                    <table id="dtAttendenceList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_examId" style="display:none">Id</td>
+                                <td class="td_courseId" style="display:none">Course Id</td>
+                                <td class="td_sessionId" style="display:none">SessionId Id</td>
+                                <td class="td_semesterId" style="display:none">Semester Id</td>
+                                <td class="td_subjectId" style="display:none">subjectId</td>
+                                <td class="td_examStatus" style="display:none">examStatus</td>
+                                <td class="td_examSubType" style="display:none">examSubType</td>
+                                <td class="td_Srno">S.no</td>
+                                <td class="td_Batch">Batch</td>
+                                <td class="td_Session">Session</td>
+                                <td class="td_Course">Course</td>
+                                <td class="td_Semester">Semester</td>
+                                <td class="td_Subject">Subject</td>
+                                <td class="td_subType" style="display:none" onchange="bscMedicalScience();">Subject Sub Type</td>
+                                <td class="td_examType">Exam Type</td>
+                                <td class="td_remark">Remark</td>
+                                <td class="td_status">Status</td>
+                                <td class="td_action">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="modalUpdatePersonalInfo" class="modal" style="max-width: 65rem; position: relative; left: 5rem;">
+            <p style="text-align: center;font-weight: 600 !important;font-size: 2.1rem !important;">Update Internal Assesment Marks</p>
+            <div class="table-responsive" style="height: 50rem;">
+                <table id="dtStudentMarksUpdate" class="table table-striped">
+                    <thead style="z-index:5">
+                        <tr>
+                            <td style="text-align:center;font-size:12px;display:none;" class="id">id</td>
+                            <td style="text-align:center;font-size:12px" class="td_sno">Sno.</td>
+                            <td style="text-align:center;font-size:12px" id="name" class="td_id">Student Id</td>
+                            <td style="text-align:center;font-size:12px" id="name" class="td_name">Student Name</td>
+                            <td style="text-align:center;font-size:12px" id="enroll" class="td_enroll">Enrollment No</td>
+                            <td style="text-align:center;font-size:12px" class="td_marks">Marks</td>
+                            <td style="text-align:center;font-size:12px" class="td_IsEligible">IsEligible</td>
+                        </tr>
+                    </thead>
+                    <tbody> </tbody>
+                </table>
+            </div>
+            <div class="row" style="margin-top:10px;">
+                <div class="col-md-12">
+                    <!--Button-->
+                    <div class="col-md-6">
+                        <label for="forButton" style="font-family: Verdana; font-size: 1.2rem;">&nbsp;</label>
+                        <button type="button" onclick="submitAttendance()" class="btn  btn-xs" id="btnUpdate" style="margin-top: 2.6rem;background-color: rgb(72, 56, 21);color: white; width: 40%; font-size: 13px;">Update</button>&nbsp;&nbsp;
+                        <a href="#" rel="modal:close" class="btn btn-danger btn-xs" style="margin-top: 2.6rem; width: 40%">Close</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/InternalMarksApprovedReport.js"></script>
+    <script type="text/javascript">
+        function printDiv(divName) {
+            $('.pagination').hide();
+            var printContents = document.getElementById(divName).innerHTML;
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+            $('.pagination').show();
+        }
+    </script>
+</body>
+</html>

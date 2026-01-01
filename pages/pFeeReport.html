@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>STUDENT FEE RECEIPT REPORT</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmStudentFeeReceiptReport">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    Student Fee Report
+                    <div class="title-border"></div>
+                </div>
+            </div>
+        </div>        
+       
+    </form><br/>
+    <div id="studentFeeReport"> 
+        <div class="row">
+        <div class="col-md-12" style="margin-top:3rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <div class="">
+
+				<div class="row">					
+					<div style="width: 15%;" class="col-md-2"><strong>Student Name :</strong></div><div class="col-md-4"><span id="stuName"></span></div>
+					<div style="width: 15%;" class="col-md-2"><strong>Enrollment No :</strong></div><div class="col-md-3"><span id="enroll"></span></div>
+				</div>
+				</br>
+				<div class="row">	
+				    <div style="width: 15%;" class="col-md-2"><strong>Session :</strong></div><div class="col-md-4"> <span id="session"></span></div>
+					<div style="width: 15%;" class="col-md-2"><strong>Course :</strong></div><div class="col-md-3"><span id="course"></span></div>					
+				</div>
+				<br/>
+                    <table id="dtStudentFeeReport" class="table table-bordered table-striped table-hover">
+                        <thead>
+                            <tr class="info">
+                                <!--<td class="td_SelctAll" style="position:relative;"><input type="checkbox"  id="SelctAll"/> <span style="font-size:18px;position:absolute; padding-left:5px;top:3px;"><i class="fa fa-sort-desc"></i></span></td>-->
+							
+								<td class="td_semester">Semester</td>
+								
+                                <!--<td class="td_FeeAmount">Fee Amt</td>
+                                <td class="td_PenaltyAmount">Penalty Amt</td>-->
+								<td class="td_PaidAmount">Paid Amt</td>
+                                
+                                <td class="td_PaymentMode">Payment Mode</td>
+                                <td class="td_PaymentDate">Payment Date</td>
+                                <td class="td_ReceiptNo">Receipt No</td>                               
+                                <td class="td_PrintReceipt">Print Receipt</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/pFeeReport.js"></script> 
+    <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> -->
+</body>
+</html>

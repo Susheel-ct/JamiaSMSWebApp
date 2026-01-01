@@ -1,0 +1,312 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+     <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+  <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+  <link rel="apple-touch-icon" sizes="76x76" href="assets/img/apple-icon.png">
+  <link href="../assets/css/jquery.modal.min.css" rel="stylesheet" />
+    <script src="../assets/js/jquery.modal.min.js"></script>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <title>
+   Student Feedback Form
+  </title>
+  <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+  
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
+ 
+  <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+ 
+     <script src="../javascript/script.js"></script>
+   
+     <script>
+         $(function () {
+             $("#includedContent").load("top.html");
+         });
+    </script> 
+    <style>
+        select {cursor:pointer
+        }
+    </style>
+    <style>
+        hr { display: block;margin-top: 0.5em;margin-bottom: 0.5em;margin-left: auto;margin-right: auto;border-style: inset;border-width: 1px;color: green; }
+         .backGroundColor { background:#80808038;
+        }
+
+         
+    .rating { 
+      border: none;
+      float: left;
+    }
+
+    .rating > input { display: none; } 
+    .rating > label:before { 
+      margin: 5px;
+      font-size: 1.25em;
+      font-family: FontAwesome;
+      display: inline-block;
+      content: "\f005";
+    }
+
+    .rating > .half:before { 
+      content: "\f089";
+      position: absolute;
+    }
+
+    .rating > label { 
+      color: #0adeca; 
+     float: right; 
+    }
+
+/***** CSS Magic to Highlight Stars on Hover *****/
+
+.rating > input:checked ~ label, /* show gold star when clicked */
+.rating:not(:checked) > label:hover, /* hover current star */
+.rating:not(:checked) > label:hover ~ label { color: #FFD700;  } /* hover previous stars in list */
+
+.rating > input:checked + label:hover, /* hover current star when changing rating */
+.rating > input:checked ~ label:hover,
+.rating > label:hover ~ input:checked ~ label, /* lighten current selection */
+.rating > input:checked ~ label:hover ~ label { color: #FFED85;  } 
+    </style>
+</head>
+
+<body class="">
+  <div class="wrapper ">
+    <div id="header"></div>
+    <div class="main-panel">
+      <!-- Navbar -->
+      <div id="includedContent"></div>
+      <!-- End Navbar -->
+     
+      <div class="content">
+        <div class="row">
+          <div class="col-md-12">
+              
+              
+     <form id="frmFeedbackForm">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12" style="font-size:18px">
+              
+                  FEEDBACK RESULT
+            </div>
+        </div>
+        <div class="row" style="margin-top: 3rem;">
+            <div class="col-md-12">
+                <div class="col-md-1"></div>
+                <div class="col-md-2"><label>Feedback Form Type</label></div>
+                <div class="col-md-2">
+                    <select id="ddlFeedbackFormType" class="col-md-12 form-control" required="required"></select>
+                </div>
+                <div class="col-md-2">
+                    <select id="txtTeacherCode" class="col-md-12 form-control" required="required"><option>- Teacher -</option></select>
+                </div>
+                <div class="col-md-2">
+                    <button type="button" class="btn btn-info btn-sm" onclick="getFeedbackQuestion()" id="btnSearch">Search</button>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+    </form>
+   <!-- style="display:none;"-->
+    <form id="frmTeacherList" style="display:none;">
+        
+    <div class="row">
+        <div class="col-md-12" style="top: 1rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-9">
+                <hr style="margin-top: 0.5rem;" />
+
+                <div class="row">
+            <div class="col-md-12" style="top: 1rem;">
+                <img style="margin-left: 40%;height: 70px;width: 90px;" src="../images/eraLogo.png" alt="Era University"/>
+                </div>
+            </div>
+
+                <div class="row" style="margin-top: 5rem;">					
+					<div style="width: 15%;" class="col-md-2"><strong>Student Name :</strong></div><div class="col-md-4"><span id="stuName"></span></div>
+					<div style="width: 15%;" class="col-md-2"><strong>Enrollment No :</strong></div><div class="col-md-3"><span id="enroll"></span></div>
+				</div>
+				</br>
+				<div class="row">	
+				    <div style="width: 15%;" class="col-md-2"><strong>Session :</strong></div><div class="col-md-4"> <span id="session"></span></div>
+					<div style="width: 15%;" class="col-md-2"><strong>Course :</strong></div><div class="col-md-3"><span id="course"></span></div>					
+				</div>
+				<br/></br>
+                <div><span style="font-weight:bold"><u>Directions</u></span>:<span> For each item, please indicate your level of agreement with the following statement by choosing a score between 1 and 5. A higher score indicates a stronger agreement with the statement.</span></div>
+                <br/>
+
+                
+                
+                <div class="tableBody"></div>
+               
+                <!--<div class="table-responsive" style="margin-top: 2px; ">
+                    <table id="dtFeedbackQuestio" class="table table-bordered table-striped table-hover">
+                        
+                        <thead>                           
+                           
+                            <tr class="info">
+                                <td class="td_Id" style="display:none"></td>
+                                <td class="td_Sno" style="width:5rem;">SNo</td>
+                                <td class="td_Question">Question</td>
+                                <td class="td_Rating" style="width:15rem">&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;2&nbsp;&nbsp;&nbsp;&nbsp;3&nbsp;&nbsp;&nbsp;&nbsp;4&nbsp;&nbsp;&nbsp;&nbsp;5</td>
+                            </tr>
+                        </thead>
+                        <tbody style="background:#808080;"></tbody>
+                    </table>
+                </div>-->
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12" style="top:2rem;">
+            <div class="col-md-2"></div>
+            <div class="col-md-2"><span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:right;">Additional Feedback</span></div>
+            <div class="col-md-5">
+                <!--<input type="text" class="col-md-12 form-control" id="txtTeacherode" placeholder="Teacher Name" required="" onchange="getAutoCompleteList()" /><br />-->
+                
+                <textarea rows="2" class="col-md-12" id="txtremark"></textarea>
+            </div>
+            <div class="col-md-2" style="margin-top:5px;">
+                <button type="button" class="btn btn-success btn-sm" onclick="submitFeedbackForm()" id="btnSubmit">Submit</button>
+                <button type="button" class="btn btn-warning btn-sm" onclick="clearAllControls(clearControls())" id="btnReset">Reset</button>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    </form>
+    <form>
+
+        <div class="row" style="margin-top:30px;">
+            <div class="col-md-1"></div>
+            <div class="col-md-9 ">
+               FEEDBACK HISTORY
+             
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 1rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <hr style="margin-top:0;" />
+                    <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                        <table id="dtFeedbackhistory" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">SNo</td>
+                                    <td class="td_teacher">Teacher</td>
+                                    <td class="td_createdate" >Create Date</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+         <marquee style="width:85%;color:red;font-weight:bold;text-align:center;margin-top: -10%;font-size:20px"  width="400" height="200" behavior="alternate" >Your Feedback is purely confidential, it will not be shared with anybody</marquee>
+        <div id="modalFeedbackDetails" class="modal" style="max-width: 113rem; position: relative; left:5rem;">
+            <div class="row">
+                <div class="col-md-12 title">
+                     Feedback Details
+                    <div class="title-border"></div>
+                </div>
+            </div>
+            <div class="row" style="margin-top:1rem;">
+                <div class="col-md-12">
+                    <div class="table-responsive" style="margin-top:2px;">
+                        <table id="dtFeedbackDetails" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno" onclick="sortData(0)">SNo<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_question" onclick="sortData(1)">Question<i class="fa fa-fw fa-sort"></i></td>
+                                    <td class="td_rating" onclick="sortData(2)">rating<i class="fa fa-fw fa-sort"></i></td>                                   
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                        
+                    </div>
+                </div><br />
+                <div style="margin-top:5px"><u style="font-weight:bold;margin-left: 15px;">Remark</u> - <span id="remark"></span> </div>
+                <div class="col-md-12">
+                    <div class="col-md-4"></div>
+                    <div class="col-md-4"></div>
+                    <div class="col-md-2">Average Rating :</div>
+                    <div class="col-md-2"><p id="avgRating"></p></div>
+                </div>
+            </div>
+            <div class="row" style="margin-top:2rem;">
+                <div class="col-md-12">
+                    <div class="col-md-3">
+                        <a href="#" rel="modal:close" class="btn btn-danger btn-xs">Close</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </form>
+
+
+    
+          </div>
+        </div>
+      </div>
+      <footer class="footer footer-black  footer-white ">
+        <div class="container-fluid">
+          <div class="row">
+           <!-- <nav class="footer-nav">
+              <ul>
+                <li>
+                  <a href="https://www.creative-tim.com" target="_blank">Creative Tim</a>
+                </li>
+                <li>
+                  <a href="http://blog.creative-tim.com/" target="_blank">Blog</a>
+                </li>
+                <li>
+                  <a href="https://www.creative-tim.com/license" target="_blank">Licenses</a>
+                </li>
+              </ul>
+            </nav>-->
+            <div class="credits ml-auto">
+              <span class="copyright">
+                ©
+                <script>
+                    document.write(new Date().getFullYear())
+                </script>, made with <i class="fa fa-heart heart"></i> by Criterion Tech
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <!--   Core JS Files   -->
+   <script src="../javascript/script.js"></script>
+   <script src="../javascript/FeedbackForm.js"></script>
+  <script src="assets/js/core/jquery.min.js"></script>
+  <script src="assets/js/core/popper.min.js"></script>
+  <script src="assets/js/core/bootstrap.min.js"></script>
+  <script src="assets/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+
+   <script src="assets/js/paper-dashboard.min.js?v=2.0.0" type="text/javascript"></script>
+ 
+  
+ 
+</body>
+
+</html>

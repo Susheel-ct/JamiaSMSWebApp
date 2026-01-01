@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Marksheet</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        .loader {
+            border: 10px solid #f3f3f3;
+            border-radius: 50%;
+            /*border-top: 4px solid #096279;
+            border-bottom: 4px solid #096279;*/
+            border-top-color: rgba(254, 168, 23, 0.65);
+            border-bottom-color: rgba(57, 154, 219, 0.65);
+            border-left-color: rgba(188, 84, 93, 0.95);
+            border-right-color: rgba(137, 188, 79, 0.95);
+            width: 50px;
+            height: 50px;
+            -webkit-animation: spin 2s linear infinite;
+            animation: spin 2s linear infinite;
+            float: right;
+            margin-right: 40%;
+            margin-top: 15%;
+        }
+
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+       
+        .custom_borderheading td {
+            font-size: 14px;
+            font-weight: bold;
+            /*border-right: 1px solid;*/
+            border-top: 1px solid black;
+        }
+
+        #bannerimage {
+            width: 728px;
+            height: 149px;
+            background-position: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #lblShowMessage {
+            font-style: italic;
+            font-size: 24px !important;
+            margin: 10px;
+            padding: 2px;
+            color: red;
+        }
+        #tblMarksheet thead td{
+            border:1.5px solid black!important;
+        }
+    </style>
+    <style>
+        .tableStuDetails {
+            width: 100%;
+        }
+
+            .tableStuDetails td {
+                font-size: 12px;
+                border: 1px solid #29272717;
+                padding:10px!important;
+            }
+
+        .headingg {
+            text-align: center;
+            margin-bottom: 10px;
+            float: left;
+            width: 100%;
+        }
+
+            .headingg h2 {
+                /* text-align: center; */
+                font-size: 36px;
+                padding: 0;
+                margin: 0;
+                font-weight: 600;
+            }
+
+        .tableMarksheet {
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+            .tableMarksheet th {
+                font-size: 12px;
+                border: 2px solid black;
+            }
+
+            .tableMarksheet thead {
+                font-size: 12px;
+                border: 2px solid black;
+                color: #ffffff;
+                font-weight: bold;
+                text-align: center;
+            }
+
+        .marks td {
+            font-size: 14px!important;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid black;
+            
+            /*padding: 10px*/
+        }
+        /* .tableMarksheet tr:last-child td {
+            border: 2px solid white;
+        }*/
+
+        .tableMarksheetSecond table {
+            text-align: center;
+            float: left;
+            width: 100%;
+        }
+
+        .tableMarksheetSecond {
+            border-collapse: collapse;
+            width: 100%;
+            text-align: center;
+            float: left;
+        }
+
+            .tableMarksheetSecond th {
+                font-size: 12px;
+                border: 2px solid black;
+                text-transform: capitalize;
+            }
+
+            .tableMarksheetSecond td {
+                font-size: 12px;
+                border: 2px solid black;
+            }
+    </style>
+
+    <style type="text/css">
+        hr#abcd {
+            margin-top: 20px;
+            margin-bottom: 18px;
+            border: 0;
+            border-top: 2px solid #00000045;
+            text-align: center;
+            float: left;
+            width: 100%;
+        }
+
+            .footer h4 {
+                font-size: 16px;
+                color: black;
+                margin: 40px 0;
+            }
+
+            .footer strong {
+                font-size: 16px;
+            }
+
+            .sssss span {
+                font-weight: 600;
+                font-size: 16px;
+                text-transform: capitalize;
+            }
+
+            td#acb {
+                text-align: left;
+            }
+
+            th {
+                text-align: center;
+            }
+
+                th#abb {
+                    text-align: left;
+                }
+
+            .sssss h5 {
+                font-size: 16px;
+            }
+
+
+            hr#abc {
+                margin-top: -8px;
+                margin-bottom: -7px;
+                border: 0;
+                border-top: 1px solid #d3c6c6;
+                text-align: center;
+                float: left;
+                width: 100%;
+            }
+
+
+            .bordr-bg {
+                border: 3px solid black;
+                box-sizing: border-box;
+                width: 850px;
+                margin: auto;
+                padding: 10px;
+            }
+
+            .era-logo {
+                text-align: center;
+                float: left;
+                width: 100%;
+                /* margin-bottom: 4px; */
+            }
+
+                .era-logo img {
+                    /* float: left; */
+                    text-align: center;
+                    /* width: 100%; */
+                }
+
+                .era-logo h5 {
+                    /* float: left; */
+                    text-align: center;
+                    width: 100%;
+                    font-size: 16px;
+                }
+
+                .era-logo h4 {
+                    /* float: left; */
+                    text-align: center;
+                    width: 100%;
+                    color: black;
+                    word-spacing: 5px;
+                    font-weight: 600;
+                    font-size: 16px;
+                }
+
+            .mid-text {
+                float: left;
+                width: 100%;
+                text-align: center;
+                position: relative;
+                z-index: 12;
+            }
+
+                .mid-text h2 span {
+                    background: #0069dae0;
+                    border-radius: 18px;
+                    border-bottom-right-radius: 50px 50px;
+                    border-top-left-radius: 50px 50px;
+                    font-size: 28px;
+                    padding: 12px 64px;
+                    text-transform: uppercase;
+                    text-decoration: solid;
+                    font-weight: 600;
+                }
+
+                .mid-text h2 {
+                    color: #fff;
+                    text-align: center;
+                    width: 100%;
+                }
+
+            hr.aa {
+                border: 1px solid #1c81eec9;
+                width: 100%;
+                display: block;
+                float: left;
+                border-radius: 22px;
+                position: absolute;
+                top: 26px;
+                z-index: -5;
+            }
+
+            .top-text {
+                /* background: #001d85; */
+                width: 100%;
+                text-align: center;
+            }
+
+                .top-text h1 {
+                    color: aliceblue;
+                    text-align: center;
+                    width: 100%;
+                }
+
+            .tabl-two table {
+                float: left;
+                text-align: center;
+                width: 100%;
+                /* padding: 0 22px; */
+            }
+
+            .tabl-two {
+                float: left;
+                text-align: center;
+                width: 100%;
+                padding: 51px;
+            }
+
+            label#semestr-cunt {
+                font-family: inherit;
+                font-weight: 900;
+                text-align: center;
+                font-size: 12px;
+            }
+
+            label#semester {
+                font-family: inherit;
+                font-weight: 900;
+                text-align: center;
+                font-size: 12px;
+            }
+
+            label#exam-one {
+                font-family: inherit;
+                font-weight: 900;
+                text-align: center;
+                font-size: 12px;
+            }
+
+            label#year-one {
+                font-family: inherit;
+                font-weight: 900;
+                text-align: center;
+                font-size: 12px;
+            }
+
+        .tableMarksheet td {
+            padding: 9px !important;
+        }
+
+        hr#footr {
+            margin-top: 100px;
+            border: 0;
+            border-top: 2px solid #00000045;
+            text-align: center;
+            /* float: left; */
+            /* width: 100%; */
+        }
+
+            /* @media only screen and (max-width: 768px) {
+            .col-sm-6.hh {
+            margin-left: 77px;
+            float: left;
+            width: 100%;
+        }
+          } */
+            .hh {
+                text-align: center;
+                width: 100%;
+                float: left;
+                /* margin-left: 206px; */
+                margin-bottom: 12px;
+            }
+        #showResult > tbody > tr > td {
+            border: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <button id="btnprint" style="float: right; margin-top: 5%; margin-right: 10%;" onclick="printDiv('mainContainer')"><img src="../../images/print.png" alt="Print"> </button>
+    <div id="loader" style="display:none" class="loader"></div>
+    <div id="mainContainer" class="bordr-bg" style="display:none;">
+
+        <div style="text-align: center;">
+            <img id="bannerimage" src="../images/Banner new.png" />
+            <!--<h4>
+                Hardoi Rd, Sarfarazganj, Lucknow, Uttar Pradesh 226003
+            </h4>
+            <h5>
+                Contact. 0522-6672100 8957926677, 9044050047. Email. admissions@erauniversity.in.
+            </h5>-->
+        </div>
+
+        <!--<div class="mid-text">
+            <hr class="aa">
+            <h2><span>Statement of marks</span></h2>
+        </div>-->
+        <div class="headingg">
+            <h2><span id="Course"></span></h2>
+            <div>
+                <!--<label id="semestr-cunt">Fifth</label> <label id="semester" >Semester</label> <label id="exam-one">Examination</label> <label id="year-one">2020-21</label>-->
+                <label id="semester"></label>
+            </div>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <table class="tableStuDetails">
+                <tr>
+                    <td style=" border-right: none;"><b>Student's Name: </b><span id="studentName"></span></td>
+                    <td style="text-align: right; border-left: none;"><b>Roll No.: </b> <span id="StudentRollNo"></span></td>
+                    
+
+                </tr>
+                <tr>
+                    <td style=" border-right: none;"><b>Father's Name: </b><span id="FatherName"></span> </td>
+                    <td style="text-align: right; border-left: none;"><b>Enrollment No.: </b> <span id="StudentEnrollment"></span></td>
+                </tr>
+            </table>
+        </div>
+        <!-- ............table......one........started....... -->
+        <!--<table style="width:100%" class="tableMarksheet" id="tblMarksheet">-->
+        <table style="width:100%" class=" tableMarksheet table-top" id="tblMarksheet">
+            <thead style=" position:relative!important;">
+                <!--<tr>
+                   <th class="td_CourseCode">Course Code</th>
+                    <th id="abb" class="td_CourseTitle">Name of Subjects</th>
+                    <th class="td_ESE">ESE</th>
+                    <th class="td_CA">CA</th>
+                    <th class="td_Total">Total</th>
+                    <th class="td_Credit">Credit</th>
+                    <th class="td_Grade">Grade Point</th>
+                </tr>-->
+                <tr style="height: 25px;">
+                    <td class="td_subject" style="font-size: 13px" rowspan="2">Name of Course</td>
+                    <td class="td_Credit" rowspan="2">Code</td>
+                    <td class="td_Credit" rowspan="2">Credit</td>
+                    <td class="td_maxMark" style="font-size: 13px" colspan="3">Maximum Marks</td>
+                    <td class="td_minMark" style="font-size: 13px" colspan="3">Marks Obtained</td>
+                    <td class="td_Grade" rowspan="2">Grade Point</td>
+
+                </tr>
+                <tr style="border:1px solid">
+                    <td style="font-size: 13px">ESE</td>
+                    <td style="font-size: 13px">IA</td>
+                    <td style="font-size: 13px">Total</td>
+                    <td style="font-size: 13px">ESE</td>
+                    <td style="font-size: 13px">IA</td>
+                    <td style="font-size: 13px">Total</td>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+        <hr id="abcd" style="display:none">
+        <!-- ....................table......two....strd........... -->
+        <div class="" style="display:none">
+            <table id="dtStudentMarksUpdate" class="table">
+                <thead style=" position:relative!important;">
+                    <tr style="font-size: 12px;" id="head">  </tr>
+                    <tr style="font-size: 12px;" id="heading">  </tr>
+
+                </thead>
+                <tbody><tr style="font-size: 12px;" id="grandResult">  </tr></tbody>
+
+            </table>
+        </div>
+        <hr id="abcd">
+        <div class="">
+            <table id="showResult" class="table" style="border:none">
+                <tr><td><strong>SGPA:</strong><span id="sgpa"></span></td><td><strong style="padding-left: 540px !important">Result:</strong><span id="result"></span></td></tr>
+            </table>
+
+
+        </div>
+        <div class="footer">
+            <hr id="footr">
+            <h4>
+                <strong>Abbreviations</strong> : ESE=End-Semester Examination; IA=Internal Assessment;SGPA=Semester Grade Point Average;PCP=Promoted with Carry paper ;PWG=Pass With Grace;
+                <br><strong>
+                    Note:The marks as entered in the University Marks Register shall be final in case of any discrepancy.
+                </strong>
+                <br />
+                <p>*This is computer generated marksheet.</p>
+            </h4>
+        </div>
+
+    </div>
+    <div id="divShowMessgae" style="display: none; text-align: center;padding-top:120px;">
+        <label id="lblShowMessage"></label>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/onlineMarksheet.js"></script>
+    <script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+    <script type="text/javascript">
+        function printDiv(divName) {
+
+            var printContents = document.getElementById(divName).innerHTML;
+            //alert(printContents);
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.innerHTML = originalContents;
+        }
+
+        shortcut.add("ctrl+p", function () {
+            $('#btnprint').hide();
+            //alert();
+            var printContents = document.getElementById("mainContainer").innerHTML;
+            var originalContents = document.body.innerHTML;
+            document.body.innerHTML = printContents;
+            window.print();
+            return false;
+            document.body.innerHTML = originalContents;
+            $('#btnprint').show();
+        });
+    </script>
+</body>
+
+
+</html>

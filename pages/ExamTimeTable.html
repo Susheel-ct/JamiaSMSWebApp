@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>ASSIGN SUBJECT TYPE</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <!--<script src="../assets/js/jquery.min.js"></script>-->
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="header"></div>
+    <form id="frmStudentMarksUpdate">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title">
+                    ENLIST SUBJECT
+
+                </div>      
+            </div>
+        </div>
+
+        <div class="col-md-2"></div>
+        <div class="col-md-10" style="margin-top:1rem">
+            <div style="border: 1px solid #928770;height: 160px;padding: 0px 0px 0px 0px;border-radius: 5px;">
+                <div class="row">
+
+                    <div class="col-md-12" style="margin-top:2rem">
+
+
+                        <div class="col-md-3">
+                            <select style="height:32px;font-size:13px" id="ddlCourse" class="col-md-12 form-control" onchange="getSemList();"></select>
+                            <!--<select id="ddlCourse" class="col-md-12 inputFeild" onchange="getProfessional()"></select>-->
+                        </div>
+                        <div id="divSemester">
+                            <div class="col-md-3">
+
+                                <select style="height:32px;font-size:13px" id="ddlSemester" class="col-md-12 form-control" onchange="getAllSubject()"><option value="">Semester*</option></select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <input type="hidden" id="ddlId" />
+                            <select style="height:32px;font-size:13px" id="ddlSession" class="col-md-12 form-control" onchange="getAllSubject()"></select>
+                        </div>
+                        <div id="">
+                            <div class="col-md-3">
+                                <select style="height:32px;font-size:13px" id="ddlSubjectss" class="col-md-12 form-control"><option value="">Subject*</option></select>
+                            </div>
+                        </div>
+                    </div>
+                    <!--getCourseList-->
+                    <div class="col-md-12" style="margin-top:2rem">
+                        
+
+                        <div id="">
+                            <div class="col-md-3">
+                              <input id="txtTimeDetails"  type="text" class="col-md-12 form-control" placeholder="Paper Duration.." />
+                            </div>
+                        </div>
+
+                      
+                   
+
+                    </div>
+                    <div class="col-md-12" style="margin-top:2rem">
+                        <div class="col-md-3 btn">
+                            <!-- <button type="button" class="btn btn-warning btn-sm"  style="margin-top:3rem;width: 49%;">Reset</button>
+                            <button type="button"  style="margin-top:3rem;width: 49%;">Submit</button>-->
+                            <img style="width: 16vh;margin-left:-30px;margin-top:-10px" onclick="clearAllControls()" id="btnReset" src="../images/reset_btn.png" />
+                            <img style="width: 16vh;margin-top:-10px" onclick="submitSubject()" id="btnSubmit" src="../images/submit_btn.png" />
+
+                            <!--<button type="button" onclick="updateSubject()" class="btn btn-danger btn-sm"  style="margin-top:3rem;width: 49%;display:none;float: right;">Update</button>-->
+                            <img style="width: 16vh;display:none;float:right;margin-top:-10px;" onclick="updateSubject()" id="btnupdate" src="../images/update.png" />
+                        </div>
+                    </div>
+                </div><!--end row-->
+            </div><!--end border-->
+        </div>
+    </form>
+    <div id="studentMarksUpdate">
+        <div class="row">
+            <div class="col-md-12" style="margin-top:4rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="table-responsive">
+                        <table id="subjectUpdate" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_id">SNo</td>
+                                    <td class="td_course">Course</td>
+                                  
+                                    <td class="td_session">Session</td>
+                                    <td class="td_semester">Semester</td>
+                                    <td class="td_subject">Subject</td>
+                                    <td class="td_subSubjectType">Subject Exam Time</td>
+                                 
+
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/ExamTimeTable.js"></script>
+
+
+</body>
+</html>

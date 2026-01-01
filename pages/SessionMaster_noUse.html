@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>SESSION MASTER</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>img,select,tr {
+    cursor: pointer;
+}</style>
+</head>
+
+<body>
+        <div id="header"></div>
+        <form id="frmSessionMaster">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="col-md-2"></div>
+                    <div class="col-md-9 title">
+                       ADD SESSION MASTER
+                    </div>
+                </div>
+            </div><!---End of row-->
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="col-md-2"></div>
+                   <div class="col-md-9"> 
+                       <div style="border: 1px solid #928770;height: 100px;padding: 30px 0px 0px 0px;border-radius: 5px;"> 
+                    <div class="col-md-4" >                       
+                        <input type="text" title="From date (DD/MM/YYYY)" placeholder="From date (DD/MM/YYYY)"  onmouseover="(this.type='date')" onmouseout="(this.type='text')" style="height:32px;font-size:13px" id="txtFromDate" class="col-md-12 form-control" required="required"/>
+                    </div>
+                   
+                    <div class="col-md-4" >                       
+                        <input type="text" title="To date (DD/MM/YYYY)" placeholder="To date (DD/MM/YYYY)"  onmouseover="(this.type='date')" onmouseout="(this.type='text')" style="height:32px;font-size:13px" id="txtToDate" class="col-md-12 form-control"/>
+                    </div>
+                   
+                </div>
+            </div>
+
+             </div>
+
+                <div class="col-md-12">                
+                <div class="col-md-2"></div>              
+
+                <div class="col-md-3" style="margin-top:2rem;">                        
+                    <img style="width: 16vh" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png"/>
+                    <img style="width: 16vh" onclick="saveSessionMaster()" id="" src="../images/submit_btn.png"/>
+
+                    <div style="display:none" id="btnSave">Save</div>
+                    </div>
+            </div>
+    </div>
+        </form>
+
+    <div class="col-md-12" style="margin-top: 3rem">
+                <div class="col-md-2"></div>
+                 <div class="col-md-4" style="font-size: 16px;">List of Session</div>
+             <div class="col-md-5">
+               <div class="input-group">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                        <div class="input-group-btn">
+                            <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                        </div>
+                    </div>
+             </div>
+        </div>
+   
+        <div class="row">
+            <div class="col-md-12" style="margin-top:1rem">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                                       
+                    <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                        <table id="dtSessionList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">SNo</td>
+                                    <td class="td_Session" >Session</td>
+                                    <td class="td_action">Action</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+        <script src="../javascript/script.js"></script>
+        <script src="../javascript/SessionMaster.js"></script>
+        
+</body>
+</html>

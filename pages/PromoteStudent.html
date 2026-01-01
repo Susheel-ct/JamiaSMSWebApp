@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>PROMOTE STUDENT</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-1.12.4.js"></script>
+    <script src="../assets/js/jquery-ui.js"></script>
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        hr {
+            display: block;
+            margin-top: 0.5em;
+            margin-bottom: 0.5em;
+            margin-left: auto;
+            margin-right: auto;
+            border-style: inset;
+            border-width: 1px;
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+    <!--Header-->
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmPromoteStudent">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                    <div class="col-md-12 title mainh">
+                        PROMOTE STUDENT
+                    </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="fieldsec">
+                        <div class="col-md-2">
+                            <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">From Session<span style="color: red">*</span></span>
+                            <select id="ddlSession" style="height:32px;font-size:13px" class="col-md-12 inputFeild" required></select>
+                        </div>
+                        <div class="col-md-2">
+                            <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">From Course<span style="color: red">*</span></span>
+                            <select id="ddlCourse" style="height:32px;font-size:13px" class="col-md-12 inputFeild" onchange="getSemesterList()" required></select>
+                        </div>
+                        <div class="col-md-2">
+                            <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">From Semester</span>
+                            <select id="ddlSemester" style="height:32px;font-size:13px" class="col-md-12 inputFeild" required></select>
+                        </div>
+                        <div class="col-md-2" style="width:10%;width: 5%; margin-top: 2%;">
+                            <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem"></span>
+                            <strong>OR</strong>
+                        </div>
+                        <div class="col-md-3">
+                            <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">Student Name / Student Code<span style="color: red"></span></span>
+                            <input type="text" style="height:32px;font-size:13px" class="col-md-12 inputFeild" id="studentCode" placeholder="student Code / Student Name" onchange="getAutoCompleteList()" />
+                        </div>
+
+                        
+                    </div>
+
+                    <div class="btnss">
+                        <div class="searchbtn1" onclick="getPromoteStudentList()" id="btnSearch"><i class="fa fa-search"></i>Search</div>
+                    </div>
+                </div>
+                </div>
+        </form>
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 2rem; margin-bottom:1rem;">
+                    <div class="table-responsive commontbl" style="height: 32vh;">
+                        <table id="dtPromoteStudentList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_checkBox"><input type="checkbox" id="checkAll" /></td>
+                                    <td class="td_srNo">S.No.</td>
+                                    <td class="td_studentId" style="display:none!important;">id</td>
+                                    <td class="td_batch">Batch</td>
+                                    <td class="td_enrollmentNo">Enrollment No</td>
+                                    <td class="td_studentName">Student Name</td>
+                                    <td class="td_mobile">Mobile</td>
+                                    <td class="td_studentCode">Student Code</td>
+                                    <td class="td_course">Course</td>
+                                    <td class="td_session">Session</td>
+                                    <!--<td class="td_professional">Professional</td>-->
+                                    <td class="td_semester">Semseter</td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+            </div>
+        </div>
+        <form id="frmPromoteStudent1">
+            <div class="row">
+                <div class="col-md-12">
+                        <div class="fieldsec">
+                            <div class="col-md-4">
+                                <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">To Session <span style="color: red">*</span></span>
+                                <select id="ddlSessionTo" class="col-md-12 inputFeild" required></select>
+                            </div>
+                            <div class="col-md-4">
+                                <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">To Course<span style="color: red">*</span></span>
+                                <select id="ddlCourseTo" class="col-md-12 inputFeild" onchange="getToSemesterList()" required></select>
+                            </div>
+                            <div class="col-md-4">
+                                <span style="font-family:Verdana;font-size: 1.3rem; font-weight:bold; float:left;margin-top:1rem">To Semester</span>
+                                <select id="ddlSemesterTo" class="col-md-12 inputFeild" required></select>
+                            </div>
+                             
+                        </div>
+
+                        <div class="btnss">
+                            <div class="savebtn1" onclick="savePromoteStudentList()" id="btnSave"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        </div>
+
+                </div>
+            </div>
+        </form>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/PromoteStudent.js"></script>
+    <script>
+        $("#checkAll").click(function () {
+            $('input:checkbox').not(this).prop('checked', this.checked);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+       <title>Student List For Marksheet</title>
+       <link rel="stylesheet" href="custom.css">
+       <link rel="stylesheet" href="../css/bootstrap.min.css">
+       <script src="../js/bootstrap.min.js"></script>
+<script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>
+      
+       <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> 
+    </head>
+	
+	<header style="width:100%;height:50px;background-color:hsla(213, 42%, 16%, 0.95)">
+       <div style="color: hsl(0, 0%, 100%);font-size: 20px;margin-left: 4%;padding-top: 0.5%;">Student Management System</div>
+        <div style="margin-left: 40%;margin-top: 2%;font-weight:bold">Marksheet View</div>
+	</header>
+
+    <body class="bg" style="font-size:18px;font-family:none">
+	 <form id="frmStudent">
+    <div class="row" style="margin-top:4%;font-size:18px;font-family:none">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>              
+                <div class="col-md-3">
+                    <span style="font-weight: bold; float: left; margin-top: 1rem">Session</span>
+                    <select id="ddlSession" class="col-md-12 inputFeild form-control" ></select>
+                </div>
+
+                <div class="col-md-3">
+                    <span style="font-weight: bold; float: left; margin-top: 1rem">Course</span>
+                    <select id="ddlCourse" class="col-md-12 inputFeild form-control" onchange="getSemList()"></select>
+                <!--<select id="ddlCourse" class="col-md-12 inputFeild" onchange="getProfessional()"></select>-->
+                </div>
+				
+                
+                <div class="col-md-3">
+                        <span style="font-weight:bold; float:left;margin-top:1rem">Exam Type</span>
+                        <select id="examType" class="col-md-12 inputFeild form-control">
+                            <option value="1">Main</option>
+                            <option value="2">Supple</option>
+                        </select>
+                    </div>
+
+				<input type="hidden" id="courseType">
+               
+                <div class="col-md-2" style="text-align:right;">
+
+                </div>
+            </div>		
+
+            <div class="col-md-12">
+                <div class="col-md-5"></div>
+                <div class="col-md-2" style="margin-top:10px">
+                    <button type="button" onclick="getStudentMarksReport()" class="btn btn-sm" id="btnSearch" style="margin-top:2rem;width: 100%;background-color:hsla(208, 32%, 70%, 0.62)">Search</button>                 
+                </div>
+
+            </div>
+            </div>	
+			
+			 <div id="studentMarksReport" style="display:none;">
+        <div class="row">
+            <div class="col-md-12" style="margin-top:20px">
+                <div class="col-md-2"></div>
+                <div class="col-md-9">
+                    <div class="table-responsive">
+                        <table id="dtStudentMarksReport" class="table w3-table w3-striped">
+                            <thead>
+                                <tr class="" style="font-size: 14px;">
+                                    <td class="td_id" style="display:none"></td>
+                                    <td class="td_EnrollmentNo">Enrollment No</td>									
+									<td style="display:none" class="td_StudentIdText">Student Id textbox</td>
+									<td class="td_fatherName">Father Name</td> 
+                                    <td class="td_Name">Student Name</td>                                   
+                                    <td id="barcode" class="td_barcode">Marksheet</td>
+                                </tr>
+								
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	</form>
+    </body> 
+	 <script src="student.js"></script>
+	 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> 
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html> 
+    <head> 
+       <title>Marksheet</title>
+       <link rel="stylesheet" href="css/custom.css">
+       <link rel="stylesheet" href="css/bootstrap.min.css">
+       <script src="js/bootstrap.min.js"></script>
+		<script src="http://www.openjs.com/scripts/events/keyboard_shortcuts/shortcut.js"></script>     
+       <script src="js/pgdiploma.js"></script>
+	    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script> 
+
+		 <script>
+	  $(document).ready(function () {   
+			getStudentMarksDetails();   
+   
+		});
+	  </script>
+    </head> 
+    <body class="bg"> 
+
+    	<div id='printMe' class="a4">
+
+    		<h4 style="text-align: center;font-weight: bold;margin-top: 12%" id="college"></h4>
+    		<p style="text-align: center;font-weight: bold">REGULAR MARKS SHEET</p>    		
+				<br/><br/><br/>
+
+    		<table style="margin-left: 3%;width: 96%" class="personal_info">
+    			<tr>
+				<td style="width:25%">ENROLLMENT No. </td>
+    				<td style="width:2%">:</td>
+    				<td><div id="enrollNo"></div></td>
+					<td style="width:20%">ROLL No.</td>
+    				<td style="width:2%">:</td>
+    				<td><div id="rollNo"></div></td>
+    				
+    			</tr>
+				
+    			<tr>
+				<td style="padding-top:15px;">NAME OF CANDIDATE</td>
+    				<td style="padding-top:15px;width:2%">:</td>
+    				<td style="padding-top:15px;"><div id="name"></div></td>
+    				<td style="padding-top:15px;width:20%">FATHER'S NAME</td>
+    				<td style="padding-top:15px;width:2%">:</td>
+    				<td style="padding-top:15px;"><div id="fatherName"></div></td>
+					
+    			</tr>
+								
+    		</table>
+
+			<table style="margin-left: 3%;width: 96%" class="personal_info">
+				<tr>
+				<td style="padding-top:15px;width:25%">NAME OF EXAMINATION</td>
+    				<td style="padding-top:15px;width:2%">:</td>
+    				<td style="padding-top:15px;"><div style="width:73%" id="exam"></div></td>
+    				
+    			</tr>
+			</table>
+
+			<br/>
+
+    		<table id="table" class="table1" style="width: 94%;margin-left: 3%;margin-top: 10px;border: 0.2em solid;border-bottom: none;">
+
+			<thead class="mark_head">
+    			<tr style="height: 35px;">
+    				<td style="font-size: 16px" >Name of Subjects </td>
+    				<td style="font-size: 16px">Max.</td>
+    				<td style="font-size: 16px">Min.</td>
+    				<td style="font-size: 16px">Obtained</td>
+    			</tr>    			
+				</thead>
+    				
+    		</table>
+			<table id="table1" class="mark_head" style="width: 94%;margin-left: 3%;border:0.2em solid;border-top:none">
+				
+    				
+    		</table>
+
+			
+
+    		
+
+    		<table style="margin-top: 10%;width: 92%;margin-left: 5%;font-family: verdana;font-size: 12px">
+			    		<tr >
+			    			
+			    			<td style="width: 30%"><strong>Office I/c Results</strong></td>
+
+			    			<td style="width: 50%;padding-left: 5%;margin-top: -20px">			    				
+			    			<strong>Controller of Examinations</strong></td>
+			    		</tr>
+						
+
+						<tr>
+			    			
+			    			<td style="width: 70%;padding-top:6%"><strong>Result Declared Vide Notification No. Exam/EU/P.G.Diploma/2018/01</strong></td>
+
+			    			<td style="width: 20%;padding-left: 10%;padding-top:6%">			    				
+			    			<strong>Date of Declaration</strong></td>
+			    		</tr>
+
+			    	</table>			    	
+
+			    	<table style="margin-left: 3%;margin-top:6%">
+			    		<tr>
+			    		<td style="font-weight: bold;font-size: 12px"><u>NOTES :-</u>	1. The marks as entered in the University Marks Register shall be final, in case of any discrepancy, between the marks sheet issued and the University Marks Register. </td>
+			    	</tr>
+			    	<tr>
+			    		<td style="font-weight: bold;font-size: 12px">
+			    			2. Abbreviations:A=Absent, NA=Not Applicable, NSU=Not Signed Up, IA=Internal Assessment
+			    		</td>
+			    	</tr>
+			    	</table>			    	
+    		
+    	</div>
+
+		 
+    	
+ <script type="text/javascript">
+       	
+       	shortcut.add("ctrl+p", function() {
+
+       		var printContents = document.getElementById("printMe").innerHTML;
+			var originalContents = document.body.innerHTML;
+			document.body.innerHTML = printContents;
+			window.print();
+			document.body.innerHTML = originalContents;
+
+       		 });
+       </script>
+
+    </body> 
+</html>

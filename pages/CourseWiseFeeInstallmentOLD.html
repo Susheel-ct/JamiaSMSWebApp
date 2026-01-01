@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Course Wise Fee Installment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <style>
+        img, select, tr {
+            cursor: pointer;
+        }
+
+        .feeAmount {
+            border: 1px dashed #007d4440;
+        }
+    </style>
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="CourseWiseFeeInstallment">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12 title mainh">
+                    Course Wise Fee Installment
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12" style="margin-top:1rem">
+                    <div class="fieldsec">
+                        <!--..... Batch List .....-->
+                        <div class="col-md-2">
+                            <strong>Batch<span style="color:red">*</span> </strong>
+                            <select id="ddlBatch" class="col-md-12 inputFeild"><option value="">--Selct--</option></select>
+                        </div>
+                        <!--..... Course List .....-->
+                        <div class="col-md-2">
+                            <strong>Course<span style="color:red">*</span></strong>
+                            <select id="ddlCourse" title="Course" class="col-md-12 inputFeild" required onchange="getSemList();"><option value="">--Selct--</option></select>
+                        </div>
+                        <!--..... Currency List .....-->
+                        <div class="col-md-2">
+                            <strong>Currency<span style="color:red">*</span></strong>
+                            <select id="ddlcurrency" title="Currency" class="col-md-12 inputFeild" required><option value="">--Selct--</option></select>
+                        </div>
+                        <!--.....Has Installment Plan .....-->
+                        <div class="col-md-2">
+                            <strong>Has Installment Plan<span style="color:red">*</span></strong>
+                            <select id="ddlInstallmentPlan" class="col-md-12 inputFeild" required>
+                                <option value="" disabled selected>--Selct--</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <!--..... Is yearWise / SemesterWise .....-->
+                        <div class="col-md-2">
+                            <strong>Is yearWise<span style="color:red">*</span></strong>
+                            <select id="ddlyear_semesterWise" title="Course" class="col-md-12 inputFeild" required>
+                                <option value="" disabled selected>--Selct--</option>
+                                <option value="1">Yes</option>
+                                <option value="0">No</option>
+                            </select>
+                        </div>
+                        <!--..... Semester List .....-->
+                        <div class="col-md-2" id="semesterDiv" style="display:none;">
+                            <strong>Year</strong>
+                            <select id="ddlyear" class="col-md-12 inputFeild"><option value="">--Selct--</option></select>
+                        </div>
+                        <!--..... Total Course Fees .....-->
+                        <div class="col-md-2">
+                            <strong>Total Course Fees</strong>
+                            <input type="text" class="col-md-12 inputFeild" id="txttotalCourseFees" required="required" />
+                        </div>
+                        <!-- Due Date -->
+                        <div class="col-md-2" style="display:none;" id="dateDue">
+                            <strong>Due Date<span style="color:red">*</span></strong>
+                            <input type="date" id="txtdate" class="col-md-12 inputFeild" required />
+                        </div>
+                    </div>
+                    <!--.....Submit and Reset Button .....-->
+                    <div class=" btnss">
+                        <div class="resetbtn1" onclick="clearControls()" id="btnReset"><i class="fa fa-refresh"></i> Reset</div>
+                        <div class="savebtn1" onclick="saveCourseWiseFee()"><i class="fa fa-check-circle-o"></i>Submit</div>
+                        <div class="savebtn1" onclick="UpdateFee()" style="display:none;"><i class="fa fa-check-circle-o"></i>Update</div>
+                        <div style="display:none" id="btnSave">Save</div>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div id="snackbar">Item deleted successfully<span onclick="closesnack(this)"> X</span></div>
+        <div class="row">
+            <div class="col-md-12" style="margin-top: 1rem">
+                <div class="col-md-3"></div>
+                <!--For Submit-->
+                <div class="col-md-6">
+                    <div class="table-responsive commontbl" id="tableDiv" style="display:none;">
+                        <table id="dtFeeMasterList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno">S.No</td>
+                                    <td class="td_id" style="display:none;">id</td>
+                                    <td class="td_installmentName">Plan No</td>
+                                    <td class="td_InstallmentAmount">Amount</td>
+                                    <td class="td_DueDate">Due Date</td>
+                                    <td class="td_selectAll" style="text-align:center;position: sticky;">
+                                        <input name="radio" value="Select All" type="checkbox" id='checkall' onclick="checkall()" />
+                                        Select All
+                                    </td>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/CourseWiseFeeInstallmentOLD.js"></script>
+    <!--For Hide and Show (Installment Table)-->
+    <script>
+        $('#ddlInstallmentPlan').on('change', function () {
+            var installmentPlan = $(this).val();
+            if (installmentPlan == "1") {
+                $('#tableDiv').show();
+              /*  $('#semesterDiv').show();*/
+                $('#dateDue').hide();
+               /* getSemList();*/
+            }
+            else {
+                $('#dateDue').show();
+                $('#tableDiv').hide();
+              /*  $('#semesterDiv').hide();*/
+              /*  $('#ddlSemester').val("");*/
+              /*  getTotalCourseFee();*/
+            }
+        });
+        $('#ddlyear').on('change', function () {
+            if ($(this).val() !== "") {
+                getTotalCourseFee();
+            }
+            else {
+                $('#txttotalCourseFees').val("");
+            }
+        });
+    </script>
+    <script>
+        $('#ddlyear_semesterWise').on('change', function () {
+            var semesterWise = $(this).val();
+            if (semesterWise == "1") {
+                $('#semesterDiv').show();
+
+            }
+            else {
+                getTotalCourseFee();
+                $('#semesterDiv').hide();
+
+            }
+        });
+    </script>
+</body>
+</html>

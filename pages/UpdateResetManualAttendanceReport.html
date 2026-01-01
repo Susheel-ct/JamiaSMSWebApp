@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>UPDATE RESET MANUAL ATTENDANCE REPORT</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <!--Form Start Here-->
+    <form id="frmStudentMarksUpdate">
+        <input type="hidden" id="hdnId" />
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-9 title" style="margin-bottom:2rem;">
+                    UPDATE RESET MANUAL ATTENDANCE REPORT
+                    <div class="title-border" style="width:44rem;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-10">
+                    <div class="col-md-12">
+                        <div style="border: 1px solid #928770;height:165px;padding: 20px 20px 20px 20px;border-radius: 5px;">
+                            <!--Session Bind Here-->
+                            <div class="col-md-3">
+                                <input type="hidden" id="ddlId" />
+                                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem">Session<span style="color:red">*</span></span>
+                                <select id="ddlSession" class="col-md-12 inputFeild" required></select>
+                            </div>
+                            <!--Get CourseList-->
+                            <div class="col-md-3">
+                                <span style="font-family: Verdana; font-size: 1.3rem; font-weight: bold; margin-top: 1rem">Course<span style="color:red">*</span></span>
+                                <select id="ddlCourse" title="Course" onchange="getgroupList();" class="col-md-12 inputFeild" required><option value="">Course</option></select>
+                            </div>
+                            <!--ClassGroup Bind Here -->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;float:left;">Class Group <span style="color:red">*</span></span>
+                                <select id="group" title="Group"  class="col-md-12 inputFeild" required> </select>
+                            </div>
+                            <!-- From Date Bind Here-->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold;margin-top:1rem">From Date<span style="color:red">*</span> </span>
+                                <input type="date" class="col-md-12 inputFeild" id="fromdate" />
+                            </div>
+                            <!--To Date Bind Here-->
+                            <div class="col-md-3">
+                                <span style="font-family:Verdana;font-size:1.3rem; font-weight:bold;margin-top:1rem">To Date<span style="color:red">*</span> </span>
+                                <input type="date" class="col-md-12 inputFeild" id="todate" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--For Button-->
+            <div class="col-md-12">
+                <div class="col-md-2"></div>
+                <div class="col-md-2" style="margin-bottom:1.5rem;">
+                    <img style="margin-top:2rem;width:43%;margin-left: 17px;" id="btnSubmit" onclick="getSearchAttendanceReport()" src="../images/Search.png" />
+                    <img style="margin-top:2rem;width:46%;" onclick="clearAllControls()" id="btnReset" src="../images/reset_btn.png" />
+
+                </div>
+            </div>
+        </div>
+    </form>
+    <!--Form End Here-->
+    <!--Data Table Bind Here-->
+    <div class="row">
+        <div class="col-md-12" style="margin-top:1rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-10">
+                <div class="table-responsive" style="height:40rem; margin-top:4px;">
+                    <!--Table Start Here-->
+                    <table id="dtAttendenceList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_timeId">Time Table Id</td>
+                                <td class="td_date">Date</td>
+                                <td class="td_punchingId">Punching Id</td>
+                                <td class="td_groupname"> Group Name</td>
+                                <td class="td_preInTime">Pre InTime</td>
+                                <td class="td_ediInTime"> Edited InTime</td>
+                                <td class="td_ediInTime1" style="display:none">Edited Date&Time</td>
+                                <td class="td_preOutTime">Pre OutTime</td>
+                                <td class="td_ediOutTime"> Edited OutTime</td>
+                                <td class="td_ediOutTime1" style="display:none"> Edited Date&Time</td>
+                                <td class="td_preStatus">Pre Status</td>
+                                <td class="td_ediStatus"> Edited Status</td>
+                                <td class="td_FinalStatus" style="display:none"> Final Status</td>
+                                <td class="td_approved">Approved</td>
+                                <td class="td_approvedRejectDate">Approved Date&Time</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    <div class="col-md-12">
+                        <div class="col-md-2"></div>
+                        <div class="col-md-2"></div>
+                        <div class="col-md-2" id="divSubmit" style="display:none;">
+                            <button type="button" class="btn btn-warning" style="width: 60%;background: green; margin-top:3rem;" id="btnSubmit" onclick="updateAndResetAttendance();">
+                                Update
+                            </button>
+                        </div>
+                        <div class="col-md-2"></div>
+                        <div class="col-md-2"></div>
+                    </div>
+                    <div class="col-md-1"></div>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/UpdateResetManualAttendanceReport.js"></script>
+</body>
+</html>

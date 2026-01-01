@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <title>Student Feedback form</title>
+    <meta content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0, shrink-to-fit=no' name='viewport' />
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <link rel="apple-touch-icon" sizes="76x76" href="assets/img/apple-icon.png">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700,200" rel="stylesheet" />
+    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/latest/css/font-awesome.min.css" rel="stylesheet">
+    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/css/paper-dashboard.css?v=2.0.0" rel="stylesheet" />
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link href="../assets/css/custom.css" rel="stylesheet" />
+    <script src="../javascript/script.js"></script>
+    <script>
+        $(function () {
+            $("#includedContent").load("top.html");
+        });
+    </script>
+    <style>
+        .marginTop1Rem{
+            margin-top:1rem;
+        }
+        .table {
+            font-size: 16px;
+        }
+
+            .table tbody tr td  {
+                border-bottom: 1px solid white !important;
+            }
+        .instruction {
+            margin-bottom: 2rem;
+            margin-top: -7px;
+        }
+
+        .feedBackHeading {
+            margin-bottom: 2rem;
+            text-align: center;
+            margin-top: -20px;
+        }
+        .card .card-header .card-title {
+            color: white;
+            font-size: 18px;
+        }
+        .card-header {
+            border-bottom: 2px solid white !important;
+        }
+        .fontBold {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .fontplane {
+            font-weight: 500;
+        }
+        .notShow{
+            display:none;
+        }
+    </style>
+</head>
+<body class="">
+    <div class="wrapper ">
+        <div id="header"></div>
+        <div class="main-panel" style="background-color:#f8f9fa;">
+            <!-- Navbar -->
+            <div id="includedContent"></div>
+            <div class="content" style="margin-top:8rem;">
+                <div class="">
+                    <div class="row">
+                        <div class="col">
+                            <h3 class="page-title">Student Feedback form</h3>
+                        </div>
+                    </div>
+                    <div></div>
+                </div>
+                <div class="col-md-12">
+                    <div id="messageText"></div>
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <!-- === Form Type === -->
+                                        <div class="col-md-3" style="margin-bottom:15px;">
+                                            <div class="mb-3">
+                                                <label>Form Type</label>
+                                                <select id="ddlformType" class="col-md-12 form-control" onchange="    getFeedbackFormDetails();"></select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--</form>-->
+                        </div>
+                    </div>
+                </div>
+                <div class="row marginTop1Rem" id="feedbackDetails" style="display:none;">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header ">
+                                <div class="col-md-12 noteTitle">
+                                    <div class="row" style=" padding: 10px;">
+                                        <h3 class="card-title">
+                                            <span class="" style="color: red;">Instructions:  </span><span class="instructionHideShow" style=""></span>
+                                        </h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-header personalInformation ">
+                                <span id="studentId" class="notShow"></span><span class="fontBold">Student Name -  <span class="studentName fontplane"></span></span><br />
+                                <span id="courseId" class="notShow"></span><span class="fontBold">Course -  <span class="courseName fontplane"></span></span><br />
+                                <span id="semesterId" class="notShow"></span><span class="fontBold">Semester - <span class="semester fontplane"></span></span><br />
+                                <span id="sessionId" class="notShow"></span>
+                                <span class="fontBold">Gender -  <span class="gender fontplane"></span></span><br />
+                                <span class="fontBold">Age Group -  <span class="ageGroup fontplane"></span></span><br />
+                            </div>
+                            <div class="card-body">
+                                <form id="frmStudentMaster">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div id='printMe' class="a4">
+                                                <table class="table" width="100%" id="dtFeedbackDetails">
+                                                    <thead></thead>
+                                                    <tbody>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="text-end">
+                            <button type="button" id="btnSubmit" class="btn btn-primary" onclick="saveFeedBBack()" style="float: right;">Submit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--   Core JS Files   -->
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/StudentFeedbackForm.js"></script>
+    <script src="assets/js/core/jquery.min.js"></script>
+    <script src="assets/js/core/popper.min.js"></script>
+    <script src="assets/js/core/bootstrap.min.js"></script>
+    <script src="assets/js/plugins/perfect-scrollbar.jquery.min.js"></script>
+    <script src="assets/js/paper-dashboard.min.js?v=2.0.0" type="text/javascript"></script>
+</body>
+</html>

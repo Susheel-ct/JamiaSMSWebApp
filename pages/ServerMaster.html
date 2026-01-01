@@ -1,0 +1,160 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>SERVER MASTER</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/fontAwesome.css" rel="stylesheet" />
+    <link href="../assets/css/jquery-ui.css" rel="stylesheet" />
+    <link href="../stylesheet/style.css" rel="stylesheet" />
+    <script src="../assets/js/jquery-1.12.0.min.js"></script>
+    <script src="../assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="../assets/js/bootstrap.min.js"></script>
+    <script src="../assets/js/jquery-confirm.min.js"></script>
+    <link href="../assets/css/jquery-confirm.min.css" rel="stylesheet" />
+    <link rel="icon" href="../images/eraLogo.png" type="image/png">
+</head>
+<body>
+    <div id="header"></div>
+    <div class="mid">
+        <form id="frmUserLogin">
+            <input type="hidden" id="hdnId" />
+            <div class="row">
+                <div class="col-md-12">                    
+                    <div class="col-md-9 title mainh">
+                        SERVER MASTER
+                    </div>
+                </div>
+            </div>
+            <!---End of row-->
+            <div class="row" style="margin-top:1rem">
+                <div class="col-md-12">
+                    <div class="col-md-12">
+                        <div class="fieldsec">
+                            <div class="col-md-1">
+                                <span style="font-family:Verdana;font-size:1.3rem;  float:left;margin-top:1rem">Server<span style="color:red">*</span> </span>
+                            </div>
+                            <div class="col-md-2">
+                                <!--<select id="ddlCollege" class="col-md-12 inputFeild" required="required"></select>-->
+
+                                <input type="text" class="col-md-12 inputFeild" id="txtServerName" required="required" placeholder="Enter Server Name" />
+                            </div>
+                            <div class="col-md-1">
+                                <span style="font-family:Verdana;font-size:1.3rem;  float:left;margin-top:1rem">Server IP<span style="color:red">*</span> </span>
+                            </div>
+                            <div class="col-md-2">
+                                <!--<input type="text" class="col-md-12 inputFeild" id="txtUserName" required autocomplete="off" placeholder="Enter User Name" />-->
+
+                                <input type="text" class="col-md-12 inputFeild" id="txtServerIP" required="required" placeholder="Enter Server IP" />
+                            </div>
+                            <div class="col-md-1" style="padding:0px;">
+                                <span style="font-family:Verdana;font-size:1.3rem;  float:left;margin-top:1rem">Machine Type <span style="color:red">*</span> </span>
+                            </div>
+                            <div class="col-md-2">
+                                <select id="ddlMachineType" class="col-md-12 inputFeild" required="required"></select>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div><!---End col-12-->
+            </div><!---End Row-->
+            <div class="row" style="margin-top:2rem">
+                <div class="col-md-12">                    
+                    <div class="col-md-12 btnss">
+                        <div><img style="width: 16vh" onclick="clearControls()" id="btnReset" src="../images/reset_btn.png" class="resetbtn" /></div>
+                        <div><img style="width: 16vh" onclick="saveServer()" id="btnSave" src="../images/submit_btn.png" class="savebtn" /></div>
+                        <div style="display:none" id="btnSave">Save</div>
+
+                        <!--<button type="button" onclick="saveServer()" class="btn btn-success btn-sm" id="btnSave">Save</button>
+                        <button type="button" onclick="clearControls()" class="btn btn-warning btn-sm">Reset</button>
+                        <div style="display:none" id="btnSave">Save</div>-->
+                    </div>
+                </div>
+            </div>
+
+        </form>
+        <!--<div class="row">
+        <div class="col-md-12" style="margin-top: 2rem">
+            <div class="col-md-2"></div>
+            <div class="col-md-10">
+
+                <div class="input-group" style="width:50%;margin-left:auto">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name.." />
+                    <div class="input-group-btn">
+                        <button class="btn btn-default"><i class="glyphicon2 glyphicon-search"></i></button>
+                    </div>
+                </div>
+                <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                    <table id="dtServerList" class="table table-striped">
+                        <thead>
+                            <tr>
+                                <td class="td_srno" onclick="sortData(0)">S.No</td>
+                                <td class="td_serverName" onclick="sortData(1)">Server</td>
+                                <td class="td_serverIP" onclick="sortData(2)">Server IP</td>
+                                <td class="td_machineType" onclick="sortData(3)">Machine Type</td>
+
+
+
+                                <td class="td_action" style="width:9rem;">Action</td>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+    </div>-->
+
+
+        <div class="col-md-12" style="margin-top: 4rem">
+           
+            <div class="col-md-7 subheadtbl" style="font-size: 16px;">List of Server</div>
+            <div class="col-md-5">
+                <div class="input-group">
+                    <input type="text" id="txtSearch" class="form-control" autocomplete="off" onkeyup="myFunction()" placeholder="Search Here" title="Type Keyword Name..">
+                    <div class="input-group-btn">
+                        <button class="btn btn-default">
+                            <i class="glyphicon2 glyphicon-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12" style="margin-top:1rem">                
+                <div class="col-md-12">
+                    <div class="table-responsive" style="height:40rem; margin-top:2px;">
+                        <table id="dtServerList" class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <td class="td_srno" onclick="sortData(0)">S.No</td>
+                                    <td class="td_serverName" onclick="sortData(1)">Server</td>
+                                    <td class="td_serverIP" onclick="sortData(2)">Server IP</td>
+                                    <td class="td_machineType" onclick="sortData(3)">Machine Type</td>
+                                    <td class="td_action" style="width:9rem;">Action</td>
+
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-1"></div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+    <script src="../javascript/script.js"></script>
+    <script src="../javascript/ServerMaster.js"></script>
+
+
+</body>
+</html>
